@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-19",
+  "framework": "Next.js App Router via vinext",
+  "fontStack": "Starter Geist replaced by Cobalt pairing: Space Grotesk, Inter, JetBrains Mono",
+  "palette": "Cobalt OKLCH tokens",
+  "motion": "Motion-cut; CSS transform and opacity only",
+  "spacing": "4pt semantic scale"
+}
