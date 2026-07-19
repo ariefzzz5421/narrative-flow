@@ -86,15 +86,8 @@ export const sectors2025: SectorFlow[] = [
 ];
 
 export const aiFlow = [
-  { year: 2015, valueB: 8.9, share: 10.1 },
-  { year: 2016, valueB: 11.5, share: 13.8 },
-  { year: 2017, valueB: 14.9, share: 15.9 },
-  { year: 2018, valueB: 26.6, share: 17.8 },
-  { year: 2019, valueB: 36.0, share: 23.1 },
-  { year: 2020, valueB: 45.7, share: 26.1 },
-  { year: 2021, valueB: 109.4, share: 30.5 },
-  { year: 2022, valueB: 73.0, share: 30.9 },
-  { year: 2023, valueB: 66.2, share: 39.2 },
+  { year: 2015, valueB: 8.8, share: 10.0 },
+  { year: 2020, valueB: 34.0, share: 19.4 },
   { year: 2024, valueB: 108.6, share: 50.9 },
   { year: 2025, valueB: 222.1, share: 65.4 },
 ];

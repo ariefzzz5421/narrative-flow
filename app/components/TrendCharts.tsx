@@ -47,7 +47,7 @@ export function TwentyYearChart() {
 
 export function AiConcentrationChart() {
   return (
-    <div className="chart-wrap compact" role="img" aria-label="US AI and machine learning venture share from 2015 to 2025">
+    <div className="chart-wrap compact" role="img" aria-label="Selected US AI and machine learning venture-share checkpoints from 2015 to 2025">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={aiFlow} margin={{ top: 12, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid stroke="var(--color-rule-dark)" vertical={false} />

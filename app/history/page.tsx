@@ -47,7 +47,7 @@ export default function HistoryPage() {
       </section>
 
       <section className="dark-band">
-        <div className="dark-band-copy"><p className="overline">Concentration lens</p><h2>AI moved from 10.1% to 65.4%.</h2><p>That is the share of US VC deal value from 2015 to 2025. A rising share does not mean the rest of venture is healthy.</p></div>
+        <div className="dark-band-copy"><p className="overline">Concentration lens</p><h2>AI moved from about 10% to 65.4%.</h2><p>Selected official checkpoints show the share of US VC deal value from 2015 to 2025. A rising share does not mean the rest of venture is healthy.</p></div>
         <AiConcentrationChart />
       </section>
     </PageFrame>
