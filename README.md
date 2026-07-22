@@ -4,15 +4,20 @@ Narrative Flow is a venture-capital allocation research platform. It separates c
 
 ## Routes
 
-- `/` - allocator-to-sector flow map and source ledger
+- `/` - catch-all funding workbench with year selector and sector routing
 - `/history` - 2006-2025 US/global VC history and narrative regimes
-- `/current-year` - 2026 Q1 snapshot, macro context, and WebSocket feed
+- `/current-year` - 2026 H1 snapshot, macro context, and WebSocket feed
+- `/ai` - US AI venture value and concentration checkpoints
+- `/crypto` - global Q1 2026 crypto startup funding by category and stage
+- `/stock` - VC-backed IPO and acquisition exits into public markets
 - `/api/live` - same-origin WebSocket verified replay feed
 - `/api/health` - service health
 
 ## Data coverage
 
-The 20-year series and 2025 sector split come from the public NVCA/PitchBook data pack. Current-year numbers use the Q1 2026 PitchBook-NVCA Venture Monitor. OECD, SEC Form D, and FRED are documented as the next ingestion connectors. SEC Form D must remain labelled as an exempt-offering proxy, not pure venture capital.
+The 20-year series and 2025 sector split come from the public NVCA/PitchBook data pack. Current-year numbers use the Q2 2026 PitchBook-NVCA Venture Monitor; crypto uses Galaxy Research. OECD, SEC Form D, and FRED are documented as additional ingestion connectors. SEC Form D remains labelled as an exempt-offering proxy, not pure venture capital.
+
+Historical annual totals are public and comparable. Exact historical sector taxonomies are not fabricated when the underlying licensed data is unavailable. Crypto is global, NVCA totals are US-focused, and those universes are shown separately rather than added together.
 
 ## Local development
 
@@ -42,3 +47,5 @@ $env:WRANGLER_LOG_PATH='.wrangler/wrangler.log'
 npx vinext build
 node --test tests/rendered-html.test.mjs
 ```
+
+For Vercel, `npm run build:vercel` runs the native Next.js production build while the default `npm run build` preserves the Sites/Vinext target.

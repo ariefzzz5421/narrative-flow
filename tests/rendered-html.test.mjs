@@ -13,9 +13,12 @@ async function render(pathname = "/") {
 }
 
 for (const [pathname, expected] of [
-  ["/", /Track the money/],
+  ["/", /Follow capital/],
   ["/history", /Twenty years of venture deployment/],
   ["/current-year", /Capital is moving/],
+  ["/stock", /Private money meets public markets/],
+  ["/crypto", /Capital returned, selectively/],
+  ["/ai", /AI owns the funding cycle/],
 ]) {
   test(`server-renders ${pathname}`, async () => {
     const response = await render(pathname);

@@ -1,125 +1,58 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Command, Search, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
-const destinations = [
-  { href: "/", label: "Flow map", detail: "Latest confirmed allocation map" },
-  { href: "/history", label: "20-year history", detail: "US and global VC from 2006-2025" },
-  { href: "/current-year", label: "2026 pulse", detail: "Current-year macro and live feed" },
+const sectors = [
+  { href: "/stock", label: "Stock", detail: "VC-backed exits and IPO handoff" },
+  { href: "/crypto", label: "Crypto", detail: "Startup funding and category flow" },
+  { href: "/ai", label: "AI", detail: "Capital concentration and checkpoints" },
+];
+
+const research = [
+  { href: "/history", label: "20-year history" },
+  { href: "/current-year", label: "2026 pulse" },
 ];
 
 export function AppNav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const filtered = useMemo(
-    () =>
-      destinations.filter((item) =>
-        `${item.label} ${item.detail}`.toLowerCase().includes(query.toLowerCase()),
-      ),
-    [query],
-  );
-  const closePalette = () => {
-    setOpen(false);
-    setQuery("");
-    setActiveIndex(0);
-  };
-
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setOpen((value) => !value);
-      }
-      if (event.key === "Escape") {
-        setOpen(false);
-        setQuery("");
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, []);
 
-  useEffect(() => {
-    if (open) window.setTimeout(() => inputRef.current?.focus(), 0);
-  }, [open]);
-
   return (
-    <>
-      <header className="site-nav">
-        <Link className="wordmark" href="/" aria-label="Narrative Flow home">
-          NARRATIVE<span>/FLOW</span>
-        </Link>
-        <button
-          className="command-trigger"
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-        >
-          <Search size={15} aria-hidden="true" />
-          <span>Navigate research</span>
-          <kbd><Command size={12} aria-hidden="true" />K</kbd>
+    <header className="site-nav">
+      <Link className="wordmark" href="/" aria-label="Narrative Flow home">NARRATIVE<span>/FLOW</span></Link>
+      <nav className="desktop-nav" aria-label="Primary navigation">
+        <Link className={pathname === "/" ? "is-current" : undefined} href="/">Overview</Link>
+        <button type="button" className="sector-trigger" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="sector-panel">
+          Sectors <ChevronDown size={14} aria-hidden="true" />
         </button>
-        <Link className="nav-current" href="/current-year">
-          2026 pulse <ArrowRight size={14} aria-hidden="true" />
-        </Link>
-      </header>
-
+        {research.map((item) => <Link className={pathname === item.href ? "is-current" : undefined} href={item.href} key={item.href}>{item.label}</Link>)}
+      </nav>
+      <div className="nav-tools">
+        <ThemeToggle />
+        <button className="menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="sector-panel" aria-label={open ? "Close menu" : "Open menu"}>
+          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        </button>
+      </div>
       {open ? (
-        <div className="command-backdrop" role="presentation" onMouseDown={closePalette}>
-          <section
-            className="command-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigate Narrative Flow"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="command-input-row">
-              <Search size={18} aria-hidden="true" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowDown") {
-                    event.preventDefault();
-                    setActiveIndex((value) => Math.min(value + 1, filtered.length - 1));
-                  }
-                  if (event.key === "ArrowUp") {
-                    event.preventDefault();
-                    setActiveIndex((value) => Math.max(value - 1, 0));
-                  }
-                  if (event.key === "Enter" && filtered[activeIndex]) {
-                    window.location.href = filtered[activeIndex].href;
-                  }
-                }}
-                placeholder="Search routes"
-                aria-label="Search routes"
-                aria-controls="route-results"
-                aria-activedescendant={filtered[activeIndex] ? `route-${activeIndex}` : undefined}
-              />
-              <button className="icon-button" type="button" onClick={closePalette} aria-label="Close navigation">
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-            <div className="command-results" id="route-results">
-              {filtered.length ? filtered.map((item, index) => (
-                <Link id={`route-${index}`} className={index === activeIndex ? "is-active" : undefined} key={item.href} href={item.href} onClick={closePalette}>
-                  <span>{item.label}</span>
-                  <small>{item.detail}</small>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              )) : (
-                <p className="command-empty">No route matches that search.</p>
-              )}
-            </div>
-          </section>
+        <div className="sector-panel" id="sector-panel">
+          <div className="sector-panel-intro"><span>Research desk</span><strong>Where is private capital moving?</strong><p>Separate source sets keep overlapping markets from being added into a misleading total.</p></div>
+          <div className="sector-links">
+            {sectors.map((item, index) => (
+              <Link href={item.href} key={item.href} onClick={() => setOpen(false)}><span>0{index + 1}</span><strong>{item.label}</strong><small>{item.detail}</small></Link>
+            ))}
+            <div className="mobile-research-links">{research.map((item) => <Link href={item.href} key={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}</div>
+          </div>
         </div>
       ) : null}
-    </>
+    </header>
   );
 }

@@ -6,6 +6,10 @@ export const SOURCE_URLS = {
   nvcaYearbook: "https://nvca.org/2026-nvca-yearbook/",
   nvcaQ1:
     "https://nvca.org/wp-content/uploads/2026/04/Q1-2026-PitchBook-NVCA-Venture-Monitor.pdf",
+  nvcaQ2:
+    "https://nvca.org/pitchbook-nvca-venture-monitor/",
+  galaxyCryptoQ1:
+    "https://www.galaxy.com/insights/research/crypto-blockchain-vc-venture-capital-startups-fundraising-q1-2026",
   oecd:
     "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.TPS&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_VC%40DF_VC_INV",
   sec: "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
@@ -90,55 +94,112 @@ export const aiFlow = [
   { year: 2020, valueB: 34.0, share: 19.4 },
   { year: 2024, valueB: 108.6, share: 50.9 },
   { year: 2025, valueB: 222.1, share: 65.4 },
+  { year: 2026, valueB: 355.9, share: 86.0, period: "H1" },
 ];
 
 export const currentYearSnapshot = {
   year: 2026,
-  period: "Q1 confirmed",
-  dealValueB: 267.2,
-  exitValueB: 347.3,
-  aiShare: 88.8,
-  aiDealCountShare: 42.5,
-  topFiveShare: 73.2,
+  period: "H1 confirmed",
+  dealValueB: 412.7,
+  aiValueB: 355.9,
+  aiShare: 86.0,
+  megaRoundShare: 87.5,
+  q1ExitValueB: 347.3,
+  q1DealValueB: 267.2,
   fedFundsUpper: 3.75,
+  sourceAsOf: "2026-06-30",
+  macroAsOf: "2026-07-20",
+};
+
+export const cryptoSnapshot = {
+  year: 2026,
+  period: "Q1",
+  investedB: 4.0,
+  dealCount: 355,
+  tradingB: 2.6,
+  walletB: 0.27,
+  laterStageShare: 57,
+  earlyStageShare: 43,
+  usCapitalShare: 70.2,
+  usDealShare: 43.5,
+  fundsRaisedB: 1.1,
   sourceAsOf: "2026-03-31",
 };
 
+export const cryptoCategories2026 = [
+  { sector: "Trading / exchange / lending", valueB: 2.6, note: "74 deals" },
+  { sector: "Wallet", valueB: 0.27, note: "second by capital" },
+  { sector: "Other tracked categories", valueB: 1.13, note: "infrastructure, tokenization, payments, DeFi and more" },
+];
+
+export const publicMarketSnapshot = {
+  year: 2025,
+  totalExitValueB: 217.1,
+  ipoExitValueB: 105.2,
+  disclosedMaValueB: 109.0,
+  ipoCount: 49,
+  totalExitCount: 1463,
+  medianIpoPreMoneyB: 1.05,
+  sourceAsOf: "2025-12-31",
+};
+
+export const topIpos2025 = [
+  { company: "CoreWeave", sector: "AI / cloud", exitValueB: 17.1 },
+  { company: "Figma", sector: "Design software", exitValueB: 15.7 },
+  { company: "Chime", sector: "Fintech", exitValueB: 9.1 },
+  { company: "BETA Technologies", sector: "Electric aviation", exitValueB: 6.6 },
+  { company: "Circle", sector: "Crypto", exitValueB: 6.4 },
+  { company: "Netskope", sector: "Cybersecurity", exitValueB: 6.4 },
+];
+
 export const seedLiveEvents: LiveFlowEvent[] = [
   {
-    id: "q1-2026-capital",
+    id: "h1-2026-capital",
     type: "capital",
-    headline: "Q1 US venture deal value confirmed",
-    detail: "Five deals explain 73.2% of the quarter, so breadth remains weak.",
+    headline: "H1 US venture deal value reached $412.7B",
+    detail: "The half-year total exceeded every prior full-year US venture total, while mega-rounds kept breadth narrow.",
     sector: "All sectors",
-    amountB: 267.2,
-    observedAt: "2026-04-15T13:00:00.000Z",
-    sourceAsOf: "2026-03-31",
+    amountB: 412.7,
+    observedAt: "2026-07-09T13:00:00.000Z",
+    sourceAsOf: "2026-06-30",
     source: "PitchBook-NVCA Venture Monitor",
-    sourceUrl: SOURCE_URLS.nvcaQ1,
+    sourceUrl: SOURCE_URLS.nvcaQ2,
     confidence: "confirmed",
   },
   {
-    id: "q1-2026-ai",
+    id: "h1-2026-ai",
     type: "capital",
-    headline: "AI absorbs 88.8% of Q1 deal value",
-    detail: "AI represented 42.5% of deal count; dollars are more concentrated than deals.",
+    headline: "AI absorbed $355.9B in H1",
+    detail: "AI represented about 86% of US venture deal value through June.",
     sector: "AI & ML",
-    amountB: 237.27,
-    observedAt: "2026-04-15T13:01:00.000Z",
-    sourceAsOf: "2026-03-31",
+    amountB: 355.9,
+    observedAt: "2026-07-09T13:01:00.000Z",
+    sourceAsOf: "2026-06-30",
     source: "PitchBook-NVCA Venture Monitor",
-    sourceUrl: SOURCE_URLS.nvcaQ1,
+    sourceUrl: SOURCE_URLS.nvcaQ2,
     confidence: "confirmed",
   },
   {
-    id: "macro-fed-june",
+    id: "q1-2026-crypto",
+    type: "capital",
+    headline: "Crypto startups raised roughly $4B in Q1",
+    detail: "Trading, exchange, investing and lending captured roughly $2.6B across the quarter.",
+    sector: "Crypto",
+    amountB: 4,
+    observedAt: "2026-05-28T12:00:00.000Z",
+    sourceAsOf: "2026-03-31",
+    source: "Galaxy Research",
+    sourceUrl: SOURCE_URLS.galaxyCryptoQ1,
+    confidence: "confirmed",
+  },
+  {
+    id: "macro-fed-july",
     type: "macro",
     headline: "Policy rate remains restrictive",
     detail: "Fed target upper bound: 3.75%. Treat this as macro context, not a causal signal by itself.",
     sector: "Macro",
-    observedAt: "2026-06-23T12:00:00.000Z",
-    sourceAsOf: "2026-06-23",
+    observedAt: "2026-07-20T12:00:00.000Z",
+    sourceAsOf: "2026-07-20",
     source: "Federal Reserve via FRED",
     sourceUrl: SOURCE_URLS.fred,
     confidence: "confirmed",
@@ -146,6 +207,14 @@ export const seedLiveEvents: LiveFlowEvent[] = [
 ];
 
 export const sourceLedger = [
+  {
+    name: "Galaxy Research",
+    role: "Crypto startup capital, deal count, stage and category allocation",
+    cadence: "Quarterly",
+    coverage: "2016 onward",
+    access: "Public research summary",
+    url: SOURCE_URLS.galaxyCryptoQ1,
+  },
   {
     name: "NVCA / PitchBook",
     role: "20-year deal values, counts, sector and stage splits",

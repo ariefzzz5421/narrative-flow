@@ -52,7 +52,7 @@ export function AiConcentrationChart() {
         <LineChart data={aiFlow} margin={{ top: 12, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid stroke="var(--color-rule-dark)" vertical={false} />
           <XAxis dataKey="year" tick={{ fill: "var(--color-paper-3)", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={20} />
-          <YAxis tick={{ fill: "var(--color-paper-3)", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(value) => `${value}%`} domain={[0, 70]} />
+          <YAxis tick={{ fill: "var(--color-paper-3)", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(value) => `${value}%`} domain={[0, 100]} />
           <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`${Number(value).toFixed(1)}%`, "AI share"]} />
           <Line type="monotone" dataKey="share" name="AI share" stroke="var(--color-accent-soft)" strokeWidth={2.5} dot={{ fill: "var(--color-graphite)", stroke: "var(--color-accent-soft)", r: 3 }} />
         </LineChart>
