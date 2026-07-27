@@ -13,7 +13,8 @@ async function render(pathname = "/") {
 }
 
 for (const [pathname, expected] of [
-  ["/", /Follow capital/],
+  ["/", /Money reveals the narrative/],
+  ["/global-venture", /Who moved the money/],
   ["/history", /Twenty years of venture deployment/],
   ["/current-year", /Capital is moving/],
   ["/stock", /Private money meets public markets/],

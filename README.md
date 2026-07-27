@@ -7,6 +7,7 @@ Narrative Flow is a venture-capital allocation research platform. It separates c
 - `/` - catch-all funding workbench with year selector and sector routing
 - `/history` - 2006-2025 US/global VC history and narrative regimes
 - `/current-year` - 2026 H1 snapshot, macro context, and WebSocket feed
+- `/global-venture` - global VC totals, regional flow, selected firms, and event-aligned S&P 500/BTC references
 - `/ai` - US AI venture value and concentration checkpoints
 - `/crypto` - global Q1 2026 crypto startup funding by category and stage
 - `/stock` - VC-backed IPO and acquisition exits into public markets
@@ -15,7 +16,7 @@ Narrative Flow is a venture-capital allocation research platform. It separates c
 
 ## Data coverage
 
-The 20-year series and 2025 sector split come from the public NVCA/PitchBook data pack. Current-year numbers use the Q2 2026 PitchBook-NVCA Venture Monitor; crypto uses Galaxy Research. OECD, SEC Form D, and FRED are documented as additional ingestion connectors. SEC Form D remains labelled as an exempt-offering proxy, not pure venture capital.
+The 20-year series and 2025 sector split come from the public NVCA/PitchBook data pack. Current-year numbers use the Q2 2026 PitchBook-NVCA Venture Monitor; crypto uses Galaxy Research. KPMG Venture Pulse supplies Q4 2025 global and regional context. The S&P 500 reference uses year-end values from NYU Damodaran with S&P Dow Jones Indices linked as the official index source; Bitcoin uses Coin Metrics PriceUSD. OECD, SEC Form D, and FRED are documented as additional ingestion connectors. SEC Form D remains labelled as an exempt-offering proxy, not pure venture capital.
 
 Historical annual totals are public and comparable. Exact historical sector taxonomies are not fabricated when the underlying licensed data is unavailable. Crypto is global, NVCA totals are US-focused, and those universes are shown separately rather than added together.
 

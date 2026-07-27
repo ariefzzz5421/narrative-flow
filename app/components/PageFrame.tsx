@@ -7,12 +7,8 @@ export function PageFrame({ children }: { children: ReactNode }) {
       <AppNav />
       <main>{children}</main>
       <footer className="site-footer">
-        <p>Follow capital.<br />Question the story.</p>
-        <div>
-          <span>Narrative Flow</span>
-          <span>Evidence before narrative</span>
-          <span>Data checked 22 Jul 2026</span>
-        </div>
+        <p>© 2026 Narrative Flow · Evidence before narrative · Data checked 28 Jul 2026</p>
+        <span>Research only · Not investment advice</span>
       </footer>
     </div>
   );

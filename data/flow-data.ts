@@ -14,6 +14,20 @@ export const SOURCE_URLS = {
     "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.TPS&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_VC%40DF_VC_INV",
   sec: "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
   fred: "https://fred.stlouisfed.org/series/DFEDTARU",
+  sp500: "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+  sp500Official: "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+  coinMetrics: "https://docs.coinmetrics.io/api/v4/",
+  kpmgGlobal:
+    "https://kpmg.com/xx/en/media/press-releases/2026/01/global-vc-investment-surges-to-138-billion-in-q4-25.html",
+  fedGfc:
+    "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath",
+  bankOfEnglandBrexit:
+    "https://www.bankofengland.co.uk/news/2016/june/eu-referendum-your-questions-answered",
+  whoPandemic:
+    "https://www.who.int/news-room/speeches/item/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020",
+  fedHikes:
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+  fdicSvb: "https://www.fdic.gov/news/press-releases/2023/pr23019.html",
 } as const;
 
 const regimes = {
@@ -70,6 +84,133 @@ export const annualFlows: AnnualFlow[] = annualRaw.map(
     };
   },
 );
+
+export const globalEvents = [
+  {
+    year: 2008,
+    code: "GFC",
+    title: "Global financial crisis",
+    detail: "Credit stress culminated in the 2008 financial crisis and a severe global recession.",
+    sourceUrl: SOURCE_URLS.fedGfc,
+  },
+  {
+    year: 2016,
+    code: "BREXIT",
+    title: "UK votes to leave the EU",
+    detail: "The referendum added a new period of policy and market uncertainty.",
+    sourceUrl: SOURCE_URLS.bankOfEnglandBrexit,
+  },
+  {
+    year: 2020,
+    code: "COVID",
+    title: "COVID-19 pandemic and emergency easing",
+    detail: "WHO characterized COVID-19 as a pandemic; central banks moved rates toward zero.",
+    sourceUrl: SOURCE_URLS.whoPandemic,
+  },
+  {
+    year: 2022,
+    code: "HIKES",
+    title: "Federal Reserve hiking cycle",
+    detail: "The Fed began raising its target range in March as inflation stayed elevated.",
+    sourceUrl: SOURCE_URLS.fedHikes,
+  },
+  {
+    year: 2023,
+    code: "SVB",
+    title: "Silicon Valley Bank fails",
+    detail: "SVB was closed on 10 March 2023 and the FDIC was appointed receiver.",
+    sourceUrl: SOURCE_URLS.fdicSvb,
+  },
+] as const;
+
+const sp500YearEndRaw = [
+  [2006, 1418.3], [2007, 1468.36], [2008, 903.25], [2009, 1115.1],
+  [2010, 1257.64], [2011, 1257.6], [2012, 1426.19], [2013, 1848.36],
+  [2014, 2058.9], [2015, 2043.9], [2016, 2238.83], [2017, 2673.61],
+  [2018, 2506.85], [2019, 3230.78], [2020, 3756.07], [2021, 4766.18],
+  [2022, 3839.5], [2023, 4769.8], [2024, 5881.63], [2025, 6845.5],
+] as const;
+
+const sp500Base = sp500YearEndRaw[0][1];
+export const sp500Reference = sp500YearEndRaw.map(([year, value]) => ({
+  year,
+  value,
+  indexed: Number(((value / sp500Base) * 100).toFixed(1)),
+}));
+
+const btcYearEndRaw = [
+  [2010, 0.3], [2011, 4.71], [2012, 13.55], [2013, 729.56],
+  [2014, 320.66], [2015, 429.68], [2016, 968.97], [2017, 13921.48],
+  [2018, 3687.2], [2019, 7167.4], [2020, 29022.67], [2021, 46355.12],
+  [2022, 16524.22], [2023, 42217.16], [2024, 93389.73], [2025, 87516.98],
+] as const;
+
+export const btcReference = btcYearEndRaw.map(([year, value]) => ({ year, value }));
+
+export const globalRegionalQ42025 = [
+  { region: "Americas", valueB: 95.1, share: 68.9 },
+  { region: "Asia", valueB: 21.4, share: 15.5 },
+  { region: "Europe", valueB: 21.1, share: 15.3 },
+] as const;
+
+export const globalVentureFirms = [
+  {
+    name: "Sequoia Capital",
+    footprint: "US · Europe",
+    focus: "AI, enterprise, consumer, fintech, deep tech",
+    examples: "Anthropic · Stripe · SpaceX",
+    url: "https://sequoiacap.com/our-companies/",
+  },
+  {
+    name: "Andreessen Horowitz",
+    footprint: "US · global portfolio",
+    focus: "AI, enterprise, consumer, bio, crypto, fintech",
+    examples: "Databricks · Coinbase · GitHub",
+    url: "https://a16z.com/investments/",
+  },
+  {
+    name: "Accel",
+    footprint: "US · Europe · India",
+    focus: "Enterprise software, security, consumer, fintech",
+    examples: "Slack · Spotify · Flipkart",
+    url: "https://www.accel.com/companies",
+  },
+  {
+    name: "General Catalyst",
+    footprint: "US · Europe · India",
+    focus: "Applied AI, healthcare, climate, resilience",
+    examples: "Airbnb · Stripe · Anduril",
+    url: "https://www.generalcatalyst.com/portfolio",
+  },
+  {
+    name: "Lightspeed",
+    footprint: "US · Europe · India · Southeast Asia",
+    focus: "Enterprise, consumer, fintech, health",
+    examples: "Affirm · Rubrik · Mulesoft",
+    url: "https://lsvp.com/portfolio/",
+  },
+  {
+    name: "Index Ventures",
+    footprint: "US · Europe",
+    focus: "AI, SaaS, fintech, gaming, security",
+    examples: "Figma · Revolut · Discord",
+    url: "https://www.indexventures.com/companies/",
+  },
+  {
+    name: "Bessemer Venture Partners",
+    footprint: "US · Europe · India · Israel",
+    focus: "Cloud, fintech, healthcare, cybersecurity",
+    examples: "Shopify · Twilio · Toast",
+    url: "https://www.bvp.com/portfolio",
+  },
+  {
+    name: "SoftBank Vision Fund",
+    footprint: "Global growth",
+    focus: "AI, fintech, commerce, logistics",
+    examples: "Coupang · Grab · ByteDance",
+    url: "https://group.softbank/en/vision-fund/portfolio",
+  },
+] as const;
 
 export const sectors2025: SectorFlow[] = [
   { sector: "Software", valueB: 166.56, color: "var(--color-accent)" },

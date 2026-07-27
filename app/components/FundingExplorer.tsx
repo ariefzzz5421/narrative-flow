@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Info } from "lucide-react";
 import { useState } from "react";
-import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { annualFlows, currentYearSnapshot, sectors2025, SOURCE_URLS } from "../../data/flow-data";
+import { Bar, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { annualFlows, currentYearSnapshot, globalEvents, sectors2025, SOURCE_URLS } from "../../data/flow-data";
+import { SectorIcon } from "./SectorIcon";
 
 const currentRow = {
   year: 2026,
@@ -50,7 +51,7 @@ export function FundingExplorer() {
 
       <div className="workbench-grid">
         <article className="cycle-panel">
-          <div className="panel-title"><div><span>01 · capital cycle</span><h3>US and global deployment</h3></div><p>USD billions</p></div>
+          <div className="panel-title"><div><span>Capital cycle</span><h3>US and global deployment</h3></div><p>USD billions</p></div>
           <div className="workbench-chart" role="img" aria-label="US and global venture deal value from 2006 through current 2026 data">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartRows} margin={{ top: 14, right: 8, left: -18, bottom: 0 }} onClick={(state) => { const year = state?.activeLabel; if (typeof year === "number") setSelectedYear(year); }}>
@@ -58,6 +59,7 @@ export function FundingExplorer() {
                 <XAxis dataKey="year" tick={{ fill: "var(--color-ink-4)", fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={20} />
                 <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(value) => `$${value}B`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(value, name) => [value == null ? "Unavailable" : `$${Number(value).toFixed(1)}B`, name === "usDealValueB" ? "US" : "Global"]} />
+                {globalEvents.map((event) => <ReferenceLine key={event.code} x={event.year} stroke="var(--color-warning)" strokeDasharray="3 5" strokeOpacity={0.55} />)}
                 <Bar dataKey="usDealValueB" name="US" fill="var(--color-accent)" maxBarSize={18} />
                 <Line type="monotone" dataKey="globalDealValueB" name="Global" stroke="var(--color-ink)" strokeWidth={2} dot={false} connectNulls={false} />
               </ComposedChart>
@@ -67,9 +69,9 @@ export function FundingExplorer() {
         </article>
 
         <article className="sector-panel-card">
-          <div className="panel-title"><div><span>02 · sector destination</span><h3>{selectedYear} allocation</h3></div><p>{selectedYear === 2026 ? "US · H1" : "US · annual"}</p></div>
+          <div className="panel-title"><div><span>Sector destination</span><h3>{selectedYear} allocation</h3></div><p>{selectedYear === 2026 ? "US · H1" : "US · annual"}</p></div>
           {sectors.length ? (
-            <div className="sector-bars">{sectors.map((item) => <div className="sector-bar-row" key={item.label}><div><span>{item.label}</span><strong>${item.valueB.toFixed(2)}B</strong></div><div className="bar-rail"><i style={{ background: item.color, transform: `scaleX(${item.valueB / maxSector})` }} /></div></div>)}</div>
+            <div className="sector-bars">{sectors.map((item) => <div className="sector-bar-row" key={item.label}><div><span className="sector-label"><SectorIcon sector={item.label} size="sm" />{item.label}</span><strong>${item.valueB.toFixed(2)}B</strong></div><div className="bar-rail"><i style={{ background: item.color, transform: `scaleX(${item.valueB / maxSector})` }} /></div></div>)}</div>
           ) : (
             <div className="data-gap"><Info size={18} aria-hidden="true" /><strong>Exact public sector split is unavailable for {selectedYear}.</strong><p>The annual total above is confirmed. A comparable historical sector taxonomy requires licensed PitchBook data, so this dashboard does not invent a split.</p></div>
           )}
@@ -78,6 +80,7 @@ export function FundingExplorer() {
       </div>
 
       <div className="route-ledger">
+        <Link href="/global-venture"><span>Global venture</span><strong>$501.1B</strong><small>2025 · firms + market context</small><ArrowRight size={17} aria-hidden="true" /></Link>
         <Link href="/ai"><span>AI</span><strong>$355.9B</strong><small>H1 2026 · 86% of US VC</small><ArrowRight size={17} aria-hidden="true" /></Link>
         <Link href="/crypto"><span>Crypto</span><strong>~$4.0B</strong><small>Q1 2026 · global startup funding</small><ArrowRight size={17} aria-hidden="true" /></Link>
         <Link href="/stock"><span>Public handoff</span><strong>$217.1B</strong><small>2025 VC-backed exit value</small><ArrowRight size={17} aria-hidden="true" /></Link>

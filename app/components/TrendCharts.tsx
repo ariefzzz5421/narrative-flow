@@ -6,12 +6,13 @@ import {
   CartesianGrid,
   Line,
   LineChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
-import { aiFlow, annualFlows } from "../../data/flow-data";
+import { aiFlow, annualFlows, globalEvents } from "../../data/flow-data";
 
 const tooltipStyle = {
   background: "var(--color-graphite)",
@@ -37,6 +38,16 @@ export function TwentyYearChart() {
           <XAxis dataKey="year" tick={{ fill: "var(--color-ink-4)", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={22} />
           <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(value) => `$${value}B`} />
           <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toFixed(2)}B`]} />
+          {globalEvents.map((event) => (
+            <ReferenceLine
+              key={event.code}
+              x={event.year}
+              stroke="var(--color-warning)"
+              strokeDasharray="3 5"
+              strokeOpacity={0.6}
+              label={{ value: event.code, position: "insideTopLeft", fill: "var(--color-warning)", fontSize: 9 }}
+            />
+          ))}
           <Area type="monotone" dataKey="globalDealValueB" name="Global" stroke="var(--color-accent)" fill="url(#globalFill)" strokeWidth={2} />
           <Line type="monotone" dataKey="usDealValueB" name="US" stroke="var(--color-ink)" strokeWidth={2} dot={false} />
         </AreaChart>

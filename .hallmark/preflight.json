@@ -1,8 +1,8 @@
 {
-  "date": "2026-07-19",
+  "date": "2026-07-28",
   "framework": "Next.js App Router via vinext",
   "fontStack": "Space Grotesk display, Geist body, JetBrains Mono data",
-  "palette": "Coral OKLCH tokens with true light and dark modes",
-  "motion": "Motion-cut; CSS transform and opacity only",
+  "palette": "Midnight graphite with phosphor-lime accent; dark default plus light option",
+  "motion": "Data reveal, short panel reveal, transform and opacity only",
   "spacing": "4pt semantic scale"
 }
