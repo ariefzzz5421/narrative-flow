@@ -2,7 +2,7 @@
   "date": "2026-07-28",
   "framework": "Next.js App Router via vinext",
   "fontStack": "Space Grotesk display, Geist body, JetBrains Mono data",
-  "palette": "Midnight graphite with phosphor-lime accent; dark default plus light option",
-  "motion": "Data reveal, short panel reveal, transform and opacity only",
+  "palette": "Institutional deep navy with warm-white ink and restrained steel-blue accent; dark default plus light option",
+  "motion": "Event-marker selection, short panel reveal, transform and opacity only",
   "spacing": "4pt semantic scale"
 }

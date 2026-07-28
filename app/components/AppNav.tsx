@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const destinations = [
+  { href: "/vc-leaderboard", label: "VC leaderboard", detail: "AUM, selected LP performance and portfolios" },
   { href: "/global-venture", label: "Global venture", detail: "Firms, regions, events and market references" },
   { href: "/stock", label: "Stock", detail: "VC-backed exits and IPO handoff" },
   { href: "/crypto", label: "Crypto", detail: "Startup funding and category flow" },

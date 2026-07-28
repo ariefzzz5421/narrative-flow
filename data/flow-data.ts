@@ -85,16 +85,34 @@ export const annualFlows: AnnualFlow[] = annualRaw.map(
   },
 );
 
+function decimalYear(isoDate: string) {
+  const date = new Date(isoDate);
+  const year = date.getUTCFullYear();
+  const start = Date.UTC(year, 0, 1);
+  const end = Date.UTC(year + 1, 0, 1);
+  return Number((year + (date.getTime() - start) / (end - start)).toFixed(4));
+}
+
 export const globalEvents = [
   {
     year: 2008,
+    occurredAt: "2008-09-15",
+    timelineX: decimalYear("2008-09-15"),
+    dateLabel: "15 Sep 2008",
+    timeLabel: "Date confirmed · time not standardized",
+    precision: "date",
     code: "GFC",
-    title: "Global financial crisis",
-    detail: "Credit stress culminated in the 2008 financial crisis and a severe global recession.",
+    title: "Lehman files for bankruptcy",
+    detail: "Lehman Brothers’ bankruptcy became a defining escalation of the global financial crisis.",
     sourceUrl: SOURCE_URLS.fedGfc,
   },
   {
     year: 2016,
+    occurredAt: "2016-06-23",
+    timelineX: decimalYear("2016-06-23"),
+    dateLabel: "23 Jun 2016",
+    timeLabel: "Referendum day · event spans the voting period",
+    precision: "date",
     code: "BREXIT",
     title: "UK votes to leave the EU",
     detail: "The referendum added a new period of policy and market uncertainty.",
@@ -102,22 +120,37 @@ export const globalEvents = [
   },
   {
     year: 2020,
+    occurredAt: "2020-03-11",
+    timelineX: decimalYear("2020-03-11"),
+    dateLabel: "11 Mar 2020",
+    timeLabel: "Date confirmed · briefing page has no UTC timestamp",
+    precision: "date",
     code: "COVID",
-    title: "COVID-19 pandemic and emergency easing",
-    detail: "WHO characterized COVID-19 as a pandemic; central banks moved rates toward zero.",
+    title: "WHO characterizes COVID-19 as a pandemic",
+    detail: "WHO’s media briefing marked the pandemic characterization; emergency policy easing followed.",
     sourceUrl: SOURCE_URLS.whoPandemic,
   },
   {
     year: 2022,
+    occurredAt: "2022-03-16T18:00:00Z",
+    timelineX: decimalYear("2022-03-16T18:00:00Z"),
+    dateLabel: "16 Mar 2022",
+    timeLabel: "14:00 ET · 18:00 UTC",
+    precision: "minute",
     code: "HIKES",
-    title: "Federal Reserve hiking cycle",
-    detail: "The Fed began raising its target range in March as inflation stayed elevated.",
+    title: "Federal Reserve starts hiking cycle",
+    detail: "The FOMC raised the target range by 25 basis points as inflation stayed elevated.",
     sourceUrl: SOURCE_URLS.fedHikes,
   },
   {
     year: 2023,
+    occurredAt: "2023-03-10",
+    timelineX: decimalYear("2023-03-10"),
+    dateLabel: "10 Mar 2023",
+    timeLabel: "Date confirmed · closure notice has no UTC timestamp",
+    precision: "date",
     code: "SVB",
-    title: "Silicon Valley Bank fails",
+    title: "Silicon Valley Bank is closed",
     detail: "SVB was closed on 10 March 2023 and the FDIC was appointed receiver.",
     sourceUrl: SOURCE_URLS.fdicSvb,
   },

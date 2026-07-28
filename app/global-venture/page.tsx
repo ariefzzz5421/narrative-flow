@@ -61,7 +61,7 @@ export default function GlobalVenturePage() {
       <section className="firm-directory">
         <header className="benchmark-heading">
           <div><p className="overline">Firm directory</p><h2>Selected global venture investors.</h2></div>
-          <p>This is a sourced orientation list, not a league table or claim that every firm participated in every 2025 deal.</p>
+          <p>This orientation list links to official portfolios. Use the leaderboard for disclosed AUM and selected LP performance.</p>
         </header>
         <div className="firm-table" role="table" aria-label="Selected global venture capital firms">
           <div className="firm-row firm-header" role="row"><span>Firm</span><span>Footprint</span><span>Focus</span><span>Selected portfolio</span></div>
@@ -74,6 +74,9 @@ export default function GlobalVenturePage() {
             </a>
           ))}
         </div>
+        <a className="text-action directory-action" href="/vc-leaderboard">
+          Open VC AUM leaderboard <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
       </section>
 
       <MarketReferenceCharts />

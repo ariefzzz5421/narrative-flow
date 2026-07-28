@@ -15,6 +15,7 @@ async function render(pathname = "/") {
 for (const [pathname, expected] of [
   ["/", /Money reveals the narrative/],
   ["/global-venture", /Who moved the money/],
+  ["/vc-leaderboard", /VC scale is public/],
   ["/history", /Twenty years of venture deployment/],
   ["/current-year", /Capital is moving/],
   ["/stock", /Private money meets public markets/],
@@ -36,4 +37,15 @@ test("health endpoint reports websocket service", async () => {
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.stream, "websocket");
+});
+
+test("VC leaderboard API keeps source and performance scope explicit", async () => {
+  const response = await render("/api/vc-leaderboard?sort=irr");
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.free, true);
+  assert.equal(body.query.sort, "irr");
+  assert.ok(body.firms.length >= 7);
+  assert.match(body.sourcePolicy, /official/i);
+  assert.match(body.firms[0].performance.note, /not a firm-wide return/i);
 });

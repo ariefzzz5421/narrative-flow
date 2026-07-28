@@ -12,6 +12,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ArrowUpRight, CalendarClock } from "lucide-react";
+import { useState } from "react";
 import {
   annualFlows,
   btcReference,
@@ -19,6 +21,8 @@ import {
   SOURCE_URLS,
   sp500Reference,
 } from "../../data/flow-data";
+
+type GlobalEvent = (typeof globalEvents)[number];
 
 const tooltipStyle = {
   background: "var(--color-graphite)",
@@ -29,25 +33,81 @@ const tooltipStyle = {
   fontSize: "var(--text-xs)",
 };
 
-function EventLines({ withLabels = false }: { withLabels?: boolean }) {
-  return globalEvents.map((event) => (
-    <ReferenceLine
-      key={event.code}
-      x={event.year}
-      stroke="var(--color-warning)"
-      strokeDasharray="3 5"
-      strokeOpacity={0.65}
-      label={withLabels ? {
-        value: event.code,
-        position: "insideTopLeft",
-        fill: "var(--color-warning)",
-        fontSize: 9,
-      } : undefined}
-    />
-  ));
+function EventMarkerLabel({
+  viewBox,
+  event,
+  active,
+  onSelect,
+}: {
+  viewBox?: { x?: number; y?: number };
+  event: GlobalEvent;
+  active: boolean;
+  onSelect: (code: string) => void;
+}) {
+  const x = viewBox?.x ?? 0;
+  const y = viewBox?.y ?? 0;
+  return (
+    <g
+      className={`chart-event-marker${active ? " is-active" : ""}`}
+      transform={`translate(${x - 26} ${y + 2})`}
+      onClick={() => onSelect(event.code)}
+      role="button"
+      aria-label={`Select ${event.title}, ${event.dateLabel}`}
+      tabIndex={0}
+      onKeyDown={(keyEvent) => {
+        if (keyEvent.key === "Enter" || keyEvent.key === " ") onSelect(event.code);
+      }}
+    >
+      <rect width="52" height="31" rx="3" />
+      <path d="M23 31 L29 31 L26 37 Z" />
+      <text x="26" y="12" textAnchor="middle">{event.code}</text>
+      <text className="chart-event-date" x="26" y="24" textAnchor="middle">{event.dateLabel.replace(" 20", " ’")}</text>
+    </g>
+  );
+}
+
+function EventLines({
+  activeCode,
+  onSelect,
+  withLabels = false,
+}: {
+  activeCode: string;
+  onSelect: (code: string) => void;
+  withLabels?: boolean;
+}) {
+  return globalEvents.map((event) => {
+    const active = activeCode === event.code;
+    return (
+      <ReferenceLine
+        key={event.code}
+        x={event.timelineX}
+        stroke="var(--color-warning)"
+        strokeDasharray={active ? undefined : "3 5"}
+        strokeOpacity={active ? 0.95 : 0.38}
+        strokeWidth={active ? 1.75 : 1}
+        onClick={() => onSelect(event.code)}
+        label={
+          withLabels
+            ? (props) => (
+                <EventMarkerLabel
+                  {...props}
+                  event={event}
+                  active={active}
+                  onSelect={onSelect}
+                />
+              )
+            : undefined
+        }
+      />
+    );
+  });
 }
 
 export function MarketReferenceCharts() {
+  const [activeCode, setActiveCode] = useState<string>(globalEvents[2].code);
+  const activeEvent =
+    globalEvents.find((event) => event.code === activeCode) ?? globalEvents[2];
+
   return (
     <section className="benchmark-suite" aria-labelledby="benchmark-title">
       <header className="benchmark-heading">
@@ -56,19 +116,42 @@ export function MarketReferenceCharts() {
           <h2 id="benchmark-title">Capital, public risk, and Bitcoin.</h2>
         </div>
         <p>
-          Shared event markers align the dates. They are context, not proof that one event caused every move.
+          Select an arrow marker to align its official timestamp across the
+          three charts. Timing is context, not proof of causality.
         </p>
       </header>
 
       <div className="event-rail" aria-label="Important global events used in all charts">
         {globalEvents.map((event) => (
-          <a href={event.sourceUrl} target="_blank" rel="noreferrer" key={event.code}>
-            <span>{event.year}</span>
+          <button
+            type="button"
+            aria-pressed={activeCode === event.code}
+            className={activeCode === event.code ? "is-selected" : undefined}
+            onClick={() => setActiveCode(event.code)}
+            key={event.code}
+          >
+            <span>{event.dateLabel}</span>
             <strong>{event.code}</strong>
             <small>{event.title}</small>
-          </a>
+          </button>
         ))}
       </div>
+
+      <article className="event-dossier" aria-live="polite">
+        <div className="event-dossier-code">{activeEvent.code}</div>
+        <div>
+          <span><CalendarClock size={14} aria-hidden="true" /> Exact source precision</span>
+          <h3>{activeEvent.title}</h3>
+          <p>{activeEvent.detail}</p>
+        </div>
+        <dl>
+          <div><dt>Date</dt><dd>{activeEvent.dateLabel}</dd></div>
+          <div><dt>Time</dt><dd>{activeEvent.timeLabel}</dd></div>
+        </dl>
+        <a href={activeEvent.sourceUrl} target="_blank" rel="noreferrer">
+          Official source <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </article>
 
       <div className="benchmark-grid">
         <article className="benchmark-chart">
@@ -76,21 +159,15 @@ export function MarketReferenceCharts() {
             <div><span>Global venture</span><strong>$501.1B</strong></div>
             <small>2025 deal value · USD billions</small>
           </header>
-          <div className="benchmark-canvas" role="img" aria-label="Global venture deal value with important global event markers from 2006 to 2025">
+          <div className="benchmark-canvas" role="img" aria-label="Global venture deal value with selectable global event arrow markers from 2006 to 2025">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={annualFlows} margin={{ top: 26, right: 12, left: -15, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="vcBenchmarkFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={0.22} />
-                    <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+              <AreaChart data={annualFlows} margin={{ top: 48, right: 22, left: -15, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(value) => `$${value}B`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toFixed(1)}B`, "Global VC"]} labelFormatter={(year) => `Year ${year}`} />
-                <EventLines withLabels />
-                <Area type="monotone" dataKey="globalDealValueB" stroke="var(--color-accent)" fill="url(#vcBenchmarkFill)" strokeWidth={2.2} dot={false} />
+                <EventLines activeCode={activeCode} onSelect={setActiveCode} withLabels />
+                <Area type="monotone" dataKey="globalDealValueB" stroke="var(--color-accent)" fill="var(--color-accent)" fillOpacity={0.1} strokeWidth={2.2} dot={false} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -101,14 +178,14 @@ export function MarketReferenceCharts() {
             <div><span>S&amp;P 500</span><strong>482.7</strong></div>
             <small>2006 = 100 · year-end price index</small>
           </header>
-          <div className="benchmark-canvas" role="img" aria-label="S&P 500 indexed year-end price series with important global event markers from 2006 to 2025">
+          <div className="benchmark-canvas" role="img" aria-label="S&P 500 indexed year-end price series aligned to the selected global event">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={sp500Reference} margin={{ top: 26, right: 12, left: -15, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(value) => `${value}`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(value, name) => [name === "indexed" ? Number(value).toFixed(1) : Number(value).toLocaleString("en-US"), name === "indexed" ? "Indexed" : "Year-end level"]} labelFormatter={(year) => `Year ${year}`} />
-                <EventLines />
+                <EventLines activeCode={activeCode} onSelect={setActiveCode} />
                 <Line type="monotone" dataKey="indexed" name="indexed" stroke="var(--color-signal-2)" strokeWidth={2.2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
@@ -120,14 +197,14 @@ export function MarketReferenceCharts() {
             <div><span>Bitcoin</span><strong>$87.5K</strong></div>
             <small>2025 year-end · log scale</small>
           </header>
-          <div className="benchmark-canvas" role="img" aria-label="Bitcoin year-end USD price on a logarithmic scale with important global event markers from 2010 to 2025">
+          <div className="benchmark-canvas" role="img" aria-label="Bitcoin year-end USD price on a logarithmic scale aligned to the selected global event">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={btcReference} margin={{ top: 26, right: 12, left: -4, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis scale="log" domain={[0.1, 100000]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} ticks={[1, 10, 100, 1000, 10000, 100000]} tickFormatter={(value) => value >= 1000 ? `$${value / 1000}K` : `$${value}`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 })}`, "BTC"]} labelFormatter={(year) => `Year ${year}`} />
-                <EventLines />
+                <EventLines activeCode={activeCode} onSelect={setActiveCode} />
                 <Line type="monotone" dataKey="value" stroke="var(--color-warning)" strokeWidth={2.2} dot={false} />
               </LineChart>
             </ResponsiveContainer>

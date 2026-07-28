@@ -1,83 +1,132 @@
 # Design — Narrative Flow
 
-A locked design system for the whole analytics product. Every route shares the
-same data-first visual language; route-level variation comes from the content,
-not from swapping themes.
+This is the locked design system for the analytics product. Every route uses the
+same institutional research language; route variation comes from the dataset and
+decision task, not from a theme swap.
 
-## Genre
+## Genre and audience
 
-Atmospheric.
+- Genre: modern-minimal, data-dense institutional research.
+- Primary audience: investors, founders, analysts, and researchers comparing
+  capital allocation across time, sectors, and firms.
+- Default appearance: dark. Light mode remains a first-class preference.
 
 ## Macrostructure family
 
-- Marketing / landing: Stat-Led with a compact market tape and evidence-first charts.
-- Analytics routes: Workbench with one primary chart, supporting metrics, and a source ledger.
-- Research / history: Long Document with a shared event rail and aligned chart annotations.
+- Landing: stat-led allocation workbench.
+- Analytics: Split Studio with one primary analytical surface and a compact
+  evidence ledger.
+- VC leaderboard: Catalogue with sortable tabular data and a selected-firm dossier.
+- Research/history: Long Document with a shared event rail and aligned annotations.
 
-## Theme
+## Theme — Institutional Navy
 
-- `--color-paper`: `oklch(14% 0.012 145)`
-- `--color-paper-2`: `oklch(18% 0.014 145)`
-- `--color-ink`: `oklch(96% 0.010 115)`
-- `--color-ink-2`: `oklch(89% 0.012 115)`
-- `--color-rule`: `oklch(29% 0.018 145)`
-- `--color-accent`: `oklch(84% 0.205 123)`
-- `--color-focus`: `oklch(90% 0.190 123)`
+- `--color-paper`: `oklch(15% 0.020 255)`
+- `--color-paper-2`: `oklch(19% 0.024 255)`
+- `--color-paper-3`: `oklch(23% 0.026 255)`
+- `--color-ink`: `oklch(95% 0.010 250)`
+- `--color-ink-2`: `oklch(86% 0.014 250)`
+- `--color-rule`: `oklch(29% 0.026 255)`
+- `--color-accent`: `oklch(67% 0.140 245)`
+- `--color-focus`: `oklch(74% 0.160 245)`
 
-Light mode is retained as an accessibility and user-preference option. Dark mode
-is the default and the primary art direction.
+Steel blue is reserved for selected states, chart emphasis, and primary actions.
+It should occupy less than five percent of a typical viewport. There are no
+decorative gradients, neon glows, or glass panels.
 
 ## Typography
 
-- Display: Space Grotesk, weight 600, normal.
+- Display: Space Grotesk, weight 600.
 - Body: Geist, weight 400–600.
 - Data: JetBrains Mono, weight 400–600.
-- Display tracking: `-0.05em`.
-- Type scale anchor: `--text-display = clamp(4rem, 11vw, 10rem)`.
+- Display tracking: `-0.045em`.
+- Headline anchor: `--text-display = clamp(3.5rem, 7vw, 5.5rem)`.
+- Large data anchor: `--text-stat = clamp(4rem, 9vw, 8rem)`.
 
-## Spacing
+## Spacing and structure
 
-4-point named scale in `tokens.css`. Components use semantic tokens rather than
-route-specific spacing values.
+- Four-point named scale in `tokens.css`.
+- Corners remain compact; tables and charts use rules instead of card shadows.
+- Navigation follows N11: a compact institutional masthead with a structured
+  route catalogue.
+- Footer follows Ft1: a masthead-style research disclaimer, source date, and
+  product mark.
 
-## Motion
+## Motion and interaction
 
-- Easings: `--ease-out`, `--ease-in`, and `--ease-in-out`.
-- Number and bar reveals communicate data loading; navigation uses a short opacity/transform reveal.
-- Reduced motion collapses spatial movement to an opacity change of 150 ms or less.
+- Motion communicates selection and changes in data state.
+- Global-event arrow boxes move no more than four pixels on selection.
+- Table-row and navigation transitions use `--dur-short`.
+- Reduced motion collapses spatial movement to a 150 ms opacity transition.
+- Every interactive element supports hover, focus, active, disabled,
+  selected, loading, empty, and error states where applicable.
 
-## Microinteractions stance
+## Data language
 
-- Silent success.
-- Focus is immediate and clearly visible.
-- Hover is a secondary signal; every action remains usable by keyboard and touch.
-- No celebratory motion, cursor effects, or auto-rotating content.
-
-## CTA voice
-
-- Primary actions: compact phosphor fill, squared corners, direct verb.
-- Secondary actions: inline text with a rule or arrow.
+- AUM and RAUM are labelled separately.
+- “Gains” means a selected LP-reported fund metric, never a firm-wide return.
+- A missing comparable metric is shown as “Not publicly disclosed,” never zero.
+- Event timestamps preserve source precision. If an official source publishes
+  a date but not a standardized time, the UI says so explicitly.
+- Official firm marks are used only for identification and retain their
+  respective owners’ trademarks.
 
 ## Per-page allowances
 
-- Landing may use the generated sector atlas and restrained chart animation.
-- Analytics routes use data visualization as the enrichment.
+- Landing may use the generated sector atlas as compact navigational iconography.
+- Analytics routes use charts as the primary enrichment.
+- The leaderboard uses official firm marks, a sortable table, and one selected
+  firm dossier.
 - Research routes prioritize annotations and source links over decoration.
-
-## What pages MUST share
-
-- `NARRATIVE/FLOW` wordmark.
-- Midnight graphite surfaces and phosphor accent.
-- Space Grotesk + Geist + JetBrains Mono.
-- Source labels, period labels, and explicit unavailable states.
-- The same event IDs for aligned VC, S&P 500, and BTC annotations.
-
-## What pages MAY differ on
-
-- Hero metric and chart type.
-- Number of evidence rows.
-- Sector icon selection from the generated atlas.
 
 ## Exports
 
-The production CSS token export lives in `tokens.css`.
+### CSS custom properties
+
+The canonical production export lives in `tokens.css`.
+
+### Tailwind v4 theme mapping
+
+```css
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-paper-2);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-ink-4);
+  --color-accent: var(--color-accent);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+```
+
+### DTCG token JSON
+
+```json
+{
+  "color": {
+    "paper": { "$type": "color", "$value": "oklch(15% 0.020 255)" },
+    "ink": { "$type": "color", "$value": "oklch(95% 0.010 250)" },
+    "accent": { "$type": "color", "$value": "oklch(67% 0.140 245)" },
+    "rule": { "$type": "color", "$value": "oklch(29% 0.026 255)" }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": "4px" },
+    "md": { "$type": "dimension", "$value": "8px" }
+  }
+}
+```
+
+### shadcn CSS variables
+
+```css
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-accent-ink);
+  --border: var(--color-rule);
+  --ring: var(--color-focus);
+}
+```

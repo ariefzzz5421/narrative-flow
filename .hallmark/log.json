@@ -2,6 +2,16 @@
   {
     "date": "2026-07-28",
     "scope": "app",
+    "macrostructure": "Split Studio / Catalogue",
+    "theme": "Institutional Navy",
+    "enrichment": "Tier A interactive data visualization + official firm marks",
+    "nav": "N11",
+    "footer": "Ft1",
+    "brief": "Formal Narrative Flow redesign with exact event annotations, source-tagged VC AUM and selected LP performance leaderboard"
+  },
+  {
+    "date": "2026-07-28",
+    "scope": "app",
     "macrostructure": "Stat-Led / Workbench",
     "theme": "Midnight",
     "enrichment": "Tier C generated sector atlas + Tier A data visualization",

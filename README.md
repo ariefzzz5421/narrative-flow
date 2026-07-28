@@ -8,17 +8,21 @@ Narrative Flow is a venture-capital allocation research platform. It separates c
 - `/history` - 2006-2025 US/global VC history and narrative regimes
 - `/current-year` - 2026 H1 snapshot, macro context, and WebSocket feed
 - `/global-venture` - global VC totals, regional flow, selected firms, and event-aligned S&P 500/BTC references
+- `/vc-leaderboard` - disclosed VC AUM/RAUM, selected LP-reported fund performance, and official portfolio examples
 - `/ai` - US AI venture value and concentration checkpoints
 - `/crypto` - global Q1 2026 crypto startup funding by category and stage
 - `/stock` - VC-backed IPO and acquisition exits into public markets
 - `/api/live` - same-origin WebSocket verified replay feed
 - `/api/health` - service health
+- `/api/vc-leaderboard` - free source-tagged JSON; supports `sort=aum|irr|multiple` and `sector=<term>`
 
 ## Data coverage
 
 The 20-year series and 2025 sector split come from the public NVCA/PitchBook data pack. Current-year numbers use the Q2 2026 PitchBook-NVCA Venture Monitor; crypto uses Galaxy Research. KPMG Venture Pulse supplies Q4 2025 global and regional context. The S&P 500 reference uses year-end values from NYU Damodaran with S&P Dow Jones Indices linked as the official index source; Bitcoin uses Coin Metrics PriceUSD. OECD, SEC Form D, and FRED are documented as additional ingestion connectors. SEC Form D remains labelled as an exempt-offering proxy, not pure venture capital.
 
 Historical annual totals are public and comparable. Exact historical sector taxonomies are not fabricated when the underlying licensed data is unavailable. Crypto is global, NVCA totals are US-focused, and those universes are shown separately rather than added together.
+
+The VC leaderboard ranks only public, date-tagged AUM or RAUM disclosures. “Gains” are selected CalPERS fund or managed-account observations and are never presented as firm-wide returns. Official portfolio pages provide the selected investment examples. The endpoint is keyless and cached daily, while the underlying official sources remain periodic rather than real-time.
 
 ## Local development
 
