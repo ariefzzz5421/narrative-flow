@@ -16,6 +16,7 @@
     "realtime": "node realtime-server/server.mjs"
   },
   "dependencies": {
+    "cobe": "^2.0.1",
     "drizzle-orm": "0.45.2",
     "lucide-react": "^1.25.0",
     "next": "16.2.6",

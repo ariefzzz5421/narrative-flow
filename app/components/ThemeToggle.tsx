@@ -8,6 +8,7 @@ export function ThemeToggle() {
     document.documentElement.dataset.theme = next;
     document.documentElement.style.colorScheme = next;
     localStorage.setItem("narrative-theme", next);
+    window.dispatchEvent(new Event("narrative-theme-change"));
   };
 
   return (

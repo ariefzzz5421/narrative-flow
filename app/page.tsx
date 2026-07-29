@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, RadioTower } from "lucide-react";
+import { CapitalGlobe } from "./components/CapitalGlobe";
+import { CountryAtlas } from "./components/CountryAtlas";
 import { FundingExplorer } from "./components/FundingExplorer";
 import { PageFrame } from "./components/PageFrame";
 import { sourceLedger } from "../data/flow-data";
@@ -7,13 +9,22 @@ import { sourceLedger } from "../data/flow-data";
 export default function Home() {
   return (
     <PageFrame>
-      <section className="workbench-hero">
-        <div className="hero-stat">
-          <span>2025 global venture value</span>
-          <strong>$501.1B</strong>
+      <section className="orbital-hero">
+        <div className="orbital-hero-copy">
+          <span className="orbital-kicker"><RadioTower size={15} aria-hidden="true" /> Source-tagged capital intelligence</span>
           <h1>Money reveals the narrative.</h1>
+          <p>Trace two decades of venture deployment, identify where capital concentrates, and align the flow with global events, public markets, and Bitcoin.</p>
+          <div className="orbital-actions">
+            <Link className="primary-action" href="/global-venture">Explore global flow <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className="text-action" href="/vc-leaderboard">View VC firms</Link>
+          </div>
+          <div className="orbital-metric">
+            <span>2025 global venture value</span>
+            <strong>$501.1B</strong>
+            <small>Confirmed full-year deal value</small>
+          </div>
         </div>
-        <div className="hero-brief"><span><RadioTower size={15} aria-hidden="true" /> Source-tagged capital intelligence</span><p>Trace 20 years of venture deployment, see the firms and sectors receiving capital, then align the flow with global events, the S&amp;P 500, and Bitcoin.</p><Link href="/global-venture">Open the global capital map <ArrowRight size={15} aria-hidden="true" /></Link></div>
+        <CapitalGlobe />
       </section>
 
       <div className="market-tape" aria-label="Current confirmed capital signals">
@@ -23,6 +34,8 @@ export default function Home() {
         <span>Crypto Q1 2026 <strong>~$4.0B</strong></span>
         <span>Data checked <strong>28 Jul 2026</strong></span>
       </div>
+
+      <CountryAtlas />
 
       <FundingExplorer />
 

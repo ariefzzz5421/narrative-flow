@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-07-29",
+    "scope": "app",
+    "macrostructure": "Orbital Split Studio / Workbench",
+    "theme": "Orbital Ink",
+    "enrichment": "Interactive WebGL globe + generated four-country atlas + Tier A data visualization",
+    "nav": "N11 vertical drawer",
+    "footer": "Ft1",
+    "brief": "Narrative Flow orbital redesign with draggable capital globe, vertical route navigation, and generated country context imagery"
+  },
+  {
     "date": "2026-07-28",
     "scope": "app",
     "macrostructure": "Split Studio / Catalogue",

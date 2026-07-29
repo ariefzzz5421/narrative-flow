@@ -39,6 +39,16 @@ test("health endpoint reports websocket service", async () => {
   assert.equal(body.stream, "websocket");
 });
 
+test("landing renders the interactive globe and every named-country visual", async () => {
+  const response = await render("/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Drag to rotate/);
+  for (const country of ["United States", "United Kingdom", "India", "Israel"]) {
+    assert.match(html, new RegExp(country));
+  }
+});
+
 test("VC leaderboard API keeps source and performance scope explicit", async () => {
   const response = await render("/api/vc-leaderboard?sort=irr");
   assert.equal(response.status, 200);

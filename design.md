@@ -1,83 +1,88 @@
 # Design — Narrative Flow
 
-This is the locked design system for the analytics product. Every route uses the
-same institutional research language; route variation comes from the dataset and
-decision task, not from a theme swap.
+This is the locked design system for the full analytics product. Every route
+shares the same orbital capital-intelligence language; route variation comes
+from the dataset and analytical task, not from theme swapping.
 
 ## Genre and audience
 
-- Genre: modern-minimal, data-dense institutional research.
+- Genre: atmospheric modern-minimal, data-dense and interactive.
 - Primary audience: investors, founders, analysts, and researchers comparing
-  capital allocation across time, sectors, and firms.
-- Default appearance: dark. Light mode remains a first-class preference.
+  capital allocation across markets, firms, countries, and time.
+- Default appearance: dark. Light mode remains fully supported.
 
 ## Macrostructure family
 
-- Landing: stat-led allocation workbench.
-- Analytics: Split Studio with one primary analytical surface and a compact
-  evidence ledger.
-- VC leaderboard: Catalogue with sortable tabular data and a selected-firm dossier.
-- Research/history: Long Document with a shared event rail and aligned annotations.
+- Landing: Orbital Split Studio — narrative and headline metric on the left,
+  interactive capital globe on the right.
+- Analytics: Workbench with one primary analytical surface and compact source
+  ledger.
+- VC leaderboard: Catalogue with a sortable table and selected-firm dossier.
+- Research/history: Long Document with a shared event rail and aligned chart
+  annotations.
 
-## Theme — Institutional Navy
+## Theme — Orbital Ink
 
-- `--color-paper`: `oklch(15% 0.020 255)`
-- `--color-paper-2`: `oklch(19% 0.024 255)`
-- `--color-paper-3`: `oklch(23% 0.026 255)`
-- `--color-ink`: `oklch(95% 0.010 250)`
-- `--color-ink-2`: `oklch(86% 0.014 250)`
-- `--color-rule`: `oklch(29% 0.026 255)`
-- `--color-accent`: `oklch(67% 0.140 245)`
-- `--color-focus`: `oklch(74% 0.160 245)`
+- `--color-paper`: `oklch(11% 0.025 265)`
+- `--color-paper-2`: `oklch(15% 0.030 265)`
+- `--color-paper-3`: `oklch(20% 0.035 265)`
+- `--color-ink`: `oklch(96% 0.010 245)`
+- `--color-ink-2`: `oklch(87% 0.018 245)`
+- `--color-rule`: `oklch(28% 0.040 260)`
+- `--color-accent`: `oklch(76% 0.145 210)`
+- `--color-accent-2`: `oklch(70% 0.170 285)`
+- `--color-focus`: `oklch(82% 0.155 210)`
 
-Steel blue is reserved for selected states, chart emphasis, and primary actions.
-It should occupy less than five percent of a typical viewport. There are no
-decorative gradients, neon glows, or glass panels.
+Electric cyan identifies active data and navigation. Violet is reserved for
+secondary signals and the generated country atlas. Neither may become a
+full-page fill. Surfaces are opaque and high-contrast; visual depth comes from
+layering, rules, and real data motion rather than glass or decorative blobs.
 
 ## Typography
 
 - Display: Space Grotesk, weight 600.
 - Body: Geist, weight 400–600.
 - Data: JetBrains Mono, weight 400–600.
-- Display tracking: `-0.045em`.
-- Headline anchor: `--text-display = clamp(3.5rem, 7vw, 5.5rem)`.
-- Large data anchor: `--text-stat = clamp(4rem, 9vw, 8rem)`.
+- Display tracking: `-0.05em`.
+- Headline anchor: `--text-display = clamp(3.25rem, 6.4vw, 6rem)`.
+- Large data anchor: `--text-stat = clamp(3.5rem, 7vw, 6.75rem)`.
 
-## Spacing and structure
+## Navigation and structure
 
-- Four-point named scale in `tokens.css`.
-- Corners remain compact; tables and charts use rules instead of card shadows.
-- Navigation follows N11: a compact institutional masthead with a structured
-  route catalogue.
-- Footer follows Ft1: a masthead-style research disclaimer, source date, and
-  product mark.
+- Navigation follows N11 with a right-aligned vertical route drawer.
+- Route rows are numbered rectangular items ordered top-to-bottom.
+- Footer remains Ft1: a compact research masthead and disclaimer.
+- Four-point named spacing in `tokens.css`; all new components consume tokens.
 
-## Motion and interaction
+## Globe interaction
 
-- Motion communicates selection and changes in data state.
-- Global-event arrow boxes move no more than four pixels on selection.
-- Table-row and navigation transitions use `--dur-short`.
-- Reduced motion collapses spatial movement to a 150 ms opacity transition.
-- Every interactive element supports hover, focus, active, disabled,
-  selected, loading, empty, and error states where applicable.
+- The globe auto-rotates when idle, pauses while dragged, and supports arrow-key
+  rotation when focused.
+- Markers represent only countries and hubs already named in the product.
+- Reduced motion disables idle rotation while preserving manual control.
+- The canvas has a static accessible description and keyboard instructions.
+
+## Generated country imagery
+
+- One four-panel atlas covers the United States, United Kingdom, India, and
+  Israel because those countries are explicitly named in current product copy.
+- Images are editorial context, not evidence, maps, flags, or quantitative data.
+- Country cards always retain a textual reason for inclusion.
 
 ## Data language
 
-- AUM and RAUM are labelled separately.
+- AUM and RAUM remain separately labelled.
 - “Gains” means a selected LP-reported fund metric, never a firm-wide return.
-- A missing comparable metric is shown as “Not publicly disclosed,” never zero.
-- Event timestamps preserve source precision. If an official source publishes
-  a date but not a standardized time, the UI says so explicitly.
-- Official firm marks are used only for identification and retain their
-  respective owners’ trademarks.
+- Missing comparable metrics remain “Not publicly disclosed,” never zero.
+- Event timestamps preserve source precision.
+- Generated imagery never substitutes for a source or factual geographic claim.
 
-## Per-page allowances
+## Motion and states
 
-- Landing may use the generated sector atlas as compact navigational iconography.
-- Analytics routes use charts as the primary enrichment.
-- The leaderboard uses official firm marks, a sortable table, and one selected
-  firm dossier.
-- Research routes prioritize annotations and source links over decoration.
+- Motion communicates selection, flow, and globe position.
+- Hover, focus, active, selected, disabled, loading, empty, error, and success
+  states follow the shared interaction rules.
+- Reduced motion collapses spatial transitions to 150 ms or less.
 
 ## Exports
 
@@ -94,6 +99,7 @@ The canonical production export lives in `tokens.css`.
   --color-ink: var(--color-ink);
   --color-muted: var(--color-ink-4);
   --color-accent: var(--color-accent);
+  --color-secondary: var(--color-accent-2);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
 }
@@ -104,10 +110,11 @@ The canonical production export lives in `tokens.css`.
 ```json
 {
   "color": {
-    "paper": { "$type": "color", "$value": "oklch(15% 0.020 255)" },
-    "ink": { "$type": "color", "$value": "oklch(95% 0.010 250)" },
-    "accent": { "$type": "color", "$value": "oklch(67% 0.140 245)" },
-    "rule": { "$type": "color", "$value": "oklch(29% 0.026 255)" }
+    "paper": { "$type": "color", "$value": "oklch(11% 0.025 265)" },
+    "ink": { "$type": "color", "$value": "oklch(96% 0.010 245)" },
+    "accent": { "$type": "color", "$value": "oklch(76% 0.145 210)" },
+    "secondary": { "$type": "color", "$value": "oklch(70% 0.170 285)" },
+    "rule": { "$type": "color", "$value": "oklch(28% 0.040 260)" }
   },
   "radius": {
     "sm": { "$type": "dimension", "$value": "4px" },

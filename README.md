@@ -24,6 +24,8 @@ Historical annual totals are public and comparable. Exact historical sector taxo
 
 The VC leaderboard ranks only public, date-tagged AUM or RAUM disclosures. “Gains” are selected CalPERS fund or managed-account observations and are never presented as firm-wide returns. Official portfolio pages provide the selected investment examples. The endpoint is keyless and cached daily, while the underlying official sources remain periodic rather than real-time.
 
+The landing page globe is an interactive geographic orientation layer built with COBE. Its markers and arcs identify named capital hubs; they do not encode investment size. The generated country atlas covers the United States, United Kingdom, India, and Israel because those countries are explicitly named in the current product copy. The imagery is editorial context rather than a data source.
+
 ## Local development
 
 On Windows PowerShell, start the site with the environment variable set before invoking vinext:

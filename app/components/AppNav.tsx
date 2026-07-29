@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -36,14 +36,21 @@ export function AppNav() {
         </button>
       </div>
       {open ? (
-        <div className="sector-panel" id="sector-panel">
-          <div className="sector-panel-intro"><span>Research routes</span><strong>Follow the allocation.</strong><p>Choose a market or a time horizon. Every route keeps its source universe and period visible.</p></div>
-          <div className="sector-links">
-            {destinations.map((item) => (
-              <Link className={pathname === item.href ? "is-current" : undefined} href={item.href} key={item.href} onClick={() => setOpen(false)}><strong>{item.label}</strong><small>{item.detail}</small></Link>
-            ))}
+        <>
+          <div className="nav-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+          <div className="sector-panel" id="sector-panel">
+            <div className="sector-panel-intro"><span>Research routes</span><strong>Follow the allocation.</strong><p>Choose a market or time horizon. Every route keeps its source universe and period visible.</p></div>
+            <nav className="sector-links" aria-label="Research routes">
+              {destinations.map((item, index) => (
+                <Link className={pathname === item.href ? "is-current" : undefined} href={item.href} key={item.href} onClick={() => setOpen(false)}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span><strong>{item.label}</strong><small>{item.detail}</small></span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
           </div>
-        </div>
+        </>
       ) : null}
     </header>
   );
