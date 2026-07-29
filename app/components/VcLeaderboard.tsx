@@ -84,7 +84,7 @@ export function VcLeaderboard({ firms }: { firms: VcFirmRecord[] }) {
               <span className="firm-identity">
                 <i>{String(index + 1).padStart(2, "0")}</i>
                 <span className="firm-mark">
-                  <Image src={firm.logoPath} alt="" width={36} height={36} />
+                  <Image src={firm.logoPath} alt="" width={36} height={36} unoptimized />
                 </span>
                 <span><strong>{firm.name}</strong><small>{firm.headquarters}</small></span>
               </span>
@@ -101,7 +101,7 @@ export function VcLeaderboard({ firms }: { firms: VcFirmRecord[] }) {
         <aside className="firm-dossier" aria-live="polite">
           <header>
             <span className="firm-mark firm-mark-lg">
-              <Image src={selected.logoPath} alt={`${selected.name} official mark`} width={52} height={52} />
+              <Image src={selected.logoPath} alt={`${selected.name} official mark`} width={52} height={52} unoptimized />
             </span>
             <div><span>Selected firm</span><h3>{selected.name}</h3></div>
           </header>

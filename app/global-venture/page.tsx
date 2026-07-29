@@ -1,4 +1,5 @@
 import { ArrowUpRight, Globe2 } from "lucide-react";
+import Image from "next/image";
 import { MarketReferenceCharts } from "../components/MarketReferenceCharts";
 import { PageFrame } from "../components/PageFrame";
 import { SectorIcon } from "../components/SectorIcon";
@@ -67,7 +68,12 @@ export default function GlobalVenturePage() {
           <div className="firm-row firm-header" role="row"><span>Firm</span><span>Footprint</span><span>Focus</span><span>Selected portfolio</span></div>
           {globalVentureFirms.map((firm) => (
             <a className="firm-row" role="row" href={firm.url} target="_blank" rel="noreferrer" key={firm.name}>
-              <strong>{firm.name}</strong>
+              <span className="firm-identity">
+                <span className="entity-logo">
+                  <Image src={firm.logoPath} alt="" width={36} height={36} sizes="36px" unoptimized />
+                </span>
+                <strong>{firm.name}</strong>
+              </span>
               <span>{firm.footprint}</span>
               <span>{firm.focus}</span>
               <span>{firm.examples} <ArrowUpRight size={12} aria-hidden="true" /></span>

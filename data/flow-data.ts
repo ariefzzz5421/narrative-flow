@@ -16,7 +16,11 @@ export const SOURCE_URLS = {
   fred: "https://fred.stlouisfed.org/series/DFEDTARU",
   sp500: "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
   sp500Official: "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
+  sp500MarketCap:
+    "https://www.spglobal.com/spdji/en/commentary/article/us-equities-market-attributes",
   coinMetrics: "https://docs.coinmetrics.io/api/v4/",
+  coinMetricsMarketCap:
+    "https://gitbook-docs.coinmetrics.io/network-data/network-data-overview/market/market-capitalization",
   kpmgGlobal:
     "https://kpmg.com/xx/en/media/press-releases/2026/01/global-vc-investment-surges-to-138-billion-in-q4-25.html",
   fedGfc:
@@ -180,6 +184,12 @@ const btcYearEndRaw = [
 
 export const btcReference = btcYearEndRaw.map(([year, value]) => ({ year, value }));
 
+export const marketCapSnapshots = {
+  asOf: "31 Dec 2025",
+  sp500T: 58.438,
+  bitcoinT: 1.7476878978360682,
+} as const;
+
 export const globalRegionalQ42025 = [
   { region: "Americas", valueB: 95.1, share: 68.9 },
   { region: "Asia", valueB: 21.4, share: 15.5 },
@@ -189,6 +199,8 @@ export const globalRegionalQ42025 = [
 export const globalVentureFirms = [
   {
     name: "Sequoia Capital",
+    logoPath: "/vc-logos/global/sequoia.png",
+    logoSourceUrl: "https://sequoiacap.com/",
     footprint: "US · Europe",
     focus: "AI, enterprise, consumer, fintech, deep tech",
     examples: "Anthropic · Stripe · SpaceX",
@@ -196,6 +208,8 @@ export const globalVentureFirms = [
   },
   {
     name: "Andreessen Horowitz",
+    logoPath: "/vc-logos/global/a16z.png",
+    logoSourceUrl: "https://a16z.com/",
     footprint: "US · global portfolio",
     focus: "AI, enterprise, consumer, bio, crypto, fintech",
     examples: "Databricks · Coinbase · GitHub",
@@ -203,6 +217,8 @@ export const globalVentureFirms = [
   },
   {
     name: "Accel",
+    logoPath: "/vc-logos/global/accel.png",
+    logoSourceUrl: "https://www.accel.com/",
     footprint: "US · Europe · India",
     focus: "Enterprise software, security, consumer, fintech",
     examples: "Slack · Spotify · Flipkart",
@@ -210,6 +226,8 @@ export const globalVentureFirms = [
   },
   {
     name: "General Catalyst",
+    logoPath: "/vc-logos/global/general-catalyst.png",
+    logoSourceUrl: "https://www.generalcatalyst.com/",
     footprint: "US · Europe · India",
     focus: "Applied AI, healthcare, climate, resilience",
     examples: "Airbnb · Stripe · Anduril",
@@ -217,6 +235,8 @@ export const globalVentureFirms = [
   },
   {
     name: "Lightspeed",
+    logoPath: "/vc-logos/global/lightspeed.svg",
+    logoSourceUrl: "https://lsvp.com/",
     footprint: "US · Europe · India · Southeast Asia",
     focus: "Enterprise, consumer, fintech, health",
     examples: "Affirm · Rubrik · Mulesoft",
@@ -224,6 +244,8 @@ export const globalVentureFirms = [
   },
   {
     name: "Index Ventures",
+    logoPath: "/vc-logos/global/index-ventures.svg",
+    logoSourceUrl: "https://www.indexventures.com/",
     footprint: "US · Europe",
     focus: "AI, SaaS, fintech, gaming, security",
     examples: "Figma · Revolut · Discord",
@@ -231,6 +253,8 @@ export const globalVentureFirms = [
   },
   {
     name: "Bessemer Venture Partners",
+    logoPath: "/vc-logos/global/bessemer.svg",
+    logoSourceUrl: "https://www.bvp.com/",
     footprint: "US · Europe · India · Israel",
     focus: "Cloud, fintech, healthcare, cybersecurity",
     examples: "Shopify · Twilio · Toast",
@@ -238,6 +262,8 @@ export const globalVentureFirms = [
   },
   {
     name: "SoftBank Vision Fund",
+    logoPath: "/vc-logos/global/softbank.png",
+    logoSourceUrl: "https://group.softbank/en/segments/svf",
     footprint: "Global growth",
     focus: "AI, fintech, commerce, logistics",
     examples: "Coupang · Grab · ByteDance",
@@ -318,12 +344,12 @@ export const publicMarketSnapshot = {
 };
 
 export const topIpos2025 = [
-  { company: "CoreWeave", sector: "AI / cloud", exitValueB: 17.1 },
-  { company: "Figma", sector: "Design software", exitValueB: 15.7 },
-  { company: "Chime", sector: "Fintech", exitValueB: 9.1 },
-  { company: "BETA Technologies", sector: "Electric aviation", exitValueB: 6.6 },
-  { company: "Circle", sector: "Crypto", exitValueB: 6.4 },
-  { company: "Netskope", sector: "Cybersecurity", exitValueB: 6.4 },
+  { company: "CoreWeave", sector: "AI / cloud", exitValueB: 17.1, logoPath: "/company-logos/coreweave.png", logoSourceUrl: "https://www.coreweave.com/" },
+  { company: "Figma", sector: "Design software", exitValueB: 15.7, logoPath: "/company-logos/figma.svg", logoSourceUrl: "https://www.figma.com/" },
+  { company: "Chime", sector: "Fintech", exitValueB: 9.1, logoPath: "/company-logos/chime.svg", logoSourceUrl: "https://www.chime.com/" },
+  { company: "BETA Technologies", sector: "Electric aviation", exitValueB: 6.6, logoPath: "/company-logos/beta-technologies.svg", logoSourceUrl: "https://beta.team/" },
+  { company: "Circle", sector: "Crypto", exitValueB: 6.4, logoPath: "/company-logos/circle.svg", logoSourceUrl: "https://www.circle.com/pressroom/" },
+  { company: "Netskope", sector: "Cybersecurity", exitValueB: 6.4, logoPath: "/company-logos/netskope.svg", logoSourceUrl: "https://www.netskope.com/" },
 ];
 
 export const seedLiveEvents: LiveFlowEvent[] = [

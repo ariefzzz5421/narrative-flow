@@ -10,6 +10,7 @@
   --color-ink-5: oklch(55% 0.026 245);
   --color-accent: oklch(76% 0.145 210);
   --color-accent-soft: oklch(84% 0.090 210);
+  --color-link: oklch(84% 0.090 210);
   --color-accent-2: oklch(70% 0.170 285);
   --color-accent-2-soft: oklch(82% 0.090 285);
   --color-accent-ink: oklch(12% 0.030 265);
@@ -21,6 +22,8 @@
   --color-rule: oklch(28% 0.040 260);
   --color-rule-strong: oklch(39% 0.055 255);
   --color-rule-dark: oklch(25% 0.038 260);
+  --color-logo-surface: oklch(98% 0.006 245);
+  --color-logo-surface-dark: oklch(12% 0.030 265);
   --color-positive: oklch(75% 0.130 160);
   --color-warning: oklch(80% 0.130 82);
   --color-danger: oklch(70% 0.175 25);
@@ -101,6 +104,7 @@
   --color-ink-5: oklch(58% 0.028 265);
   --color-accent: oklch(56% 0.170 210);
   --color-accent-soft: oklch(68% 0.120 210);
+  --color-link: oklch(43% 0.145 210);
   --color-accent-2: oklch(54% 0.185 285);
   --color-accent-2-soft: oklch(68% 0.120 285);
   --color-accent-ink: oklch(99% 0.006 245);
@@ -112,6 +116,9 @@
   --color-rule: oklch(82% 0.035 250);
   --color-rule-strong: oklch(68% 0.050 250);
   --color-rule-dark: oklch(25% 0.038 260);
+  --color-positive: oklch(44% 0.130 160);
+  --color-warning: oklch(49% 0.125 72);
+  --color-danger: oklch(48% 0.170 25);
 
   --globe-base-r: 0.34;
   --globe-base-g: 0.50;

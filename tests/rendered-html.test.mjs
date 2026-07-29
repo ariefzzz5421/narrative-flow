@@ -49,6 +49,17 @@ test("landing renders the interactive globe and every named-country visual", asy
   }
 });
 
+test("global and stock routes render local official marks", async () => {
+  const globalResponse = await render("/global-venture");
+  const globalHtml = await globalResponse.text();
+  assert.match(globalHtml, /\/vc-logos\/global\/sequoia\.png/);
+
+  const stockResponse = await render("/stock");
+  const stockHtml = await stockResponse.text();
+  assert.match(stockHtml, /\/company-logos\/coreweave\.png/);
+  assert.match(stockHtml, /\/company-logos\/circle\.svg/);
+});
+
 test("VC leaderboard API keeps source and performance scope explicit", async () => {
   const response = await render("/api/vc-leaderboard?sort=irr");
   assert.equal(response.status, 200);

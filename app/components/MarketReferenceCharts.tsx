@@ -18,6 +18,7 @@ import {
   annualFlows,
   btcReference,
   globalEvents,
+  marketCapSnapshots,
   SOURCE_URLS,
   sp500Reference,
 } from "../../data/flow-data";
@@ -50,12 +51,19 @@ function EventMarkerLabel({
     <g
       className={`chart-event-marker${active ? " is-active" : ""}`}
       transform={`translate(${x - 26} ${y + 2})`}
-      onClick={() => onSelect(event.code)}
+      onClick={(pointerEvent) => {
+        pointerEvent.stopPropagation();
+        onSelect(event.code);
+      }}
       role="button"
       aria-label={`Select ${event.title}, ${event.dateLabel}`}
       tabIndex={0}
       onKeyDown={(keyEvent) => {
-        if (keyEvent.key === "Enter" || keyEvent.key === " ") onSelect(event.code);
+        if (keyEvent.key === "Enter" || keyEvent.key === " ") {
+          keyEvent.preventDefault();
+          keyEvent.stopPropagation();
+          onSelect(event.code);
+        }
       }}
     >
       <rect width="52" height="31" rx="3" />
@@ -85,7 +93,6 @@ function EventLines({
         strokeDasharray={active ? undefined : "3 5"}
         strokeOpacity={active ? 0.95 : 0.38}
         strokeWidth={active ? 1.75 : 1}
-        onClick={() => onSelect(event.code)}
         label={
           withLabels
             ? (props) => (
@@ -101,6 +108,19 @@ function EventLines({
       />
     );
   });
+}
+
+function ChartEventBrief({ event }: { event: GlobalEvent }) {
+  return (
+    <aside className="chart-event-brief" aria-live="polite" aria-label={`Selected event: ${event.title}`}>
+      <div>
+        <strong>{event.code}</strong>
+        <time dateTime={event.occurredAt}>{event.dateLabel}</time>
+      </div>
+      <span>{event.title}</span>
+      <p>{event.detail}</p>
+    </aside>
+  );
 }
 
 export function MarketReferenceCharts() {
@@ -160,12 +180,13 @@ export function MarketReferenceCharts() {
             <small>2025 deal value · USD billions</small>
           </header>
           <div className="benchmark-canvas" role="img" aria-label="Global venture deal value with selectable global event arrow markers from 2006 to 2025">
+            <ChartEventBrief event={activeEvent} />
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={annualFlows} margin={{ top: 48, right: 22, left: -15, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(value) => `$${value}B`} />
-                <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toFixed(1)}B`, "Global VC"]} labelFormatter={(year) => `Year ${year}`} />
+                <Tooltip trigger="hover" cursor={false} contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toFixed(1)}B`, "Global VC"]} labelFormatter={(year) => `Year ${year}`} />
                 <EventLines activeCode={activeCode} onSelect={setActiveCode} withLabels />
                 <Area type="monotone" dataKey="globalDealValueB" stroke="var(--color-accent)" fill="var(--color-accent)" fillOpacity={0.1} strokeWidth={2.2} dot={false} />
               </AreaChart>
@@ -175,7 +196,10 @@ export function MarketReferenceCharts() {
 
         <article className="benchmark-chart">
           <header>
-            <div><span>S&amp;P 500</span><strong>482.7</strong></div>
+            <div className="benchmark-metrics">
+              <div><span>S&amp;P 500</span><strong>482.7</strong><small>Indexed level</small></div>
+              <div><span>Market cap</span><strong>${marketCapSnapshots.sp500T.toFixed(2)}T</strong><small>{marketCapSnapshots.asOf}</small></div>
+            </div>
             <small>2006 = 100 · year-end price index</small>
           </header>
           <div className="benchmark-canvas" role="img" aria-label="S&P 500 indexed year-end price series aligned to the selected global event">
@@ -184,7 +208,7 @@ export function MarketReferenceCharts() {
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={(value) => `${value}`} />
-                <Tooltip contentStyle={tooltipStyle} formatter={(value, name) => [name === "indexed" ? Number(value).toFixed(1) : Number(value).toLocaleString("en-US"), name === "indexed" ? "Indexed" : "Year-end level"]} labelFormatter={(year) => `Year ${year}`} />
+                <Tooltip trigger="hover" cursor={false} contentStyle={tooltipStyle} formatter={(value, name) => [name === "indexed" ? Number(value).toFixed(1) : Number(value).toLocaleString("en-US"), name === "indexed" ? "Indexed" : "Year-end level"]} labelFormatter={(year) => `Year ${year}`} />
                 <EventLines activeCode={activeCode} onSelect={setActiveCode} />
                 <Line type="monotone" dataKey="indexed" name="indexed" stroke="var(--color-signal-2)" strokeWidth={2.2} dot={false} />
               </LineChart>
@@ -194,7 +218,10 @@ export function MarketReferenceCharts() {
 
         <article className="benchmark-chart">
           <header>
-            <div><span>Bitcoin</span><strong>$87.5K</strong></div>
+            <div className="benchmark-metrics">
+              <div><span>Bitcoin</span><strong>$87.5K</strong><small>Year-end price</small></div>
+              <div><span>Market cap</span><strong>${marketCapSnapshots.bitcoinT.toFixed(2)}T</strong><small>{marketCapSnapshots.asOf}</small></div>
+            </div>
             <small>2025 year-end · log scale</small>
           </header>
           <div className="benchmark-canvas" role="img" aria-label="Bitcoin year-end USD price on a logarithmic scale aligned to the selected global event">
@@ -203,7 +230,7 @@ export function MarketReferenceCharts() {
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis dataKey="year" type="number" domain={[2006, 2025]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} tickCount={6} />
                 <YAxis scale="log" domain={[0.1, 100000]} tick={{ fill: "var(--color-ink-4)", fontSize: 9 }} axisLine={false} tickLine={false} ticks={[1, 10, 100, 1000, 10000, 100000]} tickFormatter={(value) => value >= 1000 ? `$${value / 1000}K` : `$${value}`} />
-                <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 })}`, "BTC"]} labelFormatter={(year) => `Year ${year}`} />
+                <Tooltip trigger="hover" cursor={false} contentStyle={tooltipStyle} formatter={(value) => [`$${Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 })}`, "BTC"]} labelFormatter={(year) => `Year ${year}`} />
                 <EventLines activeCode={activeCode} onSelect={setActiveCode} />
                 <Line type="monotone" dataKey="value" stroke="var(--color-warning)" strokeWidth={2.2} dot={false} />
               </LineChart>
@@ -213,7 +240,7 @@ export function MarketReferenceCharts() {
       </div>
 
       <p className="benchmark-source">
-        S&amp;P reference: <a href={SOURCE_URLS.sp500} target="_blank" rel="noreferrer">Damodaran / NYU</a> with the official index linked at <a href={SOURCE_URLS.sp500Official} target="_blank" rel="noreferrer">S&amp;P DJI</a>. Bitcoin: <a href={SOURCE_URLS.coinMetrics} target="_blank" rel="noreferrer">Coin Metrics PriceUSD</a>. Annual observations use the last available day of each calendar year.
+        S&amp;P reference: <a href={SOURCE_URLS.sp500} target="_blank" rel="noreferrer">Damodaran / NYU</a>, official index at <a href={SOURCE_URLS.sp500Official} target="_blank" rel="noreferrer">S&amp;P DJI</a>, and 2025 aggregate market value from <a href={SOURCE_URLS.sp500MarketCap} target="_blank" rel="noreferrer">S&amp;P Market Attributes</a>. Bitcoin price and market cap: <a href={SOURCE_URLS.coinMetrics} target="_blank" rel="noreferrer">Coin Metrics</a>; market cap follows <a href={SOURCE_URLS.coinMetricsMarketCap} target="_blank" rel="noreferrer">CapMrktCurUSD</a>. Annual observations use the last available day of each calendar year.
       </p>
     </section>
   );
