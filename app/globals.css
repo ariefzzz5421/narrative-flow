@@ -110,7 +110,7 @@ a.source-row:hover { transform: translateX(var(--space-xs)); color: var(--color-
 .source-row span { color: var(--color-ink-4); }
 .source-header { min-height: 2.5rem; font-family: var(--font-mono); font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-ink-4); }
 
-.site-footer { display: flex; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-top: var(--space-4xl); padding-block: var(--space-lg); border-top: var(--rule-thin) solid var(--color-rule); font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-ink-4); }
+.site-footer { margin-top: var(--space-5xl); padding-block: var(--space-2xl); border-top: var(--rule-thin) solid var(--color-rule); }
 
 .history-intro h1 { max-width: 15ch; }
 .chart-section header { display: flex; justify-content: space-between; align-items: end; gap: var(--space-xl); }
@@ -221,7 +221,6 @@ a.source-row:hover { transform: translateX(var(--space-xs)); color: var(--color-
   .macro-board { padding: var(--space-xl); }
   .macro-board dl { grid-template-columns: minmax(0, 1fr); }
   .split-labels, .split-labels div { align-items: flex-start; flex-direction: column; gap: var(--space-xs); }
-  .site-footer { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,9 +337,6 @@ body { transition: background-color var(--dur-short) var(--ease-out), color var(
 .evidence-table strong { color: var(--color-ink); }
 .evidence-table span { color: var(--color-ink-4); }
 
-.site-footer { align-items: end; margin-top: var(--space-5xl); padding-block: var(--space-2xl); }
-.site-footer > p { margin: 0; font: 600 clamp(var(--text-2xl), 4vw, var(--text-4xl))/.95 var(--font-display); color: var(--color-ink); letter-spacing: -.04em; }
-.site-footer > div { display: grid; gap: var(--space-xs); text-align: right; }
 .flow-map::before, .flow-map::after { animation-iteration-count: 1; }
 
 @media (max-width: 60rem) {
@@ -375,7 +371,6 @@ body { transition: background-color var(--dur-short) var(--ease-out), color var(
   .sector-chart { height: 23rem; }
   .evidence-table > div { grid-template-columns: 1fr; gap: var(--space-xs); padding-block: var(--space-md); }
   .evidence-table > div:first-child { display: none; }
-  .site-footer > div { text-align: left; }
 }
 
 /* Dark Observatory · 28 Jul 2026 */
@@ -672,9 +667,6 @@ a.firm-row:hover, a.firm-row:focus-visible { background: var(--color-paper-2); }
 .benchmark-canvas { height: 20rem; margin-top: var(--space-md); }
 .benchmark-source { margin: var(--space-md) 0 0; color: var(--color-ink-4); font-size: var(--text-xs); }
 .benchmark-source a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .2em; }
-.site-footer { align-items: center; padding-block: var(--space-lg); font: var(--text-2xs)/1.5 var(--font-mono); }
-.site-footer > p { margin: 0; font: inherit; letter-spacing: .03em; color: var(--color-ink-4); }
-.site-footer > span { color: var(--color-ink-5); }
 
 @media (max-width: 70rem) {
   .benchmark-grid { grid-template-columns: 1fr; }
@@ -1168,21 +1160,6 @@ button.leaderboard-row.is-selected {
 }
 .api-panel strong { color: var(--color-ink); }
 .api-panel p { max-width: 52rem; margin: var(--space-xs) 0 0; color: var(--color-ink-4); }
-.site-footer {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-lg);
-  border-top-color: var(--color-rule-strong);
-}
-.site-footer > strong {
-  color: var(--color-ink);
-  font: 600 var(--text-sm)/1 var(--font-mono);
-  letter-spacing: .08em;
-}
-.site-footer > div { min-width: 0; }
-.site-footer > div p,
-.site-footer > div span { display: block; margin: 0; color: var(--color-ink-4); font: var(--text-2xs)/1.5 var(--font-mono); }
-.site-footer > a { color: var(--color-accent-soft); white-space: nowrap; }
 
 @media (max-width: 76rem) {
   .event-dossier { grid-template-columns: auto minmax(0, 1fr); }
@@ -1255,8 +1232,6 @@ button.leaderboard-row.is-selected {
   }
   .dossier-metrics div:last-child { border-bottom: 0; }
   .investment-list > div { grid-template-columns: 1fr; gap: var(--space-2xs); }
-  .site-footer { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-  .site-footer > a { grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

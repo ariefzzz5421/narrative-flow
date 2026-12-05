@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { AppNav } from "./AppNav";
+import { Logo } from "./Logo";
 import { SplashScreen } from "./SplashScreen";
 
 export function PageFrame({ children }: { children: ReactNode }) {
@@ -10,12 +12,12 @@ export function PageFrame({ children }: { children: ReactNode }) {
       <div className="shell-main">
         <main>{children}</main>
         <footer className="site-footer">
-          <strong aria-label="Narrative Flow">N/F</strong>
-          <div>
-            <p>© 2026 Narrative Flow · Evidence before narrative</p>
-            <span>Data checked 28 Jul 2026 · Research only · Not investment advice</span>
-          </div>
-          <a href="/vc-leaderboard">Methods &amp; sources</a>
+          <Link className="brand" href="/" aria-label="Narrative Flow home">
+            <Logo size={28} />
+            <span className="brand-name">
+              Narrative<strong>Flow</strong>
+            </span>
+          </Link>
         </footer>
       </div>
     </div>
