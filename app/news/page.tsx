@@ -25,7 +25,7 @@ function EntityBadges({ entities }: { entities: string[] }) {
         const e = resolveEntity(name);
         const badge = (
           <>
-            <EntityLogo name={name} domain={e.domain} localSrc={e.localSrc} size={17} />
+            <EntityLogo name={name} domain={e.domain} localSrc={e.localSrc} size={20} />
             {name}
           </>
         );

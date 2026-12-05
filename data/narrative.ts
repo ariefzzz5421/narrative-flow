@@ -10,9 +10,24 @@ export type SectorSeries = {
   sourceName: string;
 };
 
+export type FirmPerformance = {
+  fundName: string;
+  vintage: number | null;
+  netIrrPct: number | null;
+  multipleX: number | null;
+  asOf: string;
+  sourceUrl: string;
+  sourceName: string;
+  note: string;
+};
+
 export type ResearchFirm = {
   slug: string; name: string; founded: number; hq: string;
   aumUsdB: number | null; aumNote: string;
+  aumBasis: string | null; aumAsOf: string | null;
+  aumSourceName: string | null; aumSourceUrl: string | null;
+  bestPerformance: FirmPerformance | null;
+  domain: string;
   focusSectors: string[]; notablePortfolio: string[];
   activityNote: string; sourceUrl: string;
 };
@@ -173,9 +188,27 @@ export const sectorSeries: SectorSeries[] = [
 
 export const researchFirms: ResearchFirm[] = [
   {
-    "activityNote": "Stayed early-stage disciplined while writing big growth checks into the AI wave: co-led Waymo's $16B round (Feb 2026) and joined Anthropic's $65B Series H (May 2026) as a lead investor.",
+    "slug": "sequoia",
+    "name": "Sequoia Capital",
+    "founded": 1972,
+    "hq": "Menlo Park, CA",
+    "aumUsdB": 82.2,
     "aumNote": "Does not publish a single AUM figure; raised $950M in new early-stage funds in Oct 2025 ($750M Venture 19 + $200M Seed VI)",
-    "aumUsdB": null,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Jul 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "Jun 2025",
+      "fundName": "Sequoia Capital US Venture XVII",
+      "multipleX": 2.13,
+      "netIrrPct": 27.2,
+      "note": "UC Regents LP disclosure. An older UC/PitchBook figure for the same fund showed TVPI 1.34x at Jun 2024; the Jun 2025 disclosure (27.2% net IRR, 2.13x TVPI) supersedes it.",
+      "sourceName": "Fundraising Fox \u2014 Sequoia Capital fund performance, compiled from University of California Regents LP disclosure",
+      "sourceUrl": "https://fundraisingfox.com/investors/sequoia-capital",
+      "vintage": 2020
+    },
+    "domain": "sequoiacap.com",
     "focusSectors": [
       "ai",
       "saas",
@@ -184,9 +217,6 @@ export const researchFirms: ResearchFirm[] = [
       "health",
       "cybersecurity"
     ],
-    "founded": 1972,
-    "hq": "Menlo Park, CA",
-    "name": "Sequoia Capital",
     "notablePortfolio": [
       "Apple",
       "Google",
@@ -196,13 +226,31 @@ export const researchFirms: ResearchFirm[] = [
       "OpenAI",
       "DoorDash"
     ],
-    "slug": "sequoia",
+    "activityNote": "Stayed early-stage disciplined while writing big growth checks into the AI wave: co-led Waymo's $16B round (Feb 2026) and joined Anthropic's $65B Series H (May 2026) as a lead investor.",
     "sourceUrl": "https://techcrunch.com/2025/10/27/sequoia-unveils-950m-in-new-early-stage-funds-as-it-strives-to-be-only-as-good-as-our-next-investment/"
   },
   {
-    "activityNote": "The January 2026 $15B raise made a16z the fundraising pace-setter of the cycle; it led Thinking Machines Lab's record $2B seed (Jul 2025) and co-led Anduril's $5B Series H (May 2026).",
+    "slug": "a16z",
+    "name": "Andreessen Horowitz",
+    "founded": 2009,
+    "hq": "Menlo Park, CA",
+    "aumUsdB": 106.5,
     "aumNote": "AUM passed $90B after raising just over $15B across five funds in Jan 2026 (growth $6.75B; apps and infrastructure $1.7B each; American Dynamism $1.176B; bio/health $700M) \u2014 over 18% of all US VC dollars allocated in 2025",
-    "aumUsdB": 90,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "2025-09-30",
+      "fundName": "Andreessen Horowitz Fund I",
+      "multipleX": 13.3,
+      "netIrrPct": null,
+      "note": "Net TVPI 13.3x for the 2009 Fund I as of Sep 30, 2025 per Newcomer's returns analysis. A conflicting secondary summary cites Fund I at 11.3x (and Fund III at 9.4x) \u2014 see gaps. No net IRR for Fund I is published.",
+      "sourceName": "Edgepedia \u2014 Andreessen Horowitz (summary of Eric Newcomer's a16z fund-returns analysis)",
+      "sourceUrl": "https://edgepedia.org/andreessen-horowitz",
+      "vintage": 2009
+    },
+    "domain": "a16z.com",
     "focusSectors": [
       "ai",
       "crypto",
@@ -212,9 +260,6 @@ export const researchFirms: ResearchFirm[] = [
       "saas",
       "consumer"
     ],
-    "founded": 2009,
-    "hq": "Menlo Park, CA",
-    "name": "Andreessen Horowitz",
     "notablePortfolio": [
       "Facebook",
       "Airbnb",
@@ -224,13 +269,31 @@ export const researchFirms: ResearchFirm[] = [
       "SpaceX",
       "Anduril"
     ],
-    "slug": "a16z",
+    "activityNote": "The January 2026 $15B raise made a16z the fundraising pace-setter of the cycle; it led Thinking Machines Lab's record $2B seed (Jul 2025) and co-led Anduril's $5B Series H (May 2026).",
     "sourceUrl": "https://techcrunch.com/2026/01/09/the-venture-firm-that-ate-silicon-valley/?ref=hackernoon.com"
   },
   {
-    "activityNote": "The emblem of the ZIRP-era unwind: from leading 212 rounds in 2021 to roughly 9 new private deals in 2025. PIP 16 was up 33% in 2025 on its 2021-vintage OpenAI, Waymo and Databricks positions.",
+    "slug": "tiger-global",
+    "name": "Tiger Global",
+    "founded": 2001,
+    "hq": "New York, NY",
+    "aumUsdB": 78.0,
     "aumNote": "Firm-wide AUM reported at ~$46B in 2025 (down from a ~$95B peak); venture arm shrunk hard \u2014 PIP 16 closed at $2.2B (2024) vs $12.7B for PIP 15 (2021); PIP 17 launched Dec 2025 targeting ~$2.2B",
-    "aumUsdB": 46,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Form ADV filed 2026-03-27",
+    "aumSourceName": "FinancialAdvsr \u2014 Tiger Global Management LLC (SEC Form ADV)",
+    "aumSourceUrl": "https://financialadvsr.com/rias/tiger-global-management-llc",
+    "bestPerformance": {
+      "asOf": "Q3 2022",
+      "fundName": "Tiger Global Private Investment Partners X (PIP X)",
+      "multipleX": null,
+      "netIrrPct": 35,
+      "note": "WSJ reported PIP X at a 35% IRR after Q3 2022 markdowns (down from 39% through Jun 2022); PIP 11 was cut to 13% and PIP 12 to 9% in the same report. No multiple published. CalPERS' only Tiger fund (PIP XV, 2022 vintage, -3.5% / 0.9x at Mar 2026) is not the firm's best and was not used.",
+      "sourceName": "Devdiscourse \u2014 reproduction of Wall Street Journal reporting on Tiger Global fund returns",
+      "sourceUrl": "https://www.devdiscourse.com/article/business/2382638-tiger-global-writes-down-venture-funds-bets-by-33-pc-in-2022-report",
+      "vintage": 2018
+    },
+    "domain": "tigerglobal.com",
     "focusSectors": [
       "saas",
       "fintech",
@@ -238,9 +301,6 @@ export const researchFirms: ResearchFirm[] = [
       "ai",
       "ecommerce"
     ],
-    "founded": 2001,
-    "hq": "New York, NY",
-    "name": "Tiger Global",
     "notablePortfolio": [
       "Stripe",
       "ByteDance",
@@ -250,13 +310,31 @@ export const researchFirms: ResearchFirm[] = [
       "Revolut",
       "Flipkart"
     ],
-    "slug": "tiger-global",
+    "activityNote": "The emblem of the ZIRP-era unwind: from leading 212 rounds in 2021 to roughly 9 new private deals in 2025. PIP 16 was up 33% in 2025 on its 2021-vintage OpenAI, Waymo and Databricks positions.",
     "sourceUrl": "https://www.techinasia.com/news/tiger-global-targets-22b-venture-fund"
   },
   {
-    "activityNote": "Masayoshi Son repositioned the Vision Fund entirely around AI: it led and completed OpenAI's $40B round in Dec 2025 (~11% stake), added $30B in OpenAI's Feb 2026 round, co-anchors the $500B Stargate data-center venture, and sold SoftBank's entire $5.8B Nvidia stake to fund the push.",
+    "slug": "softbank-vision-fund",
+    "name": "SoftBank Vision Fund",
+    "founded": 2017,
+    "hq": "Tokyo, Japan (fund managed from London)",
+    "aumUsdB": 268.0,
     "aumNote": "Vision Fund 1 closed with $98.7B committed (2017); Vision Fund 2 (~$56B) was funded almost entirely from SoftBank's own balance sheet; no single current AUM is disclosed",
-    "aumUsdB": null,
+    "aumBasis": "Fund family total",
+    "aumAsOf": "2026-09-30",
+    "aumSourceName": "SoftBank Vision Funds investor briefing, Q2 FY2026 (reproduced at SlideDeck library)",
+    "aumSourceUrl": "https://slidedeck.co/library/softbank-vision-funds-fund-2026/",
+    "bestPerformance": {
+      "asOf": "2026-09-30",
+      "fundName": "SoftBank Vision Fund 1 (SVF1)",
+      "multipleX": 1.27,
+      "netIrrPct": null,
+      "note": "TVPI 1.27x per SoftBank's own definition: (Distributions + NAV + Accrued PEC) / Paid-in Capital. SVF1 fair value $116.8B, SVF2 $144.7B, LatAm Fund $6.5B (combined $268.0B; total LP commitments $258.7B). SoftBank does not disclose a net IRR for SVF1.",
+      "sourceName": "SoftBank Vision Funds investor briefing, Q2 FY2026 (reproduced at SlideDeck library)",
+      "sourceUrl": "https://slidedeck.co/library/softbank-vision-funds-fund-2026/",
+      "vintage": 2017
+    },
+    "domain": "visionfund.com",
     "focusSectors": [
       "ai",
       "robotics",
@@ -264,9 +342,6 @@ export const researchFirms: ResearchFirm[] = [
       "ecommerce",
       "consumer"
     ],
-    "founded": 2017,
-    "hq": "Tokyo, Japan (fund managed from London)",
-    "name": "SoftBank Vision Fund",
     "notablePortfolio": [
       "OpenAI",
       "DoorDash",
@@ -275,13 +350,22 @@ export const researchFirms: ResearchFirm[] = [
       "ByteDance",
       "WeWork"
     ],
-    "slug": "softbank-vision-fund",
+    "activityNote": "Masayoshi Son repositioned the Vision Fund entirely around AI: it led and completed OpenAI's $40B round in Dec 2025 (~11% stake), added $30B in OpenAI's Feb 2026 round, co-anchors the $500B Stargate data-center venture, and sold SoftBank's entire $5.8B Nvidia stake to fund the push.",
     "sourceUrl": "https://group.softbank/media/Project/sbg/sbg/news/press/2025/20250401/pdf/20250401_0_en.pdf"
   },
   {
-    "activityNote": "Philippe Laffont's firm became a fixture at the top of the AI cap tables: co-led Anthropic's $30B Series G (Feb 2026) and Cursor's $2.3B Series D (Nov 2025), and co-led Anthropic's Series H.",
+    "slug": "coatue",
+    "name": "Coatue",
+    "founded": 1999,
+    "hq": "New York, NY",
+    "aumUsdB": 92.7,
     "aumNote": "Approximately $73B AUM at Dec 31, 2025 per Coatue's own investor materials; crossover platform spanning public equities, venture, growth and structured capital",
-    "aumUsdB": 73,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "2026",
+    "aumSourceName": "Private Fund Data \u2014 Coatue Management LLC (SEC Form ADV 2026)",
+    "aumSourceUrl": "https://privatefunddata.com/fund-companies/coatue-management-llc/",
+    "bestPerformance": null,
+    "domain": "coatue.com",
     "focusSectors": [
       "ai",
       "saas",
@@ -289,9 +373,6 @@ export const researchFirms: ResearchFirm[] = [
       "robotics",
       "climate"
     ],
-    "founded": 1999,
-    "hq": "New York, NY",
-    "name": "Coatue",
     "notablePortfolio": [
       "Anthropic",
       "OpenAI",
@@ -301,13 +382,31 @@ export const researchFirms: ResearchFirm[] = [
       "DoorDash",
       "SpaceX"
     ],
-    "slug": "coatue",
+    "activityNote": "Philippe Laffont's firm became a fixture at the top of the AI cap tables: co-led Anthropic's $30B Series G (Feb 2026) and Cursor's $2.3B Series D (Nov 2025), and co-led Anthropic's Series H.",
     "sourceUrl": "https://devcuration.com/articles/coatue-management"
   },
   {
-    "activityNote": "Became Anthropic's defining early backer at scale \u2014 led the $3.5B Series E (Mar 2025) and co-led the $13B Series F (Sep 2025); says it has backed 165 AI-native companies with $5.5B invested in the category.",
+    "slug": "lightspeed",
+    "name": "Lightspeed Venture Partners",
+    "founded": 2000,
+    "hq": "Menlo Park, CA",
+    "aumUsdB": 50.0,
     "aumNote": "Manages over $40B; closed a record $9B+ across six funds in Dec 2025 (incl. $3.3B Opportunity III)",
-    "aumUsdB": 40,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "May 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "2026-03-31",
+      "fundName": "Lightspeed Venture Partners XIV-A (Inception) L.P.",
+      "multipleX": 2.6,
+      "netIrrPct": 40.7,
+      "note": "Best fund in CalPERS' Lightspeed holdings; Lightspeed Opportunity Fund II also disclosed at 37.1% net IRR / 2.2x. Interim mark for a 2022-vintage fund \u2014 will move as the fund matures.",
+      "sourceName": "CalPERS Private Equity Program (PEP) fund performance disclosure",
+      "sourceUrl": "https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/pep-fund-performance",
+      "vintage": 2022
+    },
+    "domain": "lsvp.com",
     "focusSectors": [
       "ai",
       "saas",
@@ -316,9 +415,6 @@ export const researchFirms: ResearchFirm[] = [
       "health",
       "cybersecurity"
     ],
-    "founded": 2000,
-    "hq": "Menlo Park, CA",
-    "name": "Lightspeed Venture Partners",
     "notablePortfolio": [
       "Anthropic",
       "Snap",
@@ -329,13 +425,31 @@ export const researchFirms: ResearchFirm[] = [
       "Databricks",
       "Wiz"
     ],
-    "slug": "lightspeed",
+    "activityNote": "Became Anthropic's defining early backer at scale \u2014 led the $3.5B Series E (Mar 2025) and co-led the $13B Series F (Sep 2025); says it has backed 165 AI-native companies with $5.5B invested in the category.",
     "sourceUrl": "https://techcrunch.com/2025/12/15/lightspeed-raises-record-9b-in-fresh-capital/"
   },
   {
-    "activityNote": "Co-led Cursor/Anysphere's $2.3B Series D (Nov 2025) and kept its regional early-stage machine running with dedicated Europe/Israel and India/SEA funds while peers consolidated into mega-funds.",
+    "slug": "accel",
+    "name": "Accel",
+    "founded": 1983,
+    "hq": "Palo Alto, CA",
+    "aumUsdB": 38.0,
     "aumNote": "Does not publish a firm-wide AUM; raised $650M Europe/Israel early-stage fund (May 2024, AI + security focus) and $650M India/SEA fund (Jan 2025); announced a $5B late-stage pool in Apr 2026",
-    "aumUsdB": null,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "Sep 2025",
+      "fundName": "Accel VI-S, L.P.",
+      "multipleX": 4.56,
+      "netIrrPct": 14.3,
+      "note": "TVPI 4.56x with DPI 4.43x (nearly fully realized). Best Accel fund in public LP disclosures; Accel's Facebook-era flagship funds are not held by disclosing public pensions, so no public figures exist for them.",
+      "sourceName": "Fundraising Fox \u2014 Accel fund performance, compiled from LACERA and Michigan MERS LP disclosures",
+      "sourceUrl": "https://fundraisingfox.com/investors/accel",
+      "vintage": 2001
+    },
+    "domain": "accel.com",
     "focusSectors": [
       "saas",
       "ai",
@@ -343,9 +457,6 @@ export const researchFirms: ResearchFirm[] = [
       "fintech",
       "consumer"
     ],
-    "founded": 1983,
-    "hq": "Palo Alto, CA",
-    "name": "Accel",
     "notablePortfolio": [
       "Facebook",
       "Slack",
@@ -355,13 +466,22 @@ export const researchFirms: ResearchFirm[] = [
       "Flipkart",
       "CrowdStrike"
     ],
-    "slug": "accel",
+    "activityNote": "Co-led Cursor/Anysphere's $2.3B Series D (Nov 2025) and kept its regional early-stage machine running with dedicated Europe/Israel and India/SEA funds while peers consolidated into mega-funds.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Accel_(company)"
   },
   {
-    "activityNote": "Skipped the foundation-model labs entirely and bet on the AI application layer (led Manus's $75M round; early in Sierra, Mercor, Fireworks); a $225M Cerebras SPV and the chipmaker's IPO (~$3.25B returned) pushed it into growth investing for the first time.",
+    "slug": "benchmark",
+    "name": "Benchmark",
+    "founded": 1995,
+    "hq": "San Francisco, CA",
+    "aumUsdB": 7.6,
     "aumNote": "Equal-partnership firm that famously capped funds at ~$425M for two decades; broke the cap in 2026, closing $2B across a $750M early-stage fund and its first-ever $1.25B growth fund",
-    "aumUsdB": null,
+    "aumBasis": "AUM",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": null,
+    "domain": "benchmark.com",
     "focusSectors": [
       "ai",
       "saas",
@@ -369,9 +489,6 @@ export const researchFirms: ResearchFirm[] = [
       "fintech",
       "ecommerce"
     ],
-    "founded": 1995,
-    "hq": "San Francisco, CA",
-    "name": "Benchmark",
     "notablePortfolio": [
       "eBay",
       "Uber",
@@ -381,13 +498,31 @@ export const researchFirms: ResearchFirm[] = [
       "Cerebras",
       "Instagram"
     ],
-    "slug": "benchmark",
+    "activityNote": "Skipped the foundation-model labs entirely and bet on the AI application layer (led Manus's $75M round; early in Sierra, Mercor, Fireworks); a $225M Cerebras SPV and the chipmaker's IPO (~$3.25B returned) pushed it into growth investing for the first time.",
     "sourceUrl": "https://techcrunch.com/2026/06/03/benchmark-raises-its-first-ever-growth-fund-as-part-of-2b-capital-raise/"
   },
   {
-    "activityNote": "The anchor financier of the defense-tech boom: led Anduril's $2.5B Series G with a $1B check \u2014 the largest in firm history (Jun 2025) \u2014 and put ~$1.25B into Anthropic from Growth III, deploying that fund in under a year.",
+    "slug": "founders-fund",
+    "name": "Founders Fund",
+    "founded": 2005,
+    "hq": "San Francisco, CA",
+    "aumUsdB": 58.9,
     "aumNote": "Roughly $17B AUM (2025); closed the $4.6B Growth III in Apr 2025 and a $6B Growth IV in 2026, writing ~$460M average checks into ~10 companies per growth fund",
-    "aumUsdB": 17,
+    "aumBasis": "AUM",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "As reported 2024",
+      "fundName": "Founders Fund II",
+      "multipleX": 26.5,
+      "netIrrPct": null,
+      "note": "GROSS multiple (not net of fees/carry) for the $227M 2007 fund, from the firm's fund material as reported by The Generalist. The same reporting puts the 2010 fund at 15.2x gross and the 2011 fund at 15x gross. No net IRR is publicly disclosed.",
+      "sourceName": "The Generalist \u2014 'No Rivals' Founders Fund deep dive (analysis of the firm's own fund material)",
+      "sourceUrl": "https://www.generalist.com/p/founders-fund-1",
+      "vintage": 2007
+    },
+    "domain": "foundersfund.com",
     "focusSectors": [
       "defense",
       "ai",
@@ -395,9 +530,6 @@ export const researchFirms: ResearchFirm[] = [
       "robotics",
       "health"
     ],
-    "founded": 2005,
-    "hq": "San Francisco, CA",
-    "name": "Founders Fund",
     "notablePortfolio": [
       "SpaceX",
       "Palantir",
@@ -407,13 +539,31 @@ export const researchFirms: ResearchFirm[] = [
       "Airbnb",
       "Neuralink"
     ],
-    "slug": "founders-fund",
+    "activityNote": "The anchor financier of the defense-tech boom: led Anduril's $2.5B Series G with a $1B check \u2014 the largest in firm history (Jun 2025) \u2014 and put ~$1.25B into Anthropic from Growth III, deploying that fund in under a year.",
     "sourceUrl": "https://en.wikipedia.org/wiki/Founders_Fund"
   },
   {
-    "activityNote": "Under CEO Hemant Taneja, GC is repositioning from VC firm to 'transformation company': an $8B Fund XII aimed at AI transformation of healthcare, defense, industrials, energy and financial services \u2014 including buying and operating the Summa Health hospital system through its HATCo arm.",
+    "slug": "general-catalyst",
+    "name": "General Catalyst",
+    "founded": 2000,
+    "hq": "Cambridge, MA",
+    "aumUsdB": 45.5,
     "aumNote": "Reported AUM exceeded $43B as of Dec 2024; raised $8B for Fund XII in Oct 2024, its largest fundraise ever",
-    "aumUsdB": 43,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Oct 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "2026-03-31",
+      "fundName": "General Catalyst Group XII \u2013 Creation L.P.",
+      "multipleX": 1.8,
+      "netIrrPct": 51.3,
+      "note": "Interim mark on a 2024-vintage fund (J-curve era) \u2014 headline IRR is flattered by the fund's young age and should not be compared with mature funds.",
+      "sourceName": "CalPERS Private Equity Program (PEP) fund performance disclosure",
+      "sourceUrl": "https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/pep-fund-performance",
+      "vintage": 2024
+    },
+    "domain": "generalcatalyst.com",
     "focusSectors": [
       "ai",
       "health",
@@ -421,9 +571,6 @@ export const researchFirms: ResearchFirm[] = [
       "fintech",
       "saas"
     ],
-    "founded": 2000,
-    "hq": "Cambridge, MA",
-    "name": "General Catalyst",
     "notablePortfolio": [
       "Stripe",
       "Airbnb",
@@ -433,13 +580,31 @@ export const researchFirms: ResearchFirm[] = [
       "Anthropic",
       "Mistral AI"
     ],
-    "slug": "general-catalyst",
+    "activityNote": "Under CEO Hemant Taneja, GC is repositioning from VC firm to 'transformation company': an $8B Fund XII aimed at AI transformation of healthcare, defense, industrials, energy and financial services \u2014 including buying and operating the Summa Health hospital system through its HATCo arm.",
     "sourceUrl": "https://en.wikipedia.org/wiki/General_Catalyst"
   },
   {
-    "activityNote": "OpenAI's first institutional VC (2019, at a $1B valuation) raised a dedicated $405M SPV in Oct 2024 to add to the position, and continues Vinod Khosla's 'imprudent science experiments' strategy across fusion, humanoid robots and AI.",
+    "slug": "khosla-ventures",
+    "name": "Khosla Ventures",
+    "founded": 2004,
+    "hq": "Menlo Park, CA",
+    "aumUsdB": 21.7,
     "aumNote": "Approximately $16B AUM (2024); closed $3.1B across three funds in Nov 2023 and began raising $3.5B more in Feb 2025",
-    "aumUsdB": 16,
+    "aumBasis": "AUM",
+    "aumAsOf": "May 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "Mar 2025",
+      "fundName": "Khosla Ventures IV, L.P.",
+      "multipleX": 4.07,
+      "netIrrPct": 22.0,
+      "note": "TVPI 4.07x with DPI 3.17x (largely realized). Khosla Ventures VI shows a slightly higher net IRR (22.8%) but a lower multiple (2.66x); KV IV is the strongest combined result in the disclosures.",
+      "sourceName": "Fundraising Fox \u2014 Khosla Ventures fund performance, compiled from CalPERS, CalSTRS and UC Regents LP disclosures",
+      "sourceUrl": "https://fundraisingfox.com/investors/khosla-ventures",
+      "vintage": 2011
+    },
+    "domain": "khoslaventures.com",
     "focusSectors": [
       "ai",
       "climate",
@@ -448,9 +613,6 @@ export const researchFirms: ResearchFirm[] = [
       "robotics",
       "saas"
     ],
-    "founded": 2004,
-    "hq": "Menlo Park, CA",
-    "name": "Khosla Ventures",
     "notablePortfolio": [
       "OpenAI",
       "DoorDash",
@@ -461,22 +623,37 @@ export const researchFirms: ResearchFirm[] = [
       "GitLab",
       "Commonwealth Fusion Systems"
     ],
-    "slug": "khosla-ventures",
+    "activityNote": "OpenAI's first institutional VC (2019, at a $1B valuation) raised a dedicated $405M SPV in Oct 2024 to add to the position, and continues Vinod Khosla's 'imprudent science experiments' strategy across fusion, humanoid robots and AI.",
     "sourceUrl": "http://seedlist.com/firms/khosla-ventures"
   },
   {
-    "activityNote": "The software specialist stayed on offense in AI infrastructure, co-leading Databricks' >$4B Series L (Dec 2025) after closing its $12.5B Fund XIII; 2024 exits realized over $8B (Recorded Future to Mastercard, Own to Salesforce, WalkMe to SAP).",
+    "slug": "insight-partners",
+    "name": "Insight Partners",
+    "founded": 1995,
+    "hq": "New York, NY",
+    "aumUsdB": 92.2,
     "aumNote": "Regulatory AUM over $90B; closed Fund XIII plus Opportunities Fund II for a combined $12.5B in Jan 2025",
-    "aumUsdB": 90,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "2026-03-31",
+      "fundName": "Insight Venture Partners IX, L.P.",
+      "multipleX": 4.0,
+      "netIrrPct": 22.6,
+      "note": "Chosen over Insight's Growth-Buyout Coinvestment Fund (B) (24.9% net IRR but 3.3x) because Fund IX pairs a top IRR with the firm's highest disclosed multiple (4.0x) in a flagship vehicle.",
+      "sourceName": "CalPERS Private Equity Program (PEP) fund performance disclosure",
+      "sourceUrl": "https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/pep-fund-performance",
+      "vintage": 2015
+    },
+    "domain": "insightpartners.com",
     "focusSectors": [
       "saas",
       "cybersecurity",
       "ai",
       "fintech"
     ],
-    "founded": 1995,
-    "hq": "New York, NY",
-    "name": "Insight Partners",
     "notablePortfolio": [
       "Shopify",
       "Twitter",
@@ -485,22 +662,37 @@ export const researchFirms: ResearchFirm[] = [
       "Databricks",
       "Monday.com"
     ],
-    "slug": "insight-partners",
+    "activityNote": "The software specialist stayed on offense in AI infrastructure, co-leading Databricks' >$4B Series L (Dec 2025) after closing its $12.5B Fund XIII; 2024 exits realized over $8B (Recorded Future to Mastercard, Own to Salesforce, WalkMe to SAP).",
     "sourceUrl": "https://www.insightpartners.com/ideas/global-software-investor-insight-partners-closes-on-12-5b-in-capital-to-invest-in-the-next-generation-of-software-leaders/"
   },
   {
-    "activityNote": "Crypto's flagship firm followed its capital into adjacent frontiers: led Kalshi's $1B Series E (Q4 2025), then closed a $1.2B fourth fund in Jul 2026 formally expanding beyond crypto into AI, robotics and hard tech (Zipline, Antares Nuclear, True Anomaly).",
+    "slug": "paradigm",
+    "name": "Paradigm",
+    "founded": 2018,
+    "hq": "San Francisco, CA",
+    "aumUsdB": 11.9,
     "aumNote": "Approximately $12.7B under management (reported 2026); $2.5B flagship crypto fund (2021), $850M Fund III (Jun 2024), $1.2B Fund IV closed Jul 2026 with an expanded frontier-tech mandate",
-    "aumUsdB": 12.7,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Jun 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": {
+      "asOf": "H1 2021",
+      "fundName": "Paradigm Fund I (first fund, open-ended)",
+      "multipleX": null,
+      "netIrrPct": 200,
+      "note": "FT reported an annualized IRR of MORE than 200% through H1 2021, based on figures it viewed; 200 is recorded as the floor. The vehicle is an open-ended, hedge-fund-style fund (initial $400M raise in 2018); FT did not specify net vs gross basis, and the fund's assets had reached ~$10B at their peak per people familiar with its holdings. Paradigm declined to comment to the FT.",
+      "sourceName": "Financial Times reporting (republished by NYTech Media), Nov 2021",
+      "sourceUrl": "https://nytech.media/coinbase-co-founder-launches-biggest-vc-fund-in-crypto/",
+      "vintage": 2018
+    },
+    "domain": "paradigm.xyz",
     "focusSectors": [
       "crypto",
       "ai",
       "robotics",
       "fintech"
     ],
-    "founded": 2018,
-    "hq": "San Francisco, CA",
-    "name": "Paradigm",
     "notablePortfolio": [
       "Uniswap",
       "Coinbase",
@@ -510,20 +702,26 @@ export const researchFirms: ResearchFirm[] = [
       "Hyperliquid",
       "Tempo"
     ],
-    "slug": "paradigm",
+    "activityNote": "Crypto's flagship firm followed its capital into adjacent frontiers: led Kalshi's $1B Series E (Q4 2025), then closed a $1.2B fourth fund in Jul 2026 formally expanding beyond crypto into AI, robotics and hard tech (Zipline, Antares Nuclear, True Anomaly).",
     "sourceUrl": "https://cointelegraph.com/news/crypto-vc-paradigm-invest-ai-robotics-frontier-tech?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
   },
   {
-    "activityNote": "The fintech-only specialist kept deploying through the fintech downturn \u2014 roughly 24 new investments in the trailing 12 months \u2014 and co-led Walmart fintech One's $300M round (Dec 2024, $2.5B valuation).",
+    "slug": "ribbit-capital",
+    "name": "Ribbit Capital",
+    "founded": 2012,
+    "hq": "Palo Alto, CA",
+    "aumUsdB": 20.8,
     "aumNote": "Approximately $12B regulatory AUM (2024 SEC filings); Fund VII closed at $1.15B (2022) and Fund X at $800M (2023), with further vehicles (Funds Y/Z) filed in 2025-2026",
-    "aumUsdB": 12,
+    "aumBasis": "RAUM (Form ADV)",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": null,
+    "domain": "ribbitcap.com",
     "focusSectors": [
       "fintech",
       "crypto"
     ],
-    "founded": 2012,
-    "hq": "Palo Alto, CA",
-    "name": "Ribbit Capital",
     "notablePortfolio": [
       "Robinhood",
       "Coinbase",
@@ -532,13 +730,22 @@ export const researchFirms: ResearchFirm[] = [
       "Credit Karma",
       "Revolut"
     ],
-    "slug": "ribbit-capital",
+    "activityNote": "The fintech-only specialist kept deploying through the fintech downturn \u2014 roughly 24 new investments in the trailing 12 months \u2014 and co-led Walmart fintech One's $300M round (Dec 2024, $2.5B valuation).",
     "sourceUrl": "https://techcrunch.com/2022/01/03/fintech-focused-ribbit-capital-raises-1-15b-in-seventh-fund-according-to-sec-filing/"
   },
   {
-    "activityNote": "The Geneva-founded, SF/London firm raised its 2024 funds explicitly around AI and, at its 30-year mark in Jul 2026, topped up with $2B more; 108 Index-backed startups have reached $1B valuations.",
+    "slug": "index-ventures",
+    "name": "Index Ventures",
+    "founded": 1996,
+    "hq": "San Francisco, CA & London, UK",
+    "aumUsdB": 25.3,
     "aumNote": "Total capital raised since founding reached $15B with the Jul 2024 funds ($800M venture + $1.5B growth); added $2B more in Jul 2026 ($400M seed, $900M venture, $700M growth top-up)",
-    "aumUsdB": null,
+    "aumBasis": "AUM",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": null,
+    "domain": "indexventures.com",
     "focusSectors": [
       "ai",
       "fintech",
@@ -546,9 +753,6 @@ export const researchFirms: ResearchFirm[] = [
       "consumer",
       "cybersecurity"
     ],
-    "founded": 1996,
-    "hq": "San Francisco, CA & London, UK",
-    "name": "Index Ventures",
     "notablePortfolio": [
       "Revolut",
       "Figma",
@@ -558,13 +762,22 @@ export const researchFirms: ResearchFirm[] = [
       "DeepL",
       "Notion"
     ],
-    "slug": "index-ventures",
+    "activityNote": "The Geneva-founded, SF/London firm raised its 2024 funds explicitly around AI and, at its 30-year mark in Jul 2026, topped up with $2B more; 108 Index-backed startups have reached $1B valuations.",
     "sourceUrl": "https://www.indexventures.com/perspectives/relationships-that-reshape-industries-index-launches-23bn-in-new-funds/"
   },
   {
-    "activityNote": "Under CEO Garry Tan, YC runs four batches a year (~250 companies each) and its intake has swung decisively to AI: roughly 60%+ of recent 2025-2026 batches are AI companies, making batch composition a leading indicator of where seed money flows next.",
+    "slug": "y-combinator",
+    "name": "Y Combinator",
+    "founded": 2005,
+    "hq": "San Francisco, CA",
+    "aumUsdB": 22.0,
     "aumNote": "Accelerator model \u2014 no comparable AUM; standard deal is $500K per company ($125K for 7% on a post-money SAFE + $375K uncapped MFN SAFE); 5,000+ companies funded since 2005 with a combined valuation above $600B",
-    "aumUsdB": null,
+    "aumBasis": "AUM",
+    "aumAsOf": "Mar 2026",
+    "aumSourceName": "Praxis Rock \u2014 Largest Venture Capital Firms ranking (SEC Form ADV data, read Nov 30 2026)",
+    "aumSourceUrl": "https://praxisrock.com/resources/investors/venture-capital-firms",
+    "bestPerformance": null,
+    "domain": "ycombinator.com",
     "focusSectors": [
       "ai",
       "saas",
@@ -573,9 +786,6 @@ export const researchFirms: ResearchFirm[] = [
       "health",
       "climate"
     ],
-    "founded": 2005,
-    "hq": "San Francisco, CA",
-    "name": "Y Combinator",
     "notablePortfolio": [
       "Airbnb",
       "Stripe",
@@ -586,7 +796,7 @@ export const researchFirms: ResearchFirm[] = [
       "OpenAI",
       "Scale AI"
     ],
-    "slug": "y-combinator",
+    "activityNote": "Under CEO Garry Tan, YC runs four batches a year (~250 companies each) and its intake has swung decisively to AI: roughly 60%+ of recent 2025-2026 batches are AI companies, making batch composition a leading indicator of where seed money flows next.",
     "sourceUrl": "https://www.openalmanac.org/w/venture-capital/y-combinator"
   }
 ];
@@ -1398,3 +1608,603 @@ export const newsArticles: NewsArticle[] = [
     "url": "https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/"
   }
 ];
+
+export type CountryCompany = {
+  name: string; sector: string; note: string; figure: string | null; sourceUrl: string;
+};
+
+/** Top VC-backed companies per country (researched, sourced per entry). */
+export const countryCompanies: Record<string, CountryCompany[]> = {
+  "AE": [
+    {
+      "figure": "$5B valuation",
+      "name": "G42",
+      "note": "AI and cloud computing group",
+      "sector": "ai",
+      "sourceUrl": "https://dealroom.co/unicorns/united-arab-emirates/"
+    },
+    {
+      "figure": "$2B valuation",
+      "name": "Property Finder",
+      "note": "Real estate listings portal",
+      "sector": "ecommerce",
+      "sourceUrl": "https://dealroom.co/unicorns/united-arab-emirates/"
+    },
+    {
+      "figure": "$1.5B valuation",
+      "name": "Kitopi",
+      "note": "Cloud kitchen operator",
+      "sector": "consumer",
+      "sourceUrl": "https://startuprise.org/middle-easts-biggest-unicorns-10-startups-valued-at-1-billion-and-above/"
+    },
+    {
+      "figure": "$1.4B valuation",
+      "name": "Dubizzle Group",
+      "note": "Online classifieds group",
+      "sector": "ecommerce",
+      "sourceUrl": "https://startuprise.org/middle-easts-biggest-unicorns-10-startups-valued-at-1-billion-and-above/"
+    },
+    {
+      "figure": "$1.35B valuation (2025)",
+      "name": "XPANCEO",
+      "note": "Smart contact lens developer",
+      "sector": "other",
+      "sourceUrl": "https://startuprise.org/middle-easts-biggest-unicorns-10-startups-valued-at-1-billion-and-above/"
+    }
+  ],
+  "AU": [
+    {
+      "figure": "$42B valuation (2025)",
+      "name": "Canva",
+      "note": "Online design and visual communication platform",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/australia/"
+    },
+    {
+      "figure": "$3.5B valuation (2022)",
+      "name": "Immutable",
+      "note": "Blockchain gaming and NFT platform",
+      "sector": "crypto",
+      "sourceUrl": "https://www.airwallex.com/en-au/blog/aussie-unicorns-2025"
+    },
+    {
+      "figure": "$2B valuation",
+      "name": "Employment Hero",
+      "note": "HR, payroll and benefits platform",
+      "sector": "saas",
+      "sourceUrl": "https://lawpath.com.au/blog/6-australian-unicorn-startup-that-have-had-global-success"
+    },
+    {
+      "figure": "$1.6B valuation",
+      "name": "SafetyCulture",
+      "note": "Workplace safety and operations software",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/australia/"
+    },
+    {
+      "figure": "$1.5B valuation",
+      "name": "Culture Amp",
+      "note": "Employee feedback and engagement platform",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/australia/"
+    }
+  ],
+  "BR": [
+    {
+      "figure": "$5.4B valuation",
+      "name": "iFood",
+      "note": "Food delivery platform",
+      "sector": "ecommerce",
+      "sourceUrl": "https://dealroom.co/unicorns/brazil/"
+    },
+    {
+      "figure": "$5.1B valuation",
+      "name": "QuintoAndar",
+      "note": "Rental real estate platform",
+      "sector": "ecommerce",
+      "sourceUrl": "https://www.failory.com/startups/brazil-unicorns"
+    },
+    {
+      "figure": "$5.05B valuation (2020)",
+      "name": "C6 Bank",
+      "note": "Digital bank",
+      "sector": "fintech",
+      "sourceUrl": "https://www.failory.com/startups/brazil-unicorns"
+    },
+    {
+      "figure": "$3.1B valuation (2021)",
+      "name": "Nuvemshop",
+      "note": "E-commerce platform for SMBs",
+      "sector": "ecommerce",
+      "sourceUrl": "https://www.failory.com/startups/brazil-unicorns"
+    },
+    {
+      "figure": "$3B valuation (2020)",
+      "name": "Wildlife Studios",
+      "note": "Mobile games developer and publisher",
+      "sector": "consumer",
+      "sourceUrl": "https://www.failory.com/startups/brazil-unicorns"
+    }
+  ],
+  "CA": [
+    {
+      "figure": "$6.8B valuation (2025)",
+      "name": "Cohere",
+      "note": "Enterprise large language models",
+      "sector": "ai",
+      "sourceUrl": "https://venturecapitaltracker.com/canada-unicorn-startups-2026"
+    },
+    {
+      "figure": "C$10B valuation (2025)",
+      "name": "Wealthsimple",
+      "note": "Investing and banking platform",
+      "sector": "fintech",
+      "sourceUrl": "https://www.flowpartners.io/vc-fundraising/canada"
+    },
+    {
+      "figure": "$8B valuation (2021)",
+      "name": "Dapper Labs",
+      "note": "Blockchain collectibles and NBA Top Shot",
+      "sector": "crypto",
+      "sourceUrl": "https://www.failory.com/startups/canada-unicorns"
+    },
+    {
+      "figure": "$5B valuation (2025)",
+      "name": "Clio",
+      "note": "Legal practice management software",
+      "sector": "saas",
+      "sourceUrl": "https://venturecapitaltracker.com/canada-unicorn-startups-2026"
+    },
+    {
+      "figure": null,
+      "name": "1Password",
+      "note": "Password and access management for businesses",
+      "sector": "cybersecurity",
+      "sourceUrl": "https://venturecapitaltracker.com/canada-unicorn-startups-2026"
+    }
+  ],
+  "CN": [
+    {
+      "figure": "$300B valuation (2025)",
+      "name": "ByteDance",
+      "note": "TikTok and short-video platforms",
+      "sector": "consumer",
+      "sourceUrl": "https://thestatedtruth.com/?p=28706"
+    },
+    {
+      "figure": "$20B valuation (2026)",
+      "name": "Moonshot AI",
+      "note": "Kimi large language models",
+      "sector": "ai",
+      "sourceUrl": "https://crossingriver.substack.com/p/crossing-the-river-2026-top-25-private"
+    },
+    {
+      "figure": "$17B valuation (2025)",
+      "name": "Xiaohongshu",
+      "note": "Social commerce and lifestyle sharing",
+      "sector": "consumer",
+      "sourceUrl": "https://thestatedtruth.com/?p=28706"
+    },
+    {
+      "figure": "$15B valuation (2025)",
+      "name": "DJI",
+      "note": "Consumer and commercial drones",
+      "sector": "robotics",
+      "sourceUrl": "https://thestatedtruth.com/?p=28706"
+    },
+    {
+      "figure": "$15B valuation",
+      "name": "Bitmain",
+      "note": "Bitcoin mining hardware maker",
+      "sector": "crypto",
+      "sourceUrl": "https://dealroom.co/unicorns/china/"
+    }
+  ],
+  "DE": [
+    {
+      "figure": "$18B valuation (2026)",
+      "name": "Helsing",
+      "note": "AI software for defense systems",
+      "sector": "defense",
+      "sourceUrl": "https://www.capfinch.com/largest-german-startups.html"
+    },
+    {
+      "figure": "~$13B valuation (2022)",
+      "name": "Celonis",
+      "note": "Process mining and intelligence platform",
+      "sector": "saas",
+      "sourceUrl": "https://www.capfinch.com/largest-german-startups.html"
+    },
+    {
+      "figure": "\u20ac12.5B valuation (2025)",
+      "name": "Trade Republic",
+      "note": "Retail investing and banking app",
+      "sector": "fintech",
+      "sourceUrl": "https://www.capfinch.com/largest-german-startups.html"
+    },
+    {
+      "figure": "~$9B valuation (2021)",
+      "name": "N26",
+      "note": "Mobile digital bank",
+      "sector": "fintech",
+      "sourceUrl": "https://www.capfinch.com/largest-german-startups.html"
+    },
+    {
+      "figure": "$8.5B valuation (2022)",
+      "name": "Personio",
+      "note": "HR software for SMEs",
+      "sector": "saas",
+      "sourceUrl": "https://www.capfinch.com/largest-german-startups.html"
+    }
+  ],
+  "FR": [
+    {
+      "figure": "~$24B valuation (2026)",
+      "name": "Mistral AI",
+      "note": "Open large language models",
+      "sector": "ai",
+      "sourceUrl": "https://www.capfinch.com/largest-french-startups.html"
+    },
+    {
+      "figure": "\u20ac5.8B valuation (2022)",
+      "name": "Doctolib",
+      "note": "Doctor appointment booking platform",
+      "sector": "health",
+      "sourceUrl": "https://www.capfinch.com/largest-french-startups.html"
+    },
+    {
+      "figure": "$5.7B valuation (2022)",
+      "name": "Back Market",
+      "note": "Marketplace for refurbished electronics",
+      "sector": "ecommerce",
+      "sourceUrl": "https://www.capfinch.com/largest-french-startups.html"
+    },
+    {
+      "figure": "\u20ac5.5B valuation (2026)",
+      "name": "Alan",
+      "note": "Digital health insurance",
+      "sector": "health",
+      "sourceUrl": "https://www.capfinch.com/largest-french-startups.html"
+    },
+    {
+      "figure": "$5B valuation (2022)",
+      "name": "Qonto",
+      "note": "Business banking for SMEs",
+      "sector": "fintech",
+      "sourceUrl": "https://www.capfinch.com/largest-french-startups.html"
+    }
+  ],
+  "GB": [
+    {
+      "figure": "$75B valuation (2025)",
+      "name": "Revolut",
+      "note": "Digital banking and global money app",
+      "sector": "fintech",
+      "sourceUrl": "https://www.idea-london.co.uk/british-startup-valuation-tracker/"
+    },
+    {
+      "figure": "$12B valuation (2025)",
+      "name": "Checkout.com",
+      "note": "Online payments processing platform",
+      "sector": "fintech",
+      "sourceUrl": "https://www.idea-london.co.uk/british-startup-valuation-tracker/"
+    },
+    {
+      "figure": "$11B valuation (2026)",
+      "name": "ElevenLabs",
+      "note": "AI voice and audio generation",
+      "sector": "ai",
+      "sourceUrl": "https://www.idea-london.co.uk/british-startup-valuation-tracker/"
+    },
+    {
+      "figure": "$8.6B valuation (2026)",
+      "name": "Wayve",
+      "note": "AI software for autonomous driving",
+      "sector": "ai",
+      "sourceUrl": "https://www.idea-london.co.uk/british-startup-valuation-tracker/"
+    },
+    {
+      "figure": "$4B valuation (2026)",
+      "name": "Synthesia",
+      "note": "AI video avatars for business",
+      "sector": "ai",
+      "sourceUrl": "https://www.idea-london.co.uk/british-startup-valuation-tracker/"
+    }
+  ],
+  "ID": [
+    {
+      "figure": "$3B valuation",
+      "name": "Traveloka",
+      "note": "Travel and lifestyle booking platform",
+      "sector": "consumer",
+      "sourceUrl": "https://www.failory.com/startups/indonesia-unicorns"
+    },
+    {
+      "figure": "$1.8B valuation",
+      "name": "Akulaku",
+      "note": "Digital credit and consumer finance platform",
+      "sector": "fintech",
+      "sourceUrl": "https://dealroom.co/unicorns/indonesia/"
+    },
+    {
+      "figure": "$1.8B valuation",
+      "name": "Xendit",
+      "note": "Payments infrastructure for businesses",
+      "sector": "fintech",
+      "sourceUrl": "https://dealroom.co/unicorns/indonesia/"
+    },
+    {
+      "figure": "$1B valuation (2021)",
+      "name": "Kopi Kenangan",
+      "note": "Tech-enabled coffee chain",
+      "sector": "consumer",
+      "sourceUrl": "https://dealroom.co/unicorns/indonesia/"
+    },
+    {
+      "figure": null,
+      "name": "Ajaib",
+      "note": "Retail stock and crypto investing app",
+      "sector": "fintech",
+      "sourceUrl": "https://www.failory.com/startups/indonesia-unicorns"
+    }
+  ],
+  "IL": [
+    {
+      "figure": "$8.5B valuation (2026)",
+      "name": "DriveNets",
+      "note": "Cloud networking software for carriers",
+      "sector": "saas",
+      "sourceUrl": "https://www.calcalistech.com/ctechnews/article/bk0wrsudze"
+    },
+    {
+      "figure": "$8B valuation",
+      "name": "StarkWare",
+      "note": "Ethereum scaling with zero-knowledge proofs",
+      "sector": "crypto",
+      "sourceUrl": "https://www.vccafe.com/israeli-unicorns/"
+    },
+    {
+      "figure": "$4.8B valuation (2025)",
+      "name": "Cato Networks",
+      "note": "Cloud-native SASE network security",
+      "sector": "cybersecurity",
+      "sourceUrl": "https://www.calcalistech.com/ctechnews/article/bk0wrsudze"
+    },
+    {
+      "figure": "$3.5B valuation",
+      "name": "HiBob",
+      "note": "HR platform for modern companies",
+      "sector": "saas",
+      "sourceUrl": "https://www.calcalistech.com/ctechnews/article/bk0wrsudze"
+    },
+    {
+      "figure": "$2.7B valuation",
+      "name": "AppsFlyer",
+      "note": "Mobile marketing attribution and analytics",
+      "sector": "saas",
+      "sourceUrl": "https://www.calcalistech.com/ctechnews/article/bk0wrsudze"
+    }
+  ],
+  "IN": [
+    {
+      "figure": "$36B valuation (2026)",
+      "name": "Flipkart",
+      "note": "India's largest e-commerce marketplace",
+      "sector": "ecommerce",
+      "sourceUrl": "https://entrepreneurbus.com/top-unicorn-startups-india-2026/"
+    },
+    {
+      "figure": "$13B valuation (2026)",
+      "name": "PhonePe",
+      "note": "UPI digital payments platform",
+      "sector": "fintech",
+      "sourceUrl": "https://entrepreneurbus.com/top-unicorn-startups-india-2026/"
+    },
+    {
+      "figure": "$7.5B valuation (2021)",
+      "name": "Razorpay",
+      "note": "Payments gateway for businesses",
+      "sector": "fintech",
+      "sourceUrl": "https://fintechnews.sg/108940/fintech-india/the-complete-list-of-india-fintech-unicorns-2025/"
+    },
+    {
+      "figure": "$7B valuation (2025)",
+      "name": "Zepto",
+      "note": "10-minute grocery delivery",
+      "sector": "ecommerce",
+      "sourceUrl": "https://www.businessoutreach.in/top-10-startups-in-india/"
+    },
+    {
+      "figure": "$6.4B valuation (2025)",
+      "name": "CRED",
+      "note": "Credit card rewards and payments",
+      "sector": "fintech",
+      "sourceUrl": "https://fintechnews.sg/108940/fintech-india/the-complete-list-of-india-fintech-unicorns-2025/"
+    }
+  ],
+  "JP": [
+    {
+      "figure": "$2.65B valuation (2025)",
+      "name": "Sakana AI",
+      "note": "Nature-inspired AI model research",
+      "sector": "ai",
+      "sourceUrl": "https://www.eweek.com/news/sakana-ai-japan-unicorn"
+    },
+    {
+      "figure": null,
+      "name": "Preferred Networks",
+      "note": "Deep learning for industry and robotics",
+      "sector": "ai",
+      "sourceUrl": "https://venturecapitaltracker.com/japan-unicorn-startups-2026"
+    },
+    {
+      "figure": null,
+      "name": "SmartHR",
+      "note": "Cloud HR and labor management software",
+      "sector": "saas",
+      "sourceUrl": "https://venturecapitaltracker.com/japan-unicorn-startups-2026"
+    },
+    {
+      "figure": null,
+      "name": "SmartNews",
+      "note": "AI news discovery app",
+      "sector": "consumer",
+      "sourceUrl": "https://venturecapitaltracker.com/japan-unicorn-startups-2026"
+    },
+    {
+      "figure": null,
+      "name": "Spiber",
+      "note": "Brewed protein biomaterials",
+      "sector": "climate",
+      "sourceUrl": "https://venturecapitaltracker.com/japan-unicorn-startups-2026"
+    }
+  ],
+  "KR": [
+    {
+      "figure": "$13.9B valuation (2026)",
+      "name": "Viva Republica (Toss)",
+      "note": "Financial super app Toss",
+      "sector": "fintech",
+      "sourceUrl": "https://www.newstopkorea.com/en-us/articles/48770"
+    },
+    {
+      "figure": "$13B valuation (2026)",
+      "name": "Dunamu",
+      "note": "Operates Upbit crypto exchange",
+      "sector": "crypto",
+      "sourceUrl": "https://dealroom.co/unicorns/south-korea/"
+    },
+    {
+      "figure": "$9B valuation",
+      "name": "Yanolja",
+      "note": "Travel and leisure booking platform",
+      "sector": "consumer",
+      "sourceUrl": "https://www.failory.com/startups/south-korea-unicorns"
+    },
+    {
+      "figure": "$2.3B valuation (2026)",
+      "name": "Rebellions",
+      "note": "AI inference accelerator chips",
+      "sector": "ai",
+      "sourceUrl": "https://venturecapitaltracker.com/south-korea-unicorn-startups-2026"
+    },
+    {
+      "figure": null,
+      "name": "Musinsa",
+      "note": "Fashion e-commerce platform",
+      "sector": "ecommerce",
+      "sourceUrl": "https://venturecapitaltracker.com/south-korea-unicorn-startups-2026"
+    }
+  ],
+  "NL": [
+    {
+      "figure": "$3.8B valuation",
+      "name": "Bird",
+      "note": "Omnichannel customer communications platform",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/netherlands/"
+    },
+    {
+      "figure": "$3.3B valuation",
+      "name": "Mollie",
+      "note": "Payments platform for online businesses",
+      "sector": "fintech",
+      "sourceUrl": "https://dealroom.co/unicorns/netherlands/"
+    },
+    {
+      "figure": "$3.3B valuation",
+      "name": "Picnic",
+      "note": "App-only online supermarket",
+      "sector": "ecommerce",
+      "sourceUrl": "https://dealroom.co/unicorns/netherlands/"
+    },
+    {
+      "figure": "$2.5B valuation",
+      "name": "Mews",
+      "note": "Cloud property management for hotels",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/netherlands/"
+    },
+    {
+      "figure": "$1.8B valuation",
+      "name": "bunq",
+      "note": "Mobile neobank for digital nomads",
+      "sector": "fintech",
+      "sourceUrl": "https://dealroom.co/unicorns/netherlands/"
+    }
+  ],
+  "SG": [
+    {
+      "figure": "$66B valuation (2025)",
+      "name": "SHEIN",
+      "note": "Fast-fashion e-commerce marketplace",
+      "sector": "ecommerce",
+      "sourceUrl": "https://www.failory.com/startups/singapore-unicorns"
+    },
+    {
+      "figure": "$11B valuation (2026)",
+      "name": "Airwallex",
+      "note": "Global payments and business accounts",
+      "sector": "fintech",
+      "sourceUrl": "https://dealroom.co/unicorns/singapore/"
+    },
+    {
+      "figure": "$11B valuation (2026)",
+      "name": "Supabase",
+      "note": "Open-source backend platform for developers",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/singapore/"
+    },
+    {
+      "figure": "$1.1B valuation",
+      "name": "Carousell",
+      "note": "Consumer marketplace for secondhand goods",
+      "sector": "ecommerce",
+      "sourceUrl": "https://dealroom.co/unicorns/singapore/"
+    },
+    {
+      "figure": "$1B valuation",
+      "name": "PatSnap",
+      "note": "Patent and innovation intelligence platform",
+      "sector": "saas",
+      "sourceUrl": "https://dealroom.co/unicorns/singapore/"
+    }
+  ],
+  "US": [
+    {
+      "figure": "$500B valuation (2025)",
+      "name": "OpenAI",
+      "note": "AI foundation models and ChatGPT",
+      "sector": "ai",
+      "sourceUrl": "https://forgeglobal.com/insights/startup-trends-10-most-valuable-private-companies-2025/"
+    },
+    {
+      "figure": "$350B valuation (2024)",
+      "name": "SpaceX",
+      "note": "Reusable rockets and Starlink satellites",
+      "sector": "other",
+      "sourceUrl": "https://worldostats.com/global-stats/richest-startups-by-valuation/"
+    },
+    {
+      "figure": "$100B valuation (2025)",
+      "name": "Databricks",
+      "note": "Data and AI platform for enterprises",
+      "sector": "saas",
+      "sourceUrl": "https://forgeglobal.com/insights/startup-trends-10-most-valuable-private-companies-2025/"
+    },
+    {
+      "figure": "$91.5B valuation (2025)",
+      "name": "Stripe",
+      "note": "Online payments infrastructure",
+      "sector": "fintech",
+      "sourceUrl": "https://worldostats.com/global-stats/richest-startups-by-valuation/"
+    },
+    {
+      "figure": "Raised $13B Series F (2025)",
+      "name": "Anthropic",
+      "note": "AI safety and Claude models",
+      "sector": "ai",
+      "sourceUrl": "https://vfuturemedia.com/startups/2025-startup-recap-biggest-successes-mega-funding-breakthrough-ipos-and-ai-dominance/"
+    }
+  ]
+};

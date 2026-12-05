@@ -1,7 +1,6 @@
 "use client";
 
 import createGlobe, { type COBEOptions } from "cobe";
-import { Move3D } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { CountryFlow } from "../../data/narrative";
 
@@ -47,6 +46,12 @@ function project(lat: number, lng: number, phi: number, size: number) {
 }
 
 const fmtVal = (v: number) => (v >= 10 ? `$${Math.round(v)}B` : `$${v}B`);
+
+/** ISO code -> flag emoji via regional indicator symbols. */
+const flagOf = (code: string) =>
+  code
+    .toUpperCase()
+    .replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
 
 export function CapitalGlobe({
   countries,
@@ -180,7 +185,7 @@ export function CapitalGlobe({
         if (!el) continue;
         const p = project(c.lat, c.lng, totalPhi, size);
         const visible = p.z > 0.03;
-        el.style.transform = `translate(-50%, -130%) translate(${p.x}px, ${p.y}px)`;
+        el.style.transform = `translate(-50%, -118%) translate(${p.x}px, ${p.y}px)`;
         el.style.opacity = visible ? String(Math.min(1, Math.max(0.25, p.z * 1.6))) : "0";
         el.style.pointerEvents = visible ? "auto" : "none";
         el.style.zIndex = String(10 + Math.round(p.z * 10));
@@ -267,20 +272,15 @@ export function CapitalGlobe({
             onClick={() => onSelect(selected === c.code ? null : c.code)}
             aria-label={`Rank ${i + 1}: ${c.country}, $${c.valueUsdB}B venture funding in ${c.year}`}
           >
+            <span className="globe-pin-flag" aria-hidden="true">
+              {flagOf(c.code)}
+            </span>
             <b>#{i + 1}</b>
             <span className="globe-pin-name">{c.shortName}</span>
             <em>{fmtVal(c.valueUsdB)}</em>
           </button>
         ))}
       </div>
-      <figcaption>
-        <span>
-          <Move3D size={14} aria-hidden="true" /> Drag to rotate · select a pin
-        </span>
-        <small>
-          {countries.length} countries · ranked by VC funding
-        </small>
-      </figcaption>
     </figure>
   );
 }

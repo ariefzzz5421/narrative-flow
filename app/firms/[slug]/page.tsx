@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { PageFrame } from "../../components/PageFrame";
 import { SpeedCounter } from "../../components/SpeedCounter";
+import { EntityLogo } from "../../components/EntityLogo";
+import { FIRM_LOGOS } from "../../components/firmLogos";
 import { megaRounds, researchFirms } from "../../../data/narrative";
 import { sectorMeta } from "../../components/sectorMeta";
 
@@ -46,6 +48,7 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
       </Link>
 
       <section className="dossier-banner">
+        <EntityLogo name={firm.name} domain={firm.domain} localSrc={FIRM_LOGOS[firm.slug]} size={56} />
         <div className="dossier-banner-main">
           <h1>{firm.name}</h1>
           <p className="dossier-banner-sub">
@@ -56,7 +59,15 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
           {firm.aumUsdB !== null ? (
             <>
               <SpeedCounter value={firm.aumUsdB} prefix="$" suffix="B" className="dossier-metric-value" />
-              <span>Assets under management</span>
+              <span>
+                {firm.aumBasis ?? "Assets under management"}
+                {firm.aumAsOf ? ` · as of ${firm.aumAsOf}` : ""}
+              </span>
+              {firm.aumSourceUrl ? (
+                <a className="source-pill" href={firm.aumSourceUrl} target="_blank" rel="noopener noreferrer">
+                  {firm.aumSourceName?.split("—")[0].trim() ?? "Scale source"}
+                </a>
+              ) : null}
             </>
           ) : (
             <>
@@ -128,6 +139,54 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
           )}
         </section>
       </div>
+
+      <section className="bento-card">
+        <header className="bento-head">
+          <div className="bento-title">
+            <h3>Best documented performance</h3>
+            <p>Strongest fund in public LP disclosures</p>
+          </div>
+          {firm.bestPerformance ? (
+            <div className="dossier-source">
+              <span className="source-label">Source</span>
+              <a className="source-pill" href={firm.bestPerformance.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {firm.bestPerformance.sourceName.split("—")[0].trim()}
+              </a>
+            </div>
+          ) : null}
+        </header>
+        {firm.bestPerformance ? (
+          <>
+            <div className="perf-grid">
+              <div className="perf-stat">
+                <span>Fund</span>
+                <strong>
+                  {firm.bestPerformance.fundName}
+                  {firm.bestPerformance.vintage ? ` · ${firm.bestPerformance.vintage}` : ""}
+                </strong>
+              </div>
+              <div className="perf-stat">
+                <span>Net IRR</span>
+                <strong>{firm.bestPerformance.netIrrPct !== null ? `${firm.bestPerformance.netIrrPct}%` : "—"}</strong>
+              </div>
+              <div className="perf-stat">
+                <span>Multiple</span>
+                <strong>{firm.bestPerformance.multipleX !== null ? `${firm.bestPerformance.multipleX}x` : "—"}</strong>
+              </div>
+              <div className="perf-stat">
+                <span>As of</span>
+                <strong>{firm.bestPerformance.asOf}</strong>
+              </div>
+            </div>
+            <p className="dossier-activity-note">{firm.bestPerformance.note}</p>
+          </>
+        ) : (
+          <p className="dossier-empty">
+            No public LP-disclosed fund performance found for this firm — it does not report into the public-pension
+            disclosures this dataset draws on, so the field stays empty rather than estimated.
+          </p>
+        )}
+      </section>
 
       <section className="bento-card">
         <header className="bento-head">

@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 /**
- * Official entity logo (v15 §5.4): local repo asset first, then the logo
- * served from the entity's own domain via Clearbit, and a clean monogram
- * if both fail — never a broken image.
+ * Official entity logo (v15 §5.4): local repo asset first, then the brand
+ * favicon served for the entity's own domain (Google favicon service),
+ * and a clean monogram if both fail — never a broken image.
  */
 export function EntityLogo({
   name,
@@ -21,7 +21,7 @@ export function EntityLogo({
   const [stage, setStage] = useState(0);
   const sources = [
     ...(localSrc ? [localSrc] : []),
-    ...(domain ? [`https://logo.clearbit.com/${domain}?size=128`] : []),
+    ...(domain ? [`https://www.google.com/s2/favicons?domain=${domain}&sz=128`] : []),
   ];
   const initials = name
     .replace(/[()]/g, "")
@@ -35,7 +35,7 @@ export function EntityLogo({
     return (
       <span
         className="entity-logo is-monogram"
-        style={{ width: size, height: size, fontSize: size * 0.38 }}
+        style={{ width: size, height: size, fontSize: Math.max(8, size * 0.4) }}
         aria-hidden="true"
       >
         {initials}
