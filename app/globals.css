@@ -2113,3 +2113,33 @@ a.firm-chip:hover { border-color: var(--color-accent); }
 .side-theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; padding: var(--space-md) var(--space-sm) 0; border-top: var(--rule-thin) solid var(--color-rule); }
 .side-theme > span { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-ink-5); }
 .side-theme + .side-foot { margin-top: 0; border-top: 0; padding-top: var(--space-xs); }
+
+/* Globe pins + country board */
+.globe-stage { position: relative; }
+.globe-stage canvas { display: block; width: 100%; }
+.globe-pin { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.5rem; background: color-mix(in oklch, var(--color-graphite) 82%, transparent); border: var(--rule-thin) solid var(--color-rule-strong); border-radius: var(--radius-round); color: var(--color-on-dark); font-family: var(--font-mono); font-size: 0.66rem; line-height: 1; white-space: nowrap; cursor: pointer; will-change: transform, opacity; transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out); }
+.globe-pin b { color: var(--color-accent); font-weight: 700; }
+.globe-pin em { font-style: normal; font-weight: 700; color: var(--color-on-dark); }
+.globe-pin-name { color: var(--color-on-dark-muted); font-weight: 500; }
+.globe-pin:hover, .globe-pin.is-selected { border-color: var(--color-accent); background: color-mix(in oklch, var(--color-graphite) 94%, transparent); }
+.country-board { margin-block: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-thin) solid var(--color-rule); border-radius: var(--radius-lg); }
+.country-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs) var(--space-lg); }
+.country-row { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-xs); background: transparent; border: 0; border-radius: var(--radius-md); color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.country-row:hover { background: var(--color-paper); }
+.country-row.is-selected { background: var(--color-paper); outline: var(--rule-thin) solid var(--color-accent); }
+.country-row-main { display: grid; gap: var(--space-2xs); min-width: 0; }
+.country-row-name { font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.country-row-name small { font-weight: 500; color: var(--color-ink-5); font-family: var(--font-mono); font-size: var(--text-2xs); margin-left: var(--space-2xs); }
+.country-detail { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: var(--space-lg); align-items: center; margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg); background: var(--color-paper); border: var(--rule-thin) solid var(--color-rule); border-radius: var(--radius-md); }
+.country-detail-main { display: grid; gap: 2px; }
+.country-detail-value { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: var(--text-2xl); color: var(--color-ink); }
+.country-detail-value small { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-4); }
+.country-detail-basis { margin: 0; font-size: var(--text-sm); color: var(--color-ink-3); line-height: 1.55; }
+@media (max-width: 900px) {
+  .country-grid { grid-template-columns: minmax(0, 1fr); }
+  .country-detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .globe-pin-name { display: none; }
+  .globe-pin { font-size: 0.6rem; padding: 0.18rem 0.4rem; }
+}

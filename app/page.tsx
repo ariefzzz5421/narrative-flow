@@ -1,8 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Brain, Globe2, Landmark } from "lucide-react";
+import { Brain, Globe2, Landmark } from "lucide-react";
 import { AnnualFlowChart } from "./components/AnnualFlowChart";
-import { CapitalGlobe } from "./components/CapitalGlobe";
-import { CountryAtlas } from "./components/CountryAtlas";
+import { GlobeSection } from "./components/GlobeSection";
 import { LiveFeed } from "./components/LiveFeed";
 import { MoneyFlowMap } from "./components/MoneyFlowMap";
 import { PageFrame } from "./components/PageFrame";
@@ -17,24 +15,7 @@ const latest = annualFlows[annualFlows.length - 1];
 export default function Home() {
   return (
     <PageFrame>
-      <section className="orbital-hero">
-        <div className="orbital-hero-copy">
-          <h1>Money reveals the narrative.</h1>
-          <p>
-            Track where venture capital actually flows — which sectors absorb it, how it rotates between them, and
-            which firms move it.
-          </p>
-          <div className="orbital-actions">
-            <Link className="primary-action" href="/sectors">
-              Explore sector flows <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link className="text-action" href="/firms">
-              Meet the players
-            </Link>
-          </div>
-        </div>
-        <CapitalGlobe />
-      </section>
+      <GlobeSection />
 
       <section className="hero-metrics" aria-label="Headline capital metrics">
         <article className="metric-card">
@@ -88,8 +69,6 @@ export default function Home() {
       </div>
 
       <Rotations />
-
-      <CountryAtlas />
 
       <LiveFeed />
 

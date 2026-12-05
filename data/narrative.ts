@@ -839,3 +839,220 @@ export const rotations: Rotation[] = [
     "toSector": "ai"
   }
 ];
+
+export type CountryFlow = {
+  country: string; code: string; shortName: string; hub: string;
+  lat: number; lng: number; valueUsdB: number; year: number;
+  basis: string; sourceName: string; sourceUrl: string;
+};
+
+export const countryFlows: CountryFlow[] = [
+  {
+    "basis": "VC deal value into US companies: $320B across 15,352 deals (PitchBook data); AI took 65.4% of deal value",
+    "code": "US",
+    "country": "United States",
+    "hub": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "sourceName": "NVCA 2026 Yearbook (PitchBook data)",
+    "sourceUrl": "https://nvca.org/press_releases/nvca-releases-2026-yearbook-charts-a-venture-industry-in-transition/",
+    "valueUsdB": 320,
+    "year": 2025,
+    "shortName": "United States"
+  },
+  {
+    "basis": "Reported venture funding to China-based startups, seed through growth stages; fell 32% vs 2023 to the lowest total since 2014",
+    "code": "CN",
+    "country": "China",
+    "hub": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "sourceName": "Crunchbase News",
+    "sourceUrl": "https://news.crunchbase.com/venture/china-leads-asia-downturn-ai-ev-data-centers/",
+    "valueUsdB": 33.2,
+    "year": 2024,
+    "shortName": "China"
+  },
+  {
+    "basis": "VC investment into UK startups (Dealroom equity-round definition, excl. debt/grants); London took $17.7B of the total",
+    "code": "GB",
+    "country": "United Kingdom",
+    "hub": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "sourceName": "Dealroom \u2014 UK startups & VC landscape evidence pack (DSIT/CST)",
+    "sourceUrl": "https://www.gov.uk/government/publications/letter-to-the-prime-minister-on-investment-in-innovative-science-and-technology-companies/uk-startups-vc-landscape-evidence-pack-html",
+    "valueUsdB": 23.7,
+    "year": 2025,
+    "shortName": "United Kingdom"
+  },
+  {
+    "basis": "VC and growth-equity investment into Indian startups, ~1,300+ deals; reported as 'approximately $16 billion'",
+    "code": "IN",
+    "country": "India",
+    "hub": "Bengaluru",
+    "lat": 12.9716,
+    "lng": 77.5946,
+    "sourceName": "Bain & Company / IVCA \u2014 India Venture Capital Report 2026",
+    "sourceUrl": "https://india.entrepreneur.com/news-and-trends/india-vc-investments-hit-usd-16-bn-in-2025-deal-activity/503830",
+    "valueUsdB": 16,
+    "year": 2025,
+    "shortName": "India"
+  },
+  {
+    "basis": "Estimated private funding raised by Israeli tech companies across 717 rounds (SNC Finder data, as of 17 Dec 2025); excludes the separate $10.3B raised by public companies",
+    "code": "IL",
+    "country": "Israel",
+    "hub": "Tel Aviv",
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "sourceName": "Startup Nation Central \u2014 Annual Report 2025",
+    "sourceUrl": "https://startupnationcentral.org/hub/news/pr-israeli-tech-annual-report-2025/",
+    "valueUsdB": 15.6,
+    "year": 2025,
+    "shortName": "Israel"
+  },
+  {
+    "basis": "New venture investment of KRW 13.6 trillion across a record 8,542 deals; USD figure as stated by the Ministry ('approximately USD 9.3 billion')",
+    "code": "KR",
+    "country": "South Korea",
+    "hub": "Seoul",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "sourceName": "Ministry of SMEs and Startups, Republic of Korea (via Korea.net)",
+    "sourceUrl": "https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=1065679&insttCode=A260117&type=N",
+    "valueUsdB": 9.3,
+    "year": 2025,
+    "shortName": "S. Korea"
+  },
+  {
+    "basis": "Reported venture funding to France-based startups, seed through growth stages (Crunchbase); cross-checks with EY France barometer's \u20ac7.4B for the same year",
+    "code": "FR",
+    "country": "France",
+    "hub": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "sourceName": "Crunchbase News \u2014 European venture funding 2025 review",
+    "sourceUrl": "https://news.crunchbase.com/venture/european-funding-nudged-higher-ai-led-2025/",
+    "valueUsdB": 8.5,
+    "year": 2025,
+    "shortName": "France"
+  },
+  {
+    "basis": "Reported venture funding to Germany-based startups, seed through growth stages (Crunchbase); EY Startup-Barometer reports \u20ac8.4B on its own perimeter for the same year",
+    "code": "DE",
+    "country": "Germany",
+    "hub": "Berlin",
+    "lat": 52.52,
+    "lng": 13.405,
+    "sourceName": "Crunchbase News \u2014 European venture funding 2025 review",
+    "sourceUrl": "https://news.crunchbase.com/venture/european-funding-nudged-higher-ai-led-2025/",
+    "valueUsdB": 8.4,
+    "year": 2025,
+    "shortName": "Germany"
+  },
+  {
+    "basis": "CAD $8.0B invested across 571 VC deals (excl. secondary transactions, per CVCA's updated methodology); US$5.8B is the approximate USD equivalent of the CAD total",
+    "code": "CA",
+    "country": "Canada",
+    "hub": "Toronto",
+    "lat": 43.6532,
+    "lng": -79.3832,
+    "sourceName": "CVCA \u2014 Year-End 2025 Market Overview",
+    "sourceUrl": "https://www.cvca.ca/insights/market-reports/year-end-2025/",
+    "valueUsdB": 5.8,
+    "year": 2025,
+    "shortName": "Canada"
+  },
+  {
+    "basis": "\u00a5761.3B in startup equity funding excluding debt (Speeda); US$4.85B at the \u00a5156.876/US$1 rate used in reporting of the release",
+    "code": "JP",
+    "country": "Japan",
+    "hub": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "sourceName": "Speeda (INITIAL) \u2014 Japan Startup Finance 2025",
+    "sourceUrl": "https://www.thepickool.com/japanese-startup-funding-flat-in-2025-investors-selective/",
+    "valueUsdB": 4.9,
+    "year": 2025,
+    "shortName": "Japan"
+  },
+  {
+    "basis": "Venture funding into Singapore-based firms: S$5.9B across 472 deals; US$4.6B is the report's own USD equivalent",
+    "code": "SG",
+    "country": "Singapore",
+    "hub": "Singapore",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "sourceName": "Enterprise Singapore / EY-Parthenon \u2014 Singapore Venture Funding Landscape 2025",
+    "sourceUrl": "https://www.startupsg.gov.sg/news/14029956/singapore-s-venture-funding-shows-resilience-amid-sea-slowdown-deep-tech-and-ai-gaining-momentum",
+    "valueUsdB": 4.6,
+    "year": 2025,
+    "shortName": "Singapore"
+  },
+  {
+    "basis": "A$5.4B raised across 390 announced deals (VC, angel and venture debt into Australian-founded startups); \u2248US$3.5B at 2025 AUD/USD rates",
+    "code": "AU",
+    "country": "Australia",
+    "hub": "Sydney",
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "sourceName": "Cut Through Venture / Folklore Ventures \u2014 State of Australian Startup Funding 2025",
+    "sourceUrl": "https://cutthrough.com/insights/state-of-australian-startup-funding-2025",
+    "valueUsdB": 3.5,
+    "year": 2025,
+    "shortName": "Australia"
+  },
+  {
+    "basis": "VC funding into Dutch startups, all stages (Dealroom); Amsterdam accounted for $1.7B. Techleap's State of Dutch Tech reports \u20ac2.64B on a narrower tech-company perimeter",
+    "code": "NL",
+    "country": "Netherlands",
+    "hub": "Amsterdam",
+    "lat": 52.3676,
+    "lng": 4.9041,
+    "sourceName": "Dealroom \u2014 Netherlands ecosystem guide",
+    "sourceUrl": "https://dealroom.co/guides/netherlands/",
+    "valueUsdB": 3.3,
+    "year": 2025,
+    "shortName": "Netherlands"
+  },
+  {
+    "basis": "Reported venture funding to Brazil-based startups, seed through growth stages; up 10.5% from $1.9B in 2024",
+    "code": "BR",
+    "country": "Brazil",
+    "hub": "S\u00e3o Paulo",
+    "lat": -23.5505,
+    "lng": -46.6333,
+    "sourceName": "Crunchbase News \u2014 LatAm startup funding 2025 review",
+    "sourceUrl": "https://news.crunchbase.com/venture/vcs-bullish-latam-startup-funding-rebounds-2025/",
+    "valueUsdB": 2.1,
+    "year": 2025,
+    "shortName": "Brazil"
+  },
+  {
+    "basis": "VC funding into UAE-based startups across 231 deals; second-largest MENA market behind Saudi Arabia ($1.72B) in MAGNiTT's FY2025 emerging-markets report",
+    "code": "AE",
+    "country": "United Arab Emirates",
+    "hub": "Dubai",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "sourceName": "MAGNiTT \u2014 State of Venture Capital in Emerging Venture Markets FY2025 (via Sharikat Mubasher)",
+    "sourceUrl": "https://www.decypha.com/en/news/details/Middle-East-VC-funding-jumps-by-89---Saudi-Arabia-seizes-largest-share/21528107?TSID=&EDT=&L=EN",
+    "valueUsdB": 1.57,
+    "year": 2025,
+    "shortName": "UAE"
+  },
+  {
+    "basis": "Equity funding into Indonesia-based startups: US$340M across 66 transactions (6.3% of Southeast Asia's total equity funding value)",
+    "code": "ID",
+    "country": "Indonesia",
+    "hub": "Jakarta",
+    "lat": -6.2088,
+    "lng": 106.8456,
+    "sourceName": "DealStreetAsia / Kickstart Ventures \u2014 Southeast Asia Startup Funding Report 2025 (via e27)",
+    "sourceUrl": "https://e27.co/the-end-of-southeast-asias-unified-startup-funding-story-20260901/",
+    "valueUsdB": 0.34,
+    "year": 2025,
+    "shortName": "Indonesia"
+  }
+];

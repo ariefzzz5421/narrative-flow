@@ -3,21 +3,11 @@
 import createGlobe, { type COBEOptions } from "cobe";
 import { Move3D } from "lucide-react";
 import { useEffect, useRef } from "react";
+import type { CountryFlow } from "../../data/narrative";
 
-const markers = [
-  { location: [40.7128, -74.006] as [number, number], size: 0.075, id: "new-york" },
-  { location: [37.7749, -122.4194] as [number, number], size: 0.06, id: "san-francisco" },
-  { location: [51.5072, -0.1276] as [number, number], size: 0.065, id: "london" },
-  { location: [12.9716, 77.5946] as [number, number], size: 0.06, id: "bengaluru" },
-  { location: [32.0853, 34.7818] as [number, number], size: 0.055, id: "tel-aviv" },
-];
-
-const arcs = [
-  { from: markers[0].location, to: markers[2].location },
-  { from: markers[1].location, to: markers[3].location },
-  { from: markers[2].location, to: markers[4].location },
-  { from: markers[3].location, to: markers[4].location },
-];
+const THETA = 0.16;
+/** Sphere radius as a fraction of canvas size — calibrated against cobe's render. */
+const RADIUS = 0.435;
 
 type GlobeTheme = {
   baseColor: [number, number, number];
@@ -35,34 +25,56 @@ function readNumber(styles: CSSStyleDeclaration, token: string) {
 function readTheme(): GlobeTheme {
   const styles = getComputedStyle(document.documentElement);
   return {
-    baseColor: [
-      readNumber(styles, "--globe-base-r"),
-      readNumber(styles, "--globe-base-g"),
-      readNumber(styles, "--globe-base-b"),
-    ],
-    markerColor: [
-      readNumber(styles, "--globe-marker-r"),
-      readNumber(styles, "--globe-marker-g"),
-      readNumber(styles, "--globe-marker-b"),
-    ],
-    glowColor: [
-      readNumber(styles, "--globe-glow-r"),
-      readNumber(styles, "--globe-glow-g"),
-      readNumber(styles, "--globe-glow-b"),
-    ],
+    baseColor: [readNumber(styles, "--globe-base-r"), readNumber(styles, "--globe-base-g"), readNumber(styles, "--globe-base-b")],
+    markerColor: [readNumber(styles, "--globe-marker-r"), readNumber(styles, "--globe-marker-g"), readNumber(styles, "--globe-marker-b")],
+    glowColor: [readNumber(styles, "--globe-glow-r"), readNumber(styles, "--globe-glow-g"), readNumber(styles, "--globe-glow-b")],
     dark: readNumber(styles, "--globe-dark"),
     mapBrightness: readNumber(styles, "--globe-map-brightness"),
     mapBaseBrightness: readNumber(styles, "--globe-map-base-brightness"),
   };
 }
 
-export function CapitalGlobe() {
+/** Project a lat/lng to canvas pixels for the HTML pins, mirroring cobe's rotation. */
+function project(lat: number, lng: number, phi: number, size: number) {
+  const latR = (lat * Math.PI) / 180;
+  const lngR = (lng * Math.PI) / 180;
+  const x3 = Math.cos(latR) * Math.sin(lngR - phi);
+  const y3 = Math.sin(latR);
+  const z3 = Math.cos(latR) * Math.cos(lngR - phi);
+  const y2 = y3 * Math.cos(THETA) - z3 * Math.sin(THETA);
+  const z2 = y3 * Math.sin(THETA) + z3 * Math.cos(THETA);
+  return { x: (0.5 + x3 * RADIUS) * size, y: (0.5 - y2 * RADIUS) * size, z: z2 };
+}
+
+const fmtVal = (v: number) => (v >= 10 ? `$${Math.round(v)}B` : `$${v}B`);
+
+export function CapitalGlobe({
+  countries,
+  selected,
+  focus,
+  onSelect,
+}: {
+  countries: CountryFlow[];
+  selected: string | null;
+  focus: { code: string; seq: number } | null;
+  onSelect: (code: string | null) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sizeRef = useRef(640);
   const pointerRef = useRef<number | null>(null);
   const dragRef = useRef(0);
   const pausedRef = useRef(false);
   const themeRef = useRef<GlobeTheme | null>(null);
+  const pinRefs = useRef(new Map<string, HTMLButtonElement>());
+  const selectedRef = useRef<string | null>(selected);
+  const focusRef = useRef<{ lngRad: number } | null>(null);
+  selectedRef.current = selected;
+
+  useEffect(() => {
+    if (!focus) return;
+    const country = countries.find((c) => c.code === focus.code);
+    if (country) focusRef.current = { lngRad: (country.lng * Math.PI) / 180 };
+  }, [focus, countries]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -83,12 +95,32 @@ export function CapitalGlobe() {
     };
     window.addEventListener("narrative-theme-change", refreshTheme);
 
+    const byCode = new Map(countries.map((c) => [c.code, c]));
+    const markers = countries.map((c) => ({
+      location: [c.lat, c.lng] as [number, number],
+      size: 0.028 + 0.06 * Math.sqrt(c.valueUsdB / 320),
+      id: c.code.toLowerCase(),
+    }));
+    const arcPairs: [string, string][] = [
+      ["US", "GB"],
+      ["US", "CN"],
+      ["US", "IN"],
+      ["US", "SG"],
+      ["GB", "IL"],
+    ];
+    const arcs = arcPairs
+      .filter(([a, b]) => byCode.has(a) && byCode.has(b))
+      .map(([a, b]) => ({
+        from: [byCode.get(a)!.lat, byCode.get(a)!.lng] as [number, number],
+        to: [byCode.get(b)!.lat, byCode.get(b)!.lng] as [number, number],
+      }));
+
     const options = {
       devicePixelRatio: Math.min(window.devicePixelRatio, 2),
       width: sizeRef.current,
       height: sizeRef.current,
       phi,
-      theta: 0.16,
+      theta: THETA,
       dark: themeRef.current.dark,
       diffuse: 1.25,
       scale: 1.08,
@@ -112,7 +144,16 @@ export function CapitalGlobe() {
     let frame = 0;
     let renderedSize = sizeRef.current;
     const render = () => {
-      if (pointerRef.current === null && !pausedRef.current && !reducedMotion.matches) phi += 0.0024;
+      // Focus animation: ease the total rotation toward the target longitude.
+      if (focusRef.current) {
+        const total = phi + dragRef.current;
+        let delta = focusRef.current.lngRad - total;
+        delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+        dragRef.current += delta * 0.075;
+        if (Math.abs(delta) < 0.004) focusRef.current = null;
+      } else if (pointerRef.current === null && !pausedRef.current && !selectedRef.current && !reducedMotion.matches) {
+        phi += 0.0024;
+      }
       const theme = themeRef.current ?? readTheme();
       const state: Partial<COBEOptions> = {
         phi: phi + dragRef.current,
@@ -130,6 +171,21 @@ export function CapitalGlobe() {
         state.height = renderedSize;
       }
       globe.update(state);
+
+      // Position the HTML pins.
+      const totalPhi = phi + dragRef.current;
+      const size = sizeRef.current;
+      for (const c of countries) {
+        const el = pinRefs.current.get(c.code);
+        if (!el) continue;
+        const p = project(c.lat, c.lng, totalPhi, size);
+        const visible = p.z > 0.03;
+        el.style.transform = `translate(-50%, -130%) translate(${p.x}px, ${p.y}px)`;
+        el.style.opacity = visible ? String(Math.min(1, Math.max(0.25, p.z * 1.6))) : "0";
+        el.style.pointerEvents = visible ? "auto" : "none";
+        el.style.zIndex = String(10 + Math.round(p.z * 10));
+      }
+
       frame = window.requestAnimationFrame(render);
     };
     frame = window.requestAnimationFrame(render);
@@ -137,6 +193,7 @@ export function CapitalGlobe() {
     const pointerDown = (event: PointerEvent) => {
       pointerRef.current = event.clientX;
       lastPointer = event.clientX;
+      focusRef.current = null;
       canvas.setPointerCapture(event.pointerId);
       canvas.dataset.dragging = "true";
     };
@@ -188,18 +245,41 @@ export function CapitalGlobe() {
       canvas.removeEventListener("pointercancel", pointerUp);
       canvas.removeEventListener("keydown", keyDown);
     };
-  }, []);
+  }, [countries]);
 
   return (
     <figure className="capital-globe">
-      <canvas
-        ref={canvasRef}
-        tabIndex={0}
-        aria-label="Interactive world globe showing capital hubs in the United States, United Kingdom, India, and Israel. Drag to rotate or use the left and right arrow keys."
-      />
+      <div className="globe-stage">
+        <canvas
+          ref={canvasRef}
+          tabIndex={0}
+          aria-label="Interactive world globe with ranked venture capital pins by country. Drag to rotate or use the left and right arrow keys."
+        />
+        {countries.map((c, i) => (
+          <button
+            key={c.code}
+            type="button"
+            ref={(el) => {
+              if (el) pinRefs.current.set(c.code, el);
+              else pinRefs.current.delete(c.code);
+            }}
+            className={`globe-pin ${selected === c.code ? "is-selected" : ""}`}
+            onClick={() => onSelect(selected === c.code ? null : c.code)}
+            aria-label={`Rank ${i + 1}: ${c.country}, $${c.valueUsdB}B venture funding in ${c.year}`}
+          >
+            <b>#{i + 1}</b>
+            <span className="globe-pin-name">{c.shortName}</span>
+            <em>{fmtVal(c.valueUsdB)}</em>
+          </button>
+        ))}
+      </div>
       <figcaption>
-        <span><Move3D size={14} aria-hidden="true" /> Drag to rotate</span>
-        <small>5 hubs · 4 capital corridors</small>
+        <span>
+          <Move3D size={14} aria-hidden="true" /> Drag to rotate · select a pin
+        </span>
+        <small>
+          {countries.length} countries · ranked by VC funding
+        </small>
       </figcaption>
     </figure>
   );
