@@ -7,6 +7,7 @@ import { PageFrame } from "./components/PageFrame";
 import { PlayersBoard } from "./components/PlayersBoard";
 import { Rotations } from "./components/Rotations";
 import { SectorBars } from "./components/SectorBars";
+import { SectorStackChart } from "./components/SectorStackChart";
 import { SpeedCounter } from "./components/SpeedCounter";
 import { annualFlows, currentYearSnapshot, sourceLedger } from "../data/flow-data";
 
@@ -80,6 +81,8 @@ export default function Home() {
       <AnnualFlowChart />
 
       <MoneyFlowMap />
+
+      <SectorStackChart />
 
       <div className="bento-row">
         <SectorBars />

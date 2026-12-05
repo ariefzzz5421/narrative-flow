@@ -2269,3 +2269,19 @@ a.cc-row:hover strong { color: var(--color-accent); }
 .donut-total { display: flex; justify-content: space-between; padding: var(--space-sm) var(--space-md); border-top: var(--rule-thin) solid var(--color-rule); font-size: var(--text-xs); color: var(--color-ink-4); }
 .donut-total strong { color: var(--color-ink); font-family: var(--font-mono); }
 @media (max-width: 700px) { .donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; } .donut-legend { width: 100%; } }
+
+/* Combined sector stack chart */
+.stack-legend { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.stack-chip { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: 0.35rem 0.65rem; border: var(--rule-thin) solid var(--color-rule-strong); border-radius: var(--radius-round); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-xs); font-weight: 600; cursor: pointer; }
+.stack-chip i { width: 9px; height: 9px; border-radius: 3px; background: var(--chip-color); flex: none; }
+.stack-chip:hover { border-color: var(--chip-color); }
+.stack-chip.is-off { opacity: 0.42; }
+.stack-chip.is-off i { background: var(--color-ink-5); }
+.stack-hit { fill: transparent; }
+.stack-col.is-active .stack-hit { fill: color-mix(in oklch, var(--color-accent) 7%, transparent); }
+.stack-seg { transform-box: fill-box; transform-origin: 50% 100%; animation: stack-rise 0.7s var(--ease-out) both; }
+@keyframes stack-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.stack-total { font-family: var(--font-mono); font-size: 12px; font-weight: 700; fill: var(--color-ink); }
+.stack-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2.5px; margin-right: 2px; }
+@media (prefers-reduced-motion: reduce) { .stack-seg { animation: none; } }
+.chart-card .inspector-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); width: 100%; }

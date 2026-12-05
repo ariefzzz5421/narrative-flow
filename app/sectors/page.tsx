@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame } from "../components/PageFrame";
 import { globalTotalByYear, sectorSeries } from "../../data/narrative";
+import { SectorStackChart } from "../components/SectorStackChart";
 import { sectorMeta } from "../components/sectorMeta";
 
 export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export default function SectorsIndex() {
           </p>
         </div>
       </section>
+
+      <SectorStackChart />
 
       <div className="entity-grid">
         {sectorSeries.map((s) => {
