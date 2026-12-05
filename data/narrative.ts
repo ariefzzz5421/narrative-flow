@@ -1056,3 +1056,144 @@ export const countryFlows: CountryFlow[] = [
     "shortName": "Indonesia"
   }
 ];
+
+export type CompanyProfile = {
+  name: string; slug: string; whatTheyDo: string; hq: string;
+  founded: number; domain: string; totalRaisedUsdB: number | null;
+  sourceUrl: string; sourceName: string;
+};
+
+export const companyProfiles: CompanyProfile[] = [
+  {
+    "domain": "openai.com",
+    "founded": 2015,
+    "hq": "San Francisco, California, USA",
+    "name": "OpenAI",
+    "slug": "openai",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/openai/__kElhSG7uVGeFk1i71Co9-nwFtmtyMVT7f-YHMn4TFBg",
+    "totalRaisedUsdB": 191,
+    "whatTheyDo": "Builds the GPT family of large language models and the ChatGPT product line, and sells model access to developers and enterprises through its API and subscriptions."
+  },
+  {
+    "domain": "anthropic.com",
+    "founded": 2021,
+    "hq": "San Francisco, California, USA",
+    "name": "Anthropic",
+    "slug": "anthropic",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/anthropic/__SzoxXDMin-NK5tKB7ks8yHr6S9Mz68pjVCzFEcGFZ08",
+    "totalRaisedUsdB": 132,
+    "whatTheyDo": "AI safety and research company that builds the Claude family of large language models and AI assistant products for consumers and enterprises."
+  },
+  {
+    "domain": "x.ai",
+    "founded": 2023,
+    "hq": "Palo Alto, California, USA",
+    "name": "xAI",
+    "slug": "xai",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/xai/__saKrxbHN3TRWW-I4lYH6zkx6N5P_kMTqlLcKTzWs2ug",
+    "totalRaisedUsdB": 45,
+    "whatTheyDo": "Builds the Grok family of large language models and AI chatbot products, integrated with the X social media platform, and sells API access to its models."
+  },
+  {
+    "domain": "databricks.com",
+    "founded": 2013,
+    "hq": "San Francisco, California, USA",
+    "name": "Databricks",
+    "slug": "databricks",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/databricks/__h71WlGEvmuefCzSdZogxaGihmuCYu0rBKj3hkmJQF7M",
+    "totalRaisedUsdB": 25.2,
+    "whatTheyDo": "Provides a unified data and AI platform (the Data Intelligence Platform, built on the lakehouse architecture) for data engineering, analytics, and building AI applications."
+  },
+  {
+    "domain": "waymo.com",
+    "founded": 2009,
+    "hq": "Mountain View, California, USA",
+    "name": "Waymo",
+    "slug": "waymo",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/waymo/__UpAa92cu6I3nD1pKiAq6mTvC9D6vw8mva0A5vvool5M",
+    "totalRaisedUsdB": 27.1,
+    "whatTheyDo": "Develops self-driving technology (the Waymo Driver) and operates Waymo One, a commercial fully autonomous ride-hailing service."
+  },
+  {
+    "domain": "anduril.com",
+    "founded": 2017,
+    "hq": "Costa Mesa, California, USA",
+    "name": "Anduril",
+    "slug": "anduril",
+    "sourceName": "GTM Unpacked",
+    "sourceUrl": "https://gtmunpacked.com/what-is/anduril/",
+    "totalRaisedUsdB": null,
+    "whatTheyDo": "Defense technology company that builds autonomous systems \u2014 drones, surveillance towers, counter-drone weapons, and underwater vehicles \u2014 connected by its Lattice software platform for the US and allied militaries."
+  },
+  {
+    "domain": "scale.com",
+    "founded": 2016,
+    "hq": "San Francisco, California, USA",
+    "name": "Scale AI",
+    "slug": "scale-ai",
+    "sourceName": "PitchBook",
+    "sourceUrl": "https://pitchbook.com/profiles/company/163154-17",
+    "totalRaisedUsdB": 15.9,
+    "whatTheyDo": "Provides AI data infrastructure \u2014 labeled training data, a data engine, and platforms for training, fine-tuning, and evaluating AI models for AI labs, enterprises, and government agencies."
+  },
+  {
+    "domain": "mistral.ai",
+    "founded": 2023,
+    "hq": "Paris, France",
+    "name": "Mistral AI",
+    "slug": "mistral-ai",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/explore/generative-ai-startups-in-western-europe/__JYvohyOZikljlt5x5bz6FKQRMfLA97eK7loldVMUwuw",
+    "totalRaisedUsdB": 6.54,
+    "whatTheyDo": "Develops open-weight and proprietary large language models (the Mistral model family) and the Le Chat assistant, selling API access and enterprise AI deployments."
+  },
+  {
+    "domain": "figure.ai",
+    "founded": 2022,
+    "hq": "San Jose, California, USA",
+    "name": "Figure AI",
+    "slug": "figure-ai",
+    "sourceName": "Tracxn",
+    "sourceUrl": "https://tracxn.com/d/companies/figure/__mGB8ifRJofxLs0K1QhT-K0x9b67g4bQIEIT7bBN3B7c",
+    "totalRaisedUsdB": 1.75,
+    "whatTheyDo": "Builds general-purpose humanoid robots (Figure 01, 02, and 03) powered by its Helix vision-language-action AI model, for manufacturing, logistics, and home tasks."
+  },
+  {
+    "domain": "cursor.com",
+    "founded": 2022,
+    "hq": "San Francisco, California, USA",
+    "name": "Anysphere (Cursor)",
+    "slug": "anysphere-cursor",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/w/index.php?title=Cursor_(company)&oldid=1372729086",
+    "totalRaisedUsdB": 3.4,
+    "whatTheyDo": "Builds Cursor, an AI-first code editor (based on VS Code) that uses generative AI to help developers write and edit code from natural-language instructions."
+  },
+  {
+    "domain": "polymarket.com",
+    "founded": 2020,
+    "hq": "New York, New York, USA",
+    "name": "Polymarket",
+    "slug": "polymarket",
+    "sourceName": "PitchBook",
+    "sourceUrl": "https://pitchbook.com/profiles/company/436089-07",
+    "totalRaisedUsdB": 3.86,
+    "whatTheyDo": "Operates a prediction-market platform where users trade on the outcomes of real-world events such as politics, sports, and economics, producing market-based forecasts."
+  },
+  {
+    "domain": "thinkingmachines.ai",
+    "founded": 2025,
+    "hq": "San Francisco, California, USA",
+    "name": "Thinking Machines Lab",
+    "slug": "thinking-machines-lab",
+    "sourceName": "Wikipedia",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Thinking_Machines_Lab",
+    "totalRaisedUsdB": 2,
+    "whatTheyDo": "AI research and product company building customizable, multimodal AI systems; its first product, Tinker, is a cloud API for fine-tuning open-weight language models."
+  }
+];

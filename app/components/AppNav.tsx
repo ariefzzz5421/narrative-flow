@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Activity,
   Brain,
+  Building2,
   CandlestickChart,
   Coins,
   Globe,
@@ -38,6 +39,7 @@ const GROUPS: NavGroup[] = [
     label: "Capital Flows",
     items: [
       { href: "/sectors", label: "Sectors", Icon: Layers },
+      { href: "/companies", label: "Companies", Icon: Building2 },
       { href: "/ai", label: "AI", Icon: Brain },
       { href: "/crypto", label: "Crypto", Icon: Coins },
       { href: "/stock", label: "Stock & Exits", Icon: CandlestickChart },
