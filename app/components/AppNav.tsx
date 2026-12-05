@@ -77,6 +77,10 @@ function SidebarBody({ pathname, onNavigate }: { pathname: string; onNavigate?: 
           ))}
         </div>
       ))}
+      <div className="side-theme">
+        <span>Appearance</span>
+        <ThemeToggle />
+      </div>
       <div className="side-foot">
         <span>Data checked</span>
         <strong>28 Jul 2026</strong>
@@ -126,7 +130,6 @@ export function AppNav() {
           <Link className="nav-signal" href="/current-year">
             <i /> 2026 signal desk
           </Link>
-          <ThemeToggle />
         </div>
       </header>
 

@@ -2109,3 +2109,7 @@ a.firm-chip:hover { border-color: var(--color-accent); }
   .dossier-metric { text-align: left; }
   .dossier-metric-note { text-align: left; }
 }
+
+.side-theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; padding: var(--space-md) var(--space-sm) 0; border-top: var(--rule-thin) solid var(--color-rule); }
+.side-theme > span { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-ink-5); }
+.side-theme + .side-foot { margin-top: 0; border-top: 0; padding-top: var(--space-xs); }
