@@ -2,56 +2,154 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import {
+  Activity,
+  Brain,
+  CandlestickChart,
+  Coins,
+  Globe,
+  History,
+  Landmark,
+  Layers,
+  LayoutGrid,
+  Menu,
+  Trophy,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
+import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-const destinations = [
-  { href: "/vc-leaderboard", label: "VC leaderboard", detail: "AUM, selected LP performance and portfolios" },
-  { href: "/global-venture", label: "Global venture", detail: "Firms, regions, events and market references" },
-  { href: "/stock", label: "Stock", detail: "VC-backed exits and IPO handoff" },
-  { href: "/crypto", label: "Crypto", detail: "Startup funding and category flow" },
-  { href: "/ai", label: "AI", detail: "Capital concentration and checkpoints" },
-  { href: "/history", label: "20-year history", detail: "Annual capital cycle and regime map" },
-  { href: "/current-year", label: "2026 pulse", detail: "WebSocket feed and current macro condition" },
+type NavItem = { href: string; label: string; Icon: LucideIcon };
+type NavGroup = { label: string; items: NavItem[] };
+
+const GROUPS: NavGroup[] = [
+  {
+    label: "Platform",
+    items: [
+      { href: "/", label: "Overview", Icon: LayoutGrid },
+      { href: "/current-year", label: "2026 Pulse", Icon: Activity },
+      { href: "/global-venture", label: "Global Venture", Icon: Globe },
+      { href: "/history", label: "20-Year History", Icon: History },
+    ],
+  },
+  {
+    label: "Capital Flows",
+    items: [
+      { href: "/sectors", label: "Sectors", Icon: Layers },
+      { href: "/ai", label: "AI", Icon: Brain },
+      { href: "/crypto", label: "Crypto", Icon: Coins },
+      { href: "/stock", label: "Stock & Exits", Icon: CandlestickChart },
+    ],
+  },
+  {
+    label: "Players",
+    items: [
+      { href: "/firms", label: "Firms", Icon: Landmark },
+      { href: "/vc-leaderboard", label: "VC Leaderboard", Icon: Trophy },
+    ],
+  },
 ];
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function SidebarBody({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+  return (
+    <>
+      {GROUPS.map((group) => (
+        <div className="side-group" key={group.label}>
+          <p className="side-group-label">{group.label}</p>
+          {group.items.map(({ href, label, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={onNavigate}
+              className={`side-item ${isActive(pathname, href) ? "is-active" : ""}`}
+              aria-current={isActive(pathname, href) ? "page" : undefined}
+            >
+              <Icon size={16} aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </div>
+      ))}
+      <div className="side-foot">
+        <span>Data checked</span>
+        <strong>28 Jul 2026</strong>
+        <span>Research only · Not investment advice</span>
+      </div>
+    </>
+  );
+}
 
 export function AppNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
   useEffect(() => {
     const close = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open ]);
+
   return (
-    <header className="site-nav">
-      <Link className="wordmark" href="/" aria-label="Narrative Flow home">NARRATIVE<span>/FLOW</span></Link>
-      <Link className="nav-signal" href="/current-year"><i /> 2026 signal desk</Link>
-      <div className="nav-tools">
-        <ThemeToggle />
-        <button className="menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="sector-panel" aria-label={open ? "Close menu" : "Open menu"}>
-          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}<span>{open ? "Close" : "Explore"}</span>
-        </button>
-      </div>
+    <>
+      <header className="topbar">
+        <div className="topbar-left">
+          <button
+            className="icon-button menu-button"
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open navigation"
+          >
+            <Menu size={18} aria-hidden="true" />
+          </button>
+          <Link className="brand" href="/" aria-label="Narrative Flow home">
+            <Logo size={28} />
+            <span className="brand-name">
+              Narrative<strong>Flow</strong>
+            </span>
+          </Link>
+        </div>
+        <div className="topbar-right">
+          <Link className="nav-signal" href="/current-year">
+            <i /> 2026 signal desk
+          </Link>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <aside className="sidebar" aria-label="Primary">
+        <SidebarBody pathname={pathname} />
+      </aside>
+
       {open ? (
         <>
-          <div className="nav-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
-          <div className="sector-panel" id="sector-panel">
-            <div className="sector-panel-intro"><span>Research routes</span><strong>Follow the allocation.</strong><p>Choose a market or time horizon. Every route keeps its source universe and period visible.</p></div>
-            <nav className="sector-links" aria-label="Research routes">
-              {destinations.map((item, index) => (
-                <Link className={pathname === item.href ? "is-current" : undefined} href={item.href} key={item.href} onClick={() => setOpen(false)}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span><strong>{item.label}</strong><small>{item.detail}</small></span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <div className="drawer-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+          <aside className="drawer" aria-label="Navigation menu">
+            <div className="drawer-head">
+              <span className="brand-name">
+                Narrative<strong>Flow</strong>
+              </span>
+              <button className="icon-button" type="button" onClick={() => setOpen(false)} aria-label="Close navigation">
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <SidebarBody pathname={pathname} onNavigate={() => setOpen(false)} />
+          </aside>
         </>
       ) : null}
-    </header>
+    </>
   );
 }
