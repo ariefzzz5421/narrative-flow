@@ -12,24 +12,43 @@ const flagOf = (code: string) =>
     .toUpperCase()
     .replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
 
-type Focus = { code: string; seq: number } | null;
+type FlyTo = { code: string; seq: number } | null;
+
+/**
+ * Chip offsets (px) for dense clusters: a dot marks the hub exactly, the
+ * chip floats clear of its neighbours — Europe especially (UK/NL/DE/FR
+ * hubs sit ~100 km apart at globe scale).
+ */
+const CHIP_OFFSETS: Record<string, [number, number]> = {
+  GB: [-24, -18],
+  NL: [34, -34],
+  DE: [42, -6],
+  FR: [-38, -30],
+  IL: [14, -16],
+  SG: [20, -20],
+  JP: [16, -12],
+  KR: [-16, -18],
+  AE: [-18, -14],
+  IN: [4, -14],
+};
 
 /**
  * Earth globe (MapLibre globe projection over Esri satellite imagery, the
- * same stack as Singgah's map): slowly auto-rotates, drag to spin, and
- * carries one ranked pin per country — flag, rank and VC value — anchored
- * to the hub's real coordinates. Selecting a pin eases the globe to it.
+ * same stack as Singgah's map): slowly auto-rotates, drag to spin. The 16
+ * tracked countries are tinted on the sphere itself; a dot marks each hub
+ * and a ranked pin — flag, rank, VC value — floats beside it. Picking a
+ * country flies the globe to it (flyTo prop), Singgah-flyover style.
  */
 export function CapitalGlobe({
   countries,
   selected,
-  focus,
+  flyTo,
   onSelect,
 }: {
   countries: CountryFlow[];
   selected: string | null;
-  focus: Focus;
-  onSelect: (code: string | null) => void;
+  flyTo: FlyTo;
+  onSelect: (code: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<unknown>(null);
@@ -66,7 +85,7 @@ export function CapitalGlobe({
         center: [-30, 24],
         zoom: 1.45,
         minZoom: 1.45,
-        maxZoom: 1.45,
+        maxZoom: 3.2,
         attributionControl: { compact: true },
         dragRotate: false,
         pitchWithRotate: false,
@@ -100,21 +119,66 @@ export function CapitalGlobe({
         /* sky is decorative; older builds skip it */
       }
 
-      // Ranked pins as map markers — MapLibre anchors them to the sphere.
+      // Territory tint ("arsir") for the 16 tracked countries + a stronger
+      // highlight for the selected one.
+      map.on("load", () => {
+        try {
+          map.addSource("countries", { type: "geojson", data: "/countries-highlight.geojson" });
+          map.addLayer({
+            id: "country-fill",
+            type: "fill",
+            source: "countries",
+            paint: { "fill-color": "#2fbf71", "fill-opacity": 0.16 },
+          });
+          map.addLayer({
+            id: "country-line",
+            type: "line",
+            source: "countries",
+            paint: { "line-color": "#2fbf71", "line-width": 1.1, "line-opacity": 0.55 },
+          });
+          map.addLayer({
+            id: "country-fill-selected",
+            type: "fill",
+            source: "countries",
+            filter: ["==", ["get", "code"], ""],
+            paint: { "fill-color": "#2fbf71", "fill-opacity": 0.38 },
+          });
+          map.addLayer({
+            id: "country-line-selected",
+            type: "line",
+            source: "countries",
+            filter: ["==", ["get", "code"], ""],
+            paint: { "line-color": "#7ce8ae", "line-width": 2, "line-opacity": 0.95 },
+          });
+        } catch {
+          /* highlight is decorative; pins still carry the data */
+        }
+      });
+
+      // Hub dots + ranked pins.
       countries.forEach((c, i) => {
+        const dot = document.createElement("span");
+        dot.className = "globe-dot";
+        dot.setAttribute("aria-hidden", "true");
+        new maplibregl.Marker({ element: dot, anchor: "center" }).setLngLat([c.lng, c.lat]).addTo(map);
+
         const el = document.createElement("button");
         el.type = "button";
         el.className = "globe-pin";
         el.setAttribute(
           "aria-label",
-          `#${i + 1} ${c.country}: $${c.valueUsdB}B of venture funding in ${c.year}`,
+          `#${i + 1} ${c.country}: $${c.valueUsdB}B of venture funding in ${c.year}. Open its briefing.`,
         );
         el.innerHTML = `<span class="globe-pin-flag" aria-hidden="true">${flagOf(c.code)}</span><b>#${i + 1}</b><span class="globe-pin-name">${c.shortName}</span><em>${fmtVal(c.valueUsdB)}</em>`;
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          onSelectRef.current(selectedRef.current === c.code ? null : c.code);
+          onSelectRef.current(c.code);
         });
-        new maplibregl.Marker({ element: el, anchor: "bottom" })
+        new maplibregl.Marker({
+          element: el,
+          anchor: "bottom",
+          offset: CHIP_OFFSETS[c.code] ?? [0, -10],
+        })
           .setLngLat([c.lng, c.lat])
           .addTo(map);
         markersRef.current.set(c.code, el);
@@ -160,21 +224,36 @@ export function CapitalGlobe({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // --- selected pin highlight ------------------------------------------------
+  // --- selected pin + territory highlight ------------------------------------
   useEffect(() => {
     markersRef.current.forEach((el, code) => {
       el.classList.toggle("is-selected", code === selected);
     });
+    const map = mapRef.current as {
+      setFilter?: (layer: string, filter: unknown) => void;
+    } | null;
+    try {
+      map?.setFilter?.("country-fill-selected", ["==", ["get", "code"], selected ?? ""]);
+      map?.setFilter?.("country-line-selected", ["==", ["get", "code"], selected ?? ""]);
+    } catch {
+      /* layers may not exist yet on first paint */
+    }
   }, [selected]);
 
-  // --- ease to the focused country -------------------------------------------
+  // --- fly to the picked country ----------------------------------------------
   useEffect(() => {
-    if (!focus) return;
-    const country = countries.find((c) => c.code === focus.code);
-    const map = mapRef.current as { easeTo?: (o: object) => void } | null;
-    if (!country || !map?.easeTo) return;
-    map.easeTo({ center: [country.lng, country.lat], duration: 1500, essential: true });
-  }, [focus, countries]);
+    if (!flyTo) return;
+    const country = countries.find((c) => c.code === flyTo.code);
+    const map = mapRef.current as { flyTo?: (o: object) => void } | null;
+    if (!country || !map?.flyTo) return;
+    map.flyTo({
+      center: [country.lng, country.lat],
+      zoom: 2.35,
+      duration: 1900,
+      curve: 1.35,
+      essential: true,
+    });
+  }, [flyTo, countries]);
 
   return (
     <figure className="globe-figure">

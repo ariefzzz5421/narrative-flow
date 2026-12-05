@@ -4,8 +4,9 @@ import { useState } from "react";
 
 /**
  * Official entity logo (v15 §5.4): local repo asset first, then the brand
- * favicon served for the entity's own domain (Google favicon service),
- * and a clean monogram if both fail — never a broken image.
+ * favicon served for the entity's own domain (DuckDuckGo icons, then the
+ * Google favicon service), and a clean monogram if all fail — never a
+ * broken image.
  */
 export function EntityLogo({
   name,
@@ -21,7 +22,12 @@ export function EntityLogo({
   const [stage, setStage] = useState(0);
   const sources = [
     ...(localSrc ? [localSrc] : []),
-    ...(domain ? [`https://www.google.com/s2/favicons?domain=${domain}&sz=128`] : []),
+    ...(domain
+      ? [
+          `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+          `https://www.google.com/s2/favicons?domain=${domain}&sz=128`,
+        ]
+      : []),
   ];
   const initials = name
     .replace(/[()]/g, "")

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { PageFrame } from "../../components/PageFrame";
 import { SpeedCounter } from "../../components/SpeedCounter";
 import { EntityLogo } from "../../components/EntityLogo";
-import { FIRM_LOGOS } from "../../components/firmLogos";
+import { PortfolioDonut } from "../../components/PortfolioDonut";
+import { FIRM_LOGOS, resolvePortfolio } from "../../components/firmLogos";
 import { megaRounds, researchFirms } from "../../../data/narrative";
 import { sectorMeta } from "../../components/sectorMeta";
 
@@ -40,6 +41,15 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
   const ledRounds = megaRounds
     .filter((r) => r.leadInvestors.some((l) => aliases.includes(l)))
     .sort((a, b) => b.amountUsdB - a.amountUsdB);
+  const sectorSlices = Object.values(
+    ledRounds.reduce<Record<string, { sector: string; value: number; count: number }>>((acc, r) => {
+      const cur = acc[r.sector] ?? { sector: r.sector, value: 0, count: 0 };
+      cur.value += r.amountUsdB;
+      cur.count += 1;
+      acc[r.sector] = cur;
+      return acc;
+    }, {}),
+  ).sort((a, b) => b.value - a.value);
 
   return (
     <PageFrame>
@@ -100,11 +110,25 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
           </div>
           <h4 className="dossier-h4">Notable portfolio</h4>
           <div className="chip-cloud">
-            {firm.notablePortfolio.map((name) => (
-              <span key={name} className="plain-chip">
-                {name}
-              </span>
-            ))}
+            {firm.notablePortfolio.map((name) => {
+              const e = resolvePortfolio(name);
+              const inner = (
+                <>
+                  <EntityLogo name={name} domain={e.domain} localSrc={e.localSrc} size={22} />
+                  {name}
+                </>
+              );
+              return e.href ? (
+                <Link key={name} href={e.href} className="firm-chip">
+                  {inner}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </Link>
+              ) : (
+                <span key={name} className="plain-chip">
+                  {inner}
+                </span>
+              );
+            })}
           </div>
         </section>
 
@@ -139,6 +163,18 @@ export default async function FirmDossier({ params }: { params: Promise<{ slug: 
           )}
         </section>
       </div>
+
+      {sectorSlices.length ? (
+        <section className="bento-card">
+          <header className="bento-head">
+            <div className="bento-title">
+              <h3>Tracked capital by sector</h3>
+              <p>Where this firm&apos;s led mega-round money went — hover or tap a slice</p>
+            </div>
+          </header>
+          <PortfolioDonut slices={sectorSlices} />
+        </section>
+      ) : null}
 
       <section className="bento-card">
         <header className="bento-head">
