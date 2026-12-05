@@ -14,6 +14,7 @@ import {
   Layers,
   LayoutGrid,
   Menu,
+  Newspaper,
   Trophy,
   X,
   type LucideIcon,
@@ -31,6 +32,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { href: "/", label: "Overview", Icon: LayoutGrid },
       { href: "/current-year", label: "2026 Pulse", Icon: Activity },
+      { href: "/news", label: "VC News", Icon: Newspaper },
       { href: "/global-venture", label: "Global Venture", Icon: Globe },
       { href: "/history", label: "20-Year History", Icon: History },
     ],

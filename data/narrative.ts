@@ -1197,3 +1197,204 @@ export const companyProfiles: CompanyProfile[] = [
     "whatTheyDo": "AI research and product company building customizable, multimodal AI systems; its first product, Tinker, is a cloud API for fine-tuning open-weight language models."
   }
 ];
+
+export type NewsArticle = {
+  title: string; publisher: string; date: string; url: string;
+  sector: string; entities: string[]; summary: string; amountUsdB: number | null;
+};
+
+export const newsArticles: NewsArticle[] = [
+  {
+    "amountUsdB": 3,
+    "date": "2026-12-03",
+    "entities": [
+      "Cognition",
+      "Founders Fund",
+      "General Catalyst",
+      "Lightspeed",
+      "Khosla Ventures",
+      "Avenir"
+    ],
+    "publisher": "TechCrunch",
+    "sector": "ai",
+    "summary": "AI coding startup Cognition, maker of the Devin agent, raised over $3 billion at a $78 billion valuation \u2014 its third round of 2026, just three months after raising $2 billion at $48 billion. The company says its revenue run-rate grew from nearly $900 million to over $1.4 billion since September, underlining how late-stage capital keeps concentrating in AI application-layer winners with real revenue.",
+    "title": "Cognition reaches $78B valuation just 3 months after hitting $48B",
+    "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/"
+  },
+  {
+    "amountUsdB": 6.2,
+    "date": "2026-12-01",
+    "entities": [
+      "Khosla Ventures"
+    ],
+    "publisher": "TechCrunch",
+    "sector": "other",
+    "summary": "Khosla Ventures filed SEC Form D notices on November 30 to raise $6.2 billion across three funds \u2014 a $4 billion Fund X, a $1.5 billion Opportunity Fund IV and a $700 million seed fund \u2014 more than the $5.5 billion Bloomberg reported it was targeting this summer. The filings are targets rather than closes, but they show how much fresh dry powder top firms are lining up behind AI-era bets.",
+    "title": "Khosla Ventures files to raise more than $6B across three new funds",
+    "url": "https://techcrunch.com/2026/12/01/khosla-ventures-files-to-raise-more-than-6b-across-three-new-funds/"
+  },
+  {
+    "amountUsdB": 1.75,
+    "date": "2026-11-23",
+    "entities": [
+      "Sierra",
+      "Greenoaks",
+      "Lightspeed Venture Partners",
+      "Benchmark",
+      "Sequoia",
+      "Tiger Global"
+    ],
+    "publisher": "TechCrunch",
+    "sector": "ai",
+    "summary": "Enterprise customer-experience company Sierra raised $1.75 billion in a Series F led by Greenoaks and Lightspeed, doubling its valuation to $30 billion within six months. With annual recurring revenue above $400 million, Sierra shows that AI agent startups with visible enterprise revenue can still command mega-round pricing.",
+    "title": "Sierra doubles valuation to $30B within six months as demand for AI in CX takes off",
+    "url": "https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/"
+  },
+  {
+    "amountUsdB": 43.9,
+    "date": "2026-11-23",
+    "entities": [
+      "CrowdStrike",
+      "Zscaler"
+    ],
+    "publisher": "TechCrunch",
+    "sector": "cybersecurity",
+    "summary": "CrowdStrike agreed to acquire Zscaler in a $43.9 billion all-stock deal \u2014 the largest cybersecurity acquisition on record \u2014 at an implied premium of about 34% to Zscaler's prior close. The deal signals accelerating platform consolidation in security as AI-driven threats push buyers toward fewer, broader vendors.",
+    "title": "CrowdStrike to acquire Zscaler for $44 billion",
+    "url": "https://techcrunch.com/2026/11/23/crowdstrike-to-acquire-zscaler-for-44-billion/"
+  },
+  {
+    "amountUsdB": 81.3,
+    "date": "2026-11-18",
+    "entities": [
+      "Anthropic",
+      "Goldman Sachs",
+      "Morgan Stanley",
+      "Google",
+      "Nvidia"
+    ],
+    "publisher": "Anthropic",
+    "sector": "ai",
+    "summary": "Anthropic priced its IPO at $83 per share, above its $70\u2013$78 marketed range, selling 980 million shares for about $81.3 billion \u2014 the largest IPO ever by proceeds \u2014 at a valuation of roughly $1.5 trillion. A concurrent $26 billion private placement from strategic partners including Google and Nvidia made the total capital event far larger still, resetting expectations for what an AI exit can look like.",
+    "title": "Anthropic prices initial public offering",
+    "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+  },
+  {
+    "amountUsdB": 5,
+    "date": "2026-11-17",
+    "entities": [
+      "Isomorphic Labs",
+      "Greenoaks",
+      "Sequoia Capital",
+      "Andreessen Horowitz",
+      "Alphabet"
+    ],
+    "publisher": "PR Newswire",
+    "sector": "health",
+    "summary": "Alphabet spinout Isomorphic Labs announced a $5 billion Series C co-led by Greenoaks and Sequoia Capital, with Andreessen Horowitz joining as a new investor \u2014 the largest private biotech round on record, just six months after its $2.1 billion Series B. AI drug discovery is now absorbing capital at frontier-lab scale even though the company has yet to put a drug into human trials.",
+    "title": "Isomorphic Labs announces $5 Billion Series C funding",
+    "url": "https://technode.global/prnasia/isomorphic-labs-announces-5-billion-series-c-funding/"
+  },
+  {
+    "amountUsdB": 0.5,
+    "date": "2026-11-17",
+    "entities": [
+      "Genesis AI",
+      "Premji Invest",
+      "Khosla Ventures",
+      "Eclipse"
+    ],
+    "publisher": "Crunchbase News",
+    "sector": "robotics",
+    "summary": "General-purpose robotics startup Genesis AI raised a $500 million Series A at a $3.5 billion valuation, co-led by Premji Invest, Khosla Ventures and Eclipse, to scale production of its Eno robot. Crunchbase data cited in the article puts global venture funding to robotics at $9.9 billion in Q3 2026 alone, more than double the year-earlier quarter.",
+    "title": "Genesis AI Raises $500M At $3.5B Valuation To Bring Its Robots To Factories And Warehouses",
+    "url": "https://news.crunchbase.com/venture/robot-factory-workers-genesis-ai-fundraise"
+  },
+  {
+    "amountUsdB": 1,
+    "date": "2026-11-12",
+    "entities": [
+      "Mirendil",
+      "Kleiner Perkins",
+      "Clearlake Capital",
+      "Google"
+    ],
+    "publisher": "PR Newswire",
+    "sector": "ai",
+    "summary": "San Francisco AI lab Mirendil, founded by former Anthropic researchers, raised a $1 billion Series A co-led by Kleiner Perkins and Clearlake Capital, five months after a $200 million seed round. A billion-dollar Series A shows early-stage rounds for frontier AI research talent now price like late-stage financings.",
+    "title": "Mirendil Raises $1B to Democratize Frontier AI R&D",
+    "url": "https://tools.prnewswire.com:443/en-us/live/21481/release/20261112SF96115?filter=21481"
+  },
+  {
+    "amountUsdB": 0.7,
+    "date": "2026-11-12",
+    "entities": [
+      "UFORCE",
+      "Valor Equity Partners",
+      "UK National Wealth Fund",
+      "U.S.-Ukraine Reconstruction Investment Fund"
+    ],
+    "publisher": "Reuters",
+    "sector": "defense",
+    "summary": "Ukrainian-founded drone maker UFORCE raised $700 million at a $6 billion valuation, co-led by Valor Equity Partners and Britain's National Wealth Fund, with participation from the U.S.-Ukraine Reconstruction Investment Fund. Sovereign and state-linked capital is now co-leading defense-tech rounds alongside private venture money.",
+    "title": "Ukraine-founded drone startup UForce secures $700 million funding round at $6 billion valuation",
+    "url": "https://live.euronext.com/en/financial-news/ukraine-founded-drone-startup-uforce-secures-700-million-funding-round-6-billion"
+  },
+  {
+    "amountUsdB": 0.75,
+    "date": "2026-11-10",
+    "entities": [
+      "Mercor",
+      "Benchmark",
+      "Felicis",
+      "General Catalyst",
+      "NVIDIA",
+      "Salesforce"
+    ],
+    "publisher": "Business Wire",
+    "sector": "ai",
+    "summary": "AI data company Mercor raised a $750 million Series D at a $20 billion valuation, double its October 2025 mark, with Benchmark, Felicis and General Catalyst joined by strategic investors Nvidia, Salesforce and Zoom. Human-expert training and evaluation data has become one of the most capital-hungry layers of the AI stack.",
+    "title": "Mercor Raises $750 Million Series D at $20 Billion Valuation to Help Enterprises Own Their Intelligence",
+    "url": "https://www.businesswire.com/news/home/20261110410031/en/Mercor-Raises-$750-Million-Series-D-at-$20-Billion-Valuation-to-Help-Enterprises-Own-Their-Intelligence"
+  },
+  {
+    "amountUsdB": 10,
+    "date": "2026-11-04",
+    "entities": [
+      "Sequoia Capital"
+    ],
+    "publisher": "TechCrunch",
+    "sector": "other",
+    "summary": "Sequoia Capital disclosed it has raised roughly $10 billion in new funds while closing its London office, shutting down its Arc accelerator and Scouts program, and merging its early-stage and growth teams into one. One of venture's defining firms is concentrating capital and attention back on Silicon Valley even as its fund sizes keep growing.",
+    "title": "Sequoia hits rewind, undoing 20 years of expansion",
+    "url": "https://techcrunch.com/2026/11/04/sequoia-hits-rewind-undoing-20-years-of-expansion/"
+  },
+  {
+    "amountUsdB": 10.6,
+    "date": "2026-10-20",
+    "entities": [
+      "Ant International",
+      "QED Investors",
+      "Forerunner"
+    ],
+    "publisher": "Crunchbase News",
+    "sector": "fintech",
+    "summary": "Crunchbase data shows global fintech funding fell 21.4% year over year in Q3 2026 to $10.6 billion, with deal count at its lowest since 2018 and funding from rounds of $100 million or more down 43.3% quarter over quarter. Outside AI, capital is narrowing into fewer, larger bets \u2014 the quarter's five largest fintech rounds were all based outside the United States.",
+    "title": "Fintech Funding Fell 21% In Q3 As Deals Grew Scarcer",
+    "url": "https://news.crunchbase.com/venture/q3-2026-fintech-startup-funding-deal-count-fell-ai/"
+  },
+  {
+    "amountUsdB": 159,
+    "date": "2026-10-05",
+    "entities": [
+      "Databricks",
+      "Safe Superintelligence",
+      "Crusoe"
+    ],
+    "publisher": "Crunchbase News",
+    "sector": "ai",
+    "summary": "Global venture funding totaled $159 billion in Q3 2026, with AI startups taking $102 billion \u2014 64% of all dollars \u2014 and a record 27 companies raising rounds of $1 billion or more that absorbed about a third of the quarter's capital. Nine-month 2026 funding of $679 billion already exceeds the entire 2021 peak year, even as the market's breadth keeps shrinking.",
+    "title": "Crunchbase Data: Q3 2026 Posted A Record Count Of Billion-Dollar Rounds As The Global AI Race Heats Up",
+    "url": "https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/"
+  }
+];
