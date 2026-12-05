@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
-const body = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const body = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
