@@ -34,7 +34,7 @@ const GROUPS: NavGroup[] = [
       { href: "/current-year", label: "2026 Pulse", Icon: Activity },
       { href: "/news", label: "VC News", Icon: Newspaper },
       { href: "/global-venture", label: "Global Venture", Icon: Globe },
-      { href: "/history", label: "20-Year History", Icon: History },
+      { href: "/history", label: "VC History", Icon: History },
     ],
   },
   {

@@ -2,7 +2,7 @@ export type Confidence = "confirmed" | "provisional" | "replay";
 
 export type AnnualFlow = {
   year: number;
-  globalDealValueB: number;
+  globalDealValueB: number | null;
   usDealValueB: number;
   usDealCount: number;
   macroRegime: string;

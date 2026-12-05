@@ -17,7 +17,10 @@ function DigitColumn({ digit }: { digit: number }) {
   const mv = useMotionValue(0);
   const spring = useSpring(mv, { stiffness: 220, damping: 24, mass: 0.9 });
   const turnsRef = useRef(0);
-  const prevRef = useRef(digit);
+  // Start from 0 so the mount effect rolls every column 0 -> digit on load;
+  // initialising to `digit` would make the first delta 0 and freeze the
+  // counter at $000 (the bug this fixes).
+  const prevRef = useRef(0);
   const y = useTransform(spring, (v) => `${-v}em`);
 
   useEffect(() => {

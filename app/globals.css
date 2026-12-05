@@ -481,27 +481,41 @@ body {
 .hero-brief p { color: var(--color-ink-3); }
 .hero-brief a { color: var(--color-accent); border-color: var(--color-accent); }
 .market-tape {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
   min-height: 3.25rem;
-  overflow-x: auto;
-  padding-inline: var(--space-md);
+  overflow: hidden;
   background: var(--color-graphite);
   color: var(--color-on-dark-muted);
   border-block: var(--rule-thin) solid var(--color-rule-dark);
-  scrollbar-width: thin;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
 }
+.market-tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll 36s linear infinite;
+}
+.market-tape:hover .market-tape-track { animation-play-state: paused; }
+.market-tape-set { display: flex; align-items: center; gap: var(--space-xl); padding-inline: var(--space-md) var(--space-xl); }
 .market-tape span {
-  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  font: var(--text-2xs)/1 var(--font-mono);
-  letter-spacing: .04em;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .market-tape strong { color: var(--color-on-dark); }
+@keyframes tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-tape-track { animation: none; }
+}
 
 .funding-workbench { margin-top: var(--space-5xl); border-top-color: var(--color-accent); }
 .workbench-stats, .workbench-grid, .route-ledger, .sector-kpis, .global-kpis {
@@ -2115,8 +2129,8 @@ a.firm-chip:hover { border-color: var(--color-accent); }
 .side-theme + .side-foot { margin-top: 0; border-top: 0; padding-top: var(--space-xs); }
 
 /* Globe pins + country board */
-.globe-stage { position: relative; }
-.globe-stage canvas { display: block; width: 100%; }
+.globe-stage { position: relative; width: min(100%, 34rem); aspect-ratio: 1; margin-inline: auto; }
+.globe-stage canvas { display: block; }
 .globe-pin { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.5rem; background: color-mix(in oklch, var(--color-graphite) 82%, transparent); border: var(--rule-thin) solid var(--color-rule-strong); border-radius: var(--radius-round); color: var(--color-on-dark); font-family: var(--font-mono); font-size: 0.66rem; line-height: 1; white-space: nowrap; cursor: pointer; will-change: transform, opacity; transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out); }
 .globe-pin b { color: var(--color-accent); font-weight: 700; }
 .globe-pin em { font-style: normal; font-weight: 700; color: var(--color-on-dark); }
@@ -2229,3 +2243,12 @@ a.news-entity:hover { color: var(--color-accent); }
 .cc-figure { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); white-space: nowrap; }
 .cc-arrow { color: var(--color-ink-5); flex: none; }
 a.cc-row:hover strong { color: var(--color-accent); }
+
+/* MapLibre satellite globe */
+.globe-map { background: radial-gradient(circle at 50% 42%, rgba(38, 84, 124, 0.28), transparent 62%); }
+.globe-map .maplibregl-canvas { cursor: grab; }
+.globe-map .maplibregl-canvas:active { cursor: grabbing; }
+.globe-map .maplibregl-ctrl-attrib { background: transparent; font-size: 9px; padding: 0 4px; }
+.globe-map .maplibregl-ctrl-attrib, .globe-map .maplibregl-ctrl-attrib a { color: var(--color-ink-5); }
+.globe-map .maplibregl-ctrl-attrib-button { filter: invert(0.4); }
+.globe-pin { will-change: auto; }

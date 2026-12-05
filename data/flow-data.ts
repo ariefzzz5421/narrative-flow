@@ -35,6 +35,12 @@ export const SOURCE_URLS = {
 } as const;
 
 const regimes = {
+  dotcomPeak: ["Dot-com peak", "Internet mania"],
+  dotcomBust: ["Dot-com bust", "IPO window shut"],
+  bottoming: ["Bust bottoming out", "Funds downsize"],
+  trough: ["The trough", "Software + biotech"],
+  recoveryEarly: ["Cautious recovery", "Exits reopen"],
+  lateStageTilt: ["Late-stage tilt", "Later-stage dollars"],
   crisis: ["Credit contraction", "Financial system"],
   recovery: ["ZIRP recovery", "Cloud + mobile"],
   scale: ["Late-cycle expansion", "SaaS + platform"],
@@ -44,6 +50,12 @@ const regimes = {
 } as const;
 
 function regimeFor(year: number) {
+  if (year === 2000) return regimes.dotcomPeak;
+  if (year === 2001) return regimes.dotcomBust;
+  if (year === 2002) return regimes.bottoming;
+  if (year === 2003) return regimes.trough;
+  if (year === 2004) return regimes.recoveryEarly;
+  if (year === 2005) return regimes.lateStageTilt;
   if (year <= 2009) return regimes.crisis;
   if (year <= 2014) return regimes.recovery;
   if (year <= 2019) return regimes.scale;
@@ -53,6 +65,15 @@ function regimeFor(year: number) {
 }
 
 const annualRaw = [
+  // 2000-2005: US on the PwC/NVCA MoneyTree basis (Federal Reserve tabulation,
+  // Oct 2007). No consistent global VC-only series exists for this era, so
+  // global stays null rather than blending in buyout-inclusive PE totals.
+  [2000, null, 104.23, 7905],
+  [2001, null, 40.54, 4478],
+  [2002, null, 21.76, 3083],
+  [2003, null, 19.63, 2895],
+  [2004, null, 22.03, 3031],
+  [2005, null, 22.64, 3100],
   [2006, 39.58, 30.46, 3518],
   [2007, 47.99, 36.75, 4637],
   [2008, 52.54, 37.63, 5005],

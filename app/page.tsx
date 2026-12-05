@@ -22,7 +22,7 @@ export default function Home() {
           <span className="metric-label">
             <Globe2 size={14} aria-hidden="true" /> Global venture value · {latest.year}
           </span>
-          <SpeedCounter value={latest.globalDealValueB} prefix="$" suffix="B" decimals={1} trim={false} className="metric-value" />
+          <SpeedCounter value={latest.globalDealValueB ?? 0} prefix="$" suffix="B" decimals={1} trim={false} className="metric-value" />
           <span className="metric-sub">Full-year deal value · PitchBook–NVCA basis</span>
         </article>
         <article className="metric-card">
@@ -42,21 +42,39 @@ export default function Home() {
       </section>
 
       <div className="market-tape" aria-label="Current confirmed capital signals">
-        <span>
-          <i /> US VC H1 2026 <strong>$412.7B</strong>
-        </span>
-        <span>
-          AI share <strong>86.0%</strong>
-        </span>
-        <span>
-          Global VC 2025 <strong>$501.1B</strong>
-        </span>
-        <span>
-          Crypto Q1 2026 <strong>~$4.0B</strong>
-        </span>
-        <span>
-          Data checked <strong>28 Jul 2026</strong>
-        </span>
+        <div className="market-tape-track">
+          {[0, 1].map((copy) => (
+            <div className="market-tape-set" key={copy} aria-hidden={copy === 1}>
+              <span>
+                <i /> US VC H1 2026 <strong>$412.7B</strong>
+              </span>
+              <span>
+                AI share <strong>86.0%</strong>
+              </span>
+              <span>
+                Global VC 2025 <strong>$501.1B</strong>
+              </span>
+              <span>
+                US VC 2025 <strong>$320.0B</strong>
+              </span>
+              <span>
+                AI VC 2025 <strong>$211B</strong>
+              </span>
+              <span>
+                Largest round · OpenAI <strong>$110B</strong>
+              </span>
+              <span>
+                US deals 2025 <strong>15,352</strong>
+              </span>
+              <span>
+                Crypto Q1 2026 <strong>~$4.0B</strong>
+              </span>
+              <span>
+                Data checked <strong>28 Jul 2026</strong>
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       <AnnualFlowChart />

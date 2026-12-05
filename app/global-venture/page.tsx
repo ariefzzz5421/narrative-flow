@@ -37,8 +37,8 @@ export default function GlobalVenturePage() {
       </section>
 
       <section className="global-kpis" aria-label="Global venture capital summary">
-        <article><span>Global deal value</span><strong>${latest.globalDealValueB.toFixed(1)}B</strong><small>2025 full year</small></article>
-        <article><span>US deal value</span><strong>${latest.usDealValueB.toFixed(1)}B</strong><small>{((latest.usDealValueB / latest.globalDealValueB) * 100).toFixed(1)}% of global value</small></article>
+        <article><span>Global deal value</span><strong>${(latest.globalDealValueB ?? 0).toFixed(1)}B</strong><small>2025 full year</small></article>
+        <article><span>US deal value</span><strong>${latest.usDealValueB.toFixed(1)}B</strong><small>{((latest.usDealValueB / (latest.globalDealValueB ?? 1)) * 100).toFixed(1)}% of global value</small></article>
         <article><span>Q4 global value</span><strong>$138.1B</strong><small>7,981 deals · KPMG</small></article>
         <article><span>Signal</span><strong className="word-value">Fewer, larger</strong><small>AI-led concentration</small></article>
       </section>

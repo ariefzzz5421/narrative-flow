@@ -4,26 +4,27 @@ import { AiConcentrationChart, TwentyYearChart } from "../components/TrendCharts
 import { annualFlows, SOURCE_URLS } from "../../data/flow-data";
 
 export const metadata = {
-  title: "20-Year VC History | Narrative Flow",
-  description: "US and global venture capital deal flow from 2006 through 2025.",
+  title: "VC History since 2000 | Narrative Flow",
+  description: "US and global venture capital deal flow from 2000 through 2025.",
 };
 
 export default function HistoryPage() {
   const start = annualFlows[0];
-  const peak = annualFlows.reduce((highest, item) => item.globalDealValueB > highest.globalDealValueB ? item : highest);
+  const peak = annualFlows.reduce((highest, item) => (item.globalDealValueB ?? 0) > (highest.globalDealValueB ?? 0) ? item : highest);
+  const firstGlobal = annualFlows.find((f) => f.globalDealValueB !== null) ?? start;
   const latest = annualFlows.at(-1)!;
 
   return (
     <PageFrame>
       <section className="page-intro history-intro">
-        <div><p className="overline">2006-2025 · confirmed annual series</p><h1>Twenty years of venture deployment.</h1></div>
+        <div><p className="overline">2000–2025 · confirmed annual series</p><h1>Venture deployment since 2000.</h1></div>
         <p className="intro-copy">The chart shows deal value, not fund commitments or exits. Macro labels explain the regime around the allocation; they do not claim simple causation.</p>
       </section>
 
-      <section className="history-stats" aria-label="Twenty year summary">
-        <article><span>2006 global VC</span><strong>${start.globalDealValueB.toFixed(2)}B</strong><small>{start.usDealCount.toLocaleString()} US deals</small></article>
-        <article><span>Cycle peak</span><strong>${peak.globalDealValueB.toFixed(2)}B</strong><small>{peak.year} · global deal value</small></article>
-        <article><span>2025 global VC</span><strong>${latest.globalDealValueB.toFixed(2)}B</strong><small>${latest.usDealValueB.toFixed(2)}B deployed in US</small></article>
+      <section className="history-stats" aria-label="Series summary">
+        <article><span>{firstGlobal.year} global VC</span><strong>${(firstGlobal.globalDealValueB ?? 0).toFixed(2)}B</strong><small>{firstGlobal.usDealCount.toLocaleString()} US deals</small></article>
+        <article><span>Cycle peak</span><strong>${(peak.globalDealValueB ?? 0).toFixed(2)}B</strong><small>{peak.year} · global deal value</small></article>
+        <article><span>2025 global VC</span><strong>${(latest.globalDealValueB ?? 0).toFixed(2)}B</strong><small>${latest.usDealValueB.toFixed(2)}B deployed in US</small></article>
       </section>
 
       <section className="chart-section">
